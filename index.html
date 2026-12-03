@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lhůtník · žádná lhůta nepropadne</title>
-<meta name="description" content="Lhůtník hlídá firmě revize, školení, STK, pojistky, majetek i limity dohod a včas pošle SMS nebo e-mail odpovědnému člověku. 750 Kč měsíčně, 30 dní zdarma.">
+<meta name="description" content="Lhůtník hlídá firmě revize, školení, STK, pojistky, majetek i limity dohod a včas pošle SMS nebo e-mail odpovědnému člověku. 250 Kč měsíčně, 30 dní zdarma.">
 <meta name="theme-color" content="#f3ebe0">
 <link rel="canonical" href="https://lhutnikapp.cz/">
 <meta property="og:title" content="Lhůtník · žádná lhůta nepropadne">
-<meta property="og:description" content="Revize, školení, STK, pojistky a majetek pod kontrolou. SMS a e-mail včas. 750 Kč měsíčně, 30 dní zdarma.">
+<meta property="og:description" content="Revize, školení, STK, pojistky a majetek pod kontrolou. SMS a e-mail včas. 250 Kč měsíčně, 30 dní zdarma.">
 <meta property="og:url" content="https://lhutnikapp.cz/">
 <meta property="og:locale" content="cs_CZ">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231e716b'/%3E%3Ccircle cx='16' cy='17' r='9' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3Cpath d='M16 12v5l3 2' stroke='%23fff' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -16,8 +16,8 @@
   /* A scroll story around one 3D object (the stopwatch), like a product film: warm clay colours, Lhůtník teal, chunky type.
      System fonts only. The 3D scene is three.js; without WebGL (or with reduced motion) the page is a still, readable site. */
   :root {
-    --cream: #f3ebe0; --peach: #f6d9c4; --ink: #1d2326; --muted: #5d6669; --line: rgba(29, 35, 38, .12);
-    --teal: #1e716b; --teal-2: #2f9a8f; --coral: #e2603f; --sun: #f2b84b; --card: rgba(255, 252, 247, .82);
+    --cream: #fbf1e4; --peach: #ffd6bd; --ink: #161b1e; --muted: #3f484c; --line: rgba(29, 35, 38, .12);
+    --teal: #13796f; --teal-2: #21a596; --coral: #ef5b36; --sun: #ffbf3c; --lilac: #b9a6ff; --sky: #8fd3ff; --card: rgba(255, 252, 247, .82);
     --r: 10px; --ease: cubic-bezier(.2, .8, .2, 1);
     --display: "Arial Black", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
     --sans: Inter, ui-sans-serif, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -25,7 +25,7 @@
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; color: var(--ink); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  body { margin: 0; color: var(--ink); font: 18px/1.65 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden;
     background: radial-gradient(120% 90% at 75% 20%, #fbf3ea 0%, var(--cream) 45%, var(--peach) 100%) fixed; }
   a { color: var(--teal); }
 
@@ -36,38 +36,59 @@
   .still { position: fixed; inset: 0; z-index: 0; display: none; place-items: center; pointer-events: none; }
   .no3d .still { display: grid; }
   .still svg { width: min(60vw, 520px); margin-left: 30vw; filter: drop-shadow(0 40px 40px rgba(120, 70, 40, .25)); }
+  .blobs { position: fixed; inset: -10%; z-index: 0; pointer-events: none; filter: blur(70px); opacity: .75; }
+  .blobs i { position: absolute; border-radius: 50%; animation: drift 22s ease-in-out infinite alternate; }
+  .blobs i:nth-child(1) { width: 46vmax; height: 46vmax; left: 52%; top: -8%; background: #ffc9a8; }
+  .blobs i:nth-child(2) { width: 34vmax; height: 34vmax; left: 70%; top: 48%; background: #a8efe2; animation-duration: 27s; animation-delay: -6s; }
+  .blobs i:nth-child(3) { width: 30vmax; height: 30vmax; left: -6%; top: 58%; background: #ffe39a; animation-duration: 31s; animation-delay: -12s; }
+  .blobs i:nth-child(4) { width: 26vmax; height: 26vmax; left: 30%; top: 20%; background: #d9cfff; opacity: .6; animation-duration: 25s; animation-delay: -3s; }
+  @keyframes drift { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-6vw, 5vh) scale(1.12); } 100% { transform: translate(4vw, -4vh) scale(.94); } }
   .grain { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: .35; mix-blend-mode: multiply;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .4 0 0 0 0 .35 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
   /* header, like a film's title card */
   header { position: fixed; inset: 0 0 auto; z-index: 10; padding: 28px 4vw 0; display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: 24px; }
-  .logo { background: #fffaf3; padding: 10px 16px; font: 900 18px/1 var(--display); letter-spacing: .14em; color: var(--ink); text-decoration: none; text-transform: uppercase;
+  .logo { background: #fffaf3; padding: 10px 16px; border-radius: 10px; font: 900 18px/1 var(--display); letter-spacing: .14em; color: var(--ink); text-decoration: none; text-transform: uppercase;
     box-shadow: 0 10px 30px -18px rgba(80, 40, 20, .5); }
-  nav.chapters { justify-self: end; display: flex; gap: 28px; margin-top: 52px; grid-column: 1 / -1; grid-row: 1; }
-  nav.chapters a { color: rgba(29, 35, 38, .68); text-decoration: none; font-size: 16px; position: relative; padding-bottom: 4px; transition: color .3s; }
+  header { transition: background .3s, padding .3s, box-shadow .3s; }
+  header.solid { background: rgba(255, 249, 241, .82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); padding-top: 14px; padding-bottom: 14px; box-shadow: 0 10px 30px -24px rgba(90, 50, 30, .5); }
+  nav.chapters { justify-self: center; display: flex; gap: 28px; align-self: center; grid-column: 2; grid-row: 1; }
+  nav.chapters a { color: rgba(22, 27, 30, .78); text-decoration: none; font-size: 16px; font-weight: 600; position: relative; padding-bottom: 4px; transition: color .3s; }
   nav.chapters a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 2px; background: var(--coral);
     transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
   nav.chapters a.on { color: var(--ink); } nav.chapters a.on::after { transform: scaleX(1); }
-  .login { grid-column: 3; justify-self: end; background: var(--teal); color: #fff; text-decoration: none; font-weight: 700; padding: 11px 18px; border-radius: 4px;
+  .login { grid-column: 3; justify-self: end; background: var(--teal); color: #fff; text-decoration: none; font-weight: 700; padding: 11px 18px; border-radius: 12px;
     box-shadow: 0 12px 26px -14px var(--teal); transition: transform .2s var(--ease); }
   .login:hover { transform: translateY(-2px); }
 
   /* chapters: tall scroll sections, the copy sits left while the scene plays right */
   main { position: relative; z-index: 2; }
-  .chapter { min-height: 130vh; display: flex; align-items: center; padding: 0 6vw; }
+  .chapter { min-height: 115vh; display: flex; align-items: center; padding: 0 6vw; }
   .chapter.first { min-height: 115vh; }
-  .copy { max-width: 600px; position: relative; }
-  .copy::before { content: ""; position: absolute; inset: -18% -30% -18% -40%; z-index: -1; pointer-events: none;
-    background: radial-gradient(closest-side, rgba(251, 243, 234, .92), rgba(251, 243, 234, .6) 55%, transparent); }
+  .copy { max-width: 560px; position: relative; background: rgba(255, 251, 245, .86); backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3);
+    padding: clamp(26px, 3vw, 44px); border-radius: 28px; border: 1px solid rgba(255, 255, 255, .7); box-shadow: 0 40px 80px -48px rgba(120, 60, 30, .55); }
+  .copy::after { content: ""; position: absolute; left: 0; top: 28px; bottom: 28px; width: 5px; border-radius: 0 4px 4px 0;
+    background: linear-gradient(var(--coral), var(--sun), var(--teal-2)); }
+  .chapter.first .copy { max-width: 700px; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; border: 0; box-shadow: none; padding-left: 0; }
+  .chapter.first .copy::after { display: none; }
   .kicker { font: 600 13px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--teal); margin-bottom: 18px; display: flex; gap: 10px; align-items: center; }
   .kicker b { color: var(--coral); font-weight: 600; }
   h1, h2 { font-family: var(--display); font-weight: 900; letter-spacing: -.035em; line-height: .96; margin: 0 0 22px; }
-  h1 { font-size: clamp(44px, 5.6vw, 88px); }
-  h2 { font-size: clamp(38px, 5.2vw, 76px); }
-  h1 em, h2 em { font-style: normal; color: var(--teal); }
-  .lead { font-size: clamp(17px, 1.5vw, 21px); color: var(--muted); max-width: 30em; margin: 0 0 32px; }
+  h1 { font-size: clamp(46px, 6vw, 96px); }
+  h1 .w { display: inline-block; animation: rise .9s var(--ease) both; animation-delay: calc(var(--d) * 90ms + .15s); }
+  @keyframes rise { from { opacity: 0; transform: translateY(.5em) rotate(4deg); } to { opacity: 1; transform: none; } }
+  h2 { font-size: clamp(34px, 4.2vw, 62px); }
+  h1 em, h2 em { font-style: normal; background: linear-gradient(90deg, var(--teal), var(--teal-2), var(--coral), var(--teal)); background-size: 300% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 8s linear infinite; }
+  @keyframes sheen { to { background-position: 300% 0; } }
+  .contact h2 em { background: linear-gradient(90deg, var(--sun), var(--coral), var(--sun)); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; }
+  .lead { font-size: clamp(18px, 1.4vw, 21px); color: var(--muted); max-width: 32em; margin: 0 0 28px; }
   .cta { display: inline-flex; align-items: center; gap: 16px; background: var(--coral); color: #fff; text-decoration: none; padding: 18px 26px; font-weight: 800; font-size: 18px;
-    border-radius: 3px; box-shadow: 0 18px 34px -18px var(--coral); transition: transform .25s var(--ease), box-shadow .25s; }
+    border-radius: 14px; box-shadow: 0 18px 34px -18px var(--coral); transition: transform .25s var(--ease), box-shadow .25s; position: relative; overflow: hidden; }
+  .cta::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.45) 50%, transparent 65%);
+    transform: translateX(-120%); animation: shine 3.6s var(--ease) infinite; }
+  @keyframes shine { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
   .cta small { font: 500 15px var(--mono); opacity: .9; }
   .cta:hover { transform: translateY(-3px); box-shadow: 0 24px 40px -18px var(--coral); }
   .ghost { margin-left: 18px; color: var(--ink); font-weight: 650; text-decoration: none; border-bottom: 2px solid var(--line); padding-bottom: 2px; }
@@ -93,8 +114,9 @@
     transition: all .2s var(--ease); }
   .trade[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
   .duties { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px; }
-  .duty { background: #fffdf9; border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; animation: pop .5s var(--ease) both; animation-delay: calc(var(--i) * 50ms); }
-  .duty b { display: block; font-size: 16px; } .duty small { color: var(--muted); font: 500 13px var(--mono); }
+  .duty { background: #fffdf9; border: 1px solid var(--line); border-left: 5px solid var(--c, var(--teal-2)); border-radius: 16px; padding: 16px 18px; transition: transform .25s var(--ease), box-shadow .25s; animation: pop .5s var(--ease) both; animation-delay: calc(var(--i) * 50ms); }
+  .duty:hover { transform: translateY(-4px) rotate(-.4deg); box-shadow: 0 20px 30px -22px rgba(90, 50, 30, .5); }
+  .duty b { display: block; font-size: 17px; } .duty small { color: var(--muted); font: 500 13px var(--mono); }
   @keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
   .price { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
   .amount { font: 900 clamp(64px, 9vw, 120px)/.9 var(--display); letter-spacing: -.05em; }
@@ -114,6 +136,17 @@
   .mails a { color: var(--ink); background: #f6efe6; text-decoration: none; font-weight: 700; padding: 14px 18px; border-radius: 4px; overflow-wrap: anywhere; transition: transform .2s var(--ease); }
   .mails a.main { background: var(--coral); color: #fff; }
   .mails a:hover { transform: translateY(-2px); }
+  /* a moving band of what Lhůtník watches, between the film and the sections */
+  .band { position: relative; z-index: 2; overflow: hidden; background: var(--ink); color: #fff7ec; transform: rotate(-2deg); margin: 0 -2vw 10vh; padding: 18px 0; }
+  .band div { display: flex; gap: 42px; width: max-content; animation: slide 38s linear infinite; font: 900 clamp(22px, 2.4vw, 34px)/1 var(--display); letter-spacing: -.02em; }
+  .band span::after { content: "✦"; color: var(--sun); margin-left: 42px; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  /* the cursor leaves a few warm sparks (canvas, desktop only) */
+  .sparks { position: fixed; inset: 0; z-index: 3; pointer-events: none; width: 100%; height: 100%; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 30px; }
+  .stat { background: #fffdf9; border-radius: 18px; padding: 18px; border: 1px solid var(--line); }
+  .stat b { display: block; font: 900 clamp(30px, 3vw, 44px)/1 var(--display); color: var(--teal); letter-spacing: -.03em; }
+  .stat small { color: var(--muted); font-size: 15px; }
   footer { position: relative; z-index: 2; padding: 30px 6vw 50px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; color: var(--muted); font-size: 14px; }
 
   /* the progress rail, right edge */
@@ -128,9 +161,10 @@
     .login { padding: 9px 14px; font-size: 15px; }
     .chapter { min-height: 120vh; align-items: flex-end; padding: 0 16px 10vh; }
     .chapter.first { min-height: 100vh; padding-bottom: 8vh; }
-    .copy { background: var(--card); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); padding: 22px; border-radius: 20px; box-shadow: 0 30px 60px -40px rgba(90, 50, 30, .5); }
-    .copy::before { inset: -10% -16px; }      /* the veil stays inside a phone's width */
-    .chapter.first .copy { background: none; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; padding: 0; }
+    .copy { padding: 22px 22px 24px 26px; border-radius: 22px; }
+    .chapter.first .copy { background: rgba(255, 251, 245, .78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 22px; }
+    .stats { grid-template-columns: 1fr; }
+    .sparks { display: none; }
     .ghost { display: inline-block; margin: 16px 0 0; }
     .scrollhint, .rail { display: none; }
     .after { padding: 8vh 12px 0; }
@@ -141,6 +175,7 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
+    .sparks, .blobs { display: none; }
     .copy > * { opacity: 1; transform: none; }
   }
 </style>
@@ -152,12 +187,14 @@
 </script>
 </head>
 <body>
+<div class="blobs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div id="stage" aria-hidden="true"></div>
 <div class="still" aria-hidden="true">
   <!-- shown when there's no WebGL: the stopwatch as a flat picture -->
   <svg viewBox="0 0 200 220"><rect x="88" y="4" width="24" height="18" rx="5" fill="#e2603f"/><circle cx="100" cy="125" r="90" fill="#1e716b"/><circle cx="100" cy="125" r="74" fill="#fffaf3"/>
     <g stroke="#1d2326" stroke-width="4" stroke-linecap="round"><path d="M100 125V75"/><path d="M100 125l32 18"/></g><circle cx="100" cy="125" r="7" fill="#e2603f"/></svg>
 </div>
+<canvas class="sparks" id="sparks" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
 
 <header>
@@ -173,9 +210,10 @@
   <section class="chapter first" data-scene="0">
     <div class="copy">
       <div class="kicker">Lhůtník <b>●</b> pro malé a střední firmy</div>
-      <h1>Žádná lhůta <em>nepropadne.</em></h1>
+      <h1><span class="w" style="--d:0">Žádná</span> <span class="w" style="--d:1">lhůta</span> <em class="w" style="--d:2">nepropadne.</em></h1>
       <p class="lead">Revize, STK, školení, pojistky, majetek i limity dohod na jednom místě. Lhůtník hlídá termíny a včas napíše tomu, kdo to má na starosti.</p>
-      <div><a class="cta" href="#kontakt">Vyzkoušet zdarma <small>750 Kč/měs.</small></a><a class="ghost" href="#lhuty">Jak to funguje</a></div>
+      <div><a class="cta" href="#kontakt">Vyzkoušet zdarma <small>250 Kč/měs.</small></a><a class="ghost" href="#lhuty">Jak to funguje</a></div>
+      <div class="stats"><div class="stat"><b data-count="250">250</b><small>Kč měsíčně za celou firmu</small></div><div class="stat"><b data-count="30">30</b><small>dní zdarma, bez karty</small></div><div class="stat"><b data-count="15">15</b><small>minut a máte hotovo</small></div></div>
     </div>
     <div class="scrollhint"><i></i>Posuňte dolů</div>
   </section>
@@ -215,6 +253,10 @@
   </section>
 </main>
 
+<div class="band" aria-hidden="true"><div>
+  <span>Revize elektro</span><span>STK</span><span>Školení BOZP</span><span>Hasicí přístroje</span><span>Pojistky</span><span>Zdravotní průkazy</span><span>Limity DPP</span><span>Revize zvedáků</span>
+  <span>Revize elektro</span><span>STK</span><span>Školení BOZP</span><span>Hasicí přístroje</span><span>Pojistky</span><span>Zdravotní průkazy</span><span>Limity DPP</span><span>Revize zvedáků</span>
+</div></div>
 <div class="after">
   <section class="sheet" id="obory">
     <div class="kicker">05 <b>●</b> Obory</div>
@@ -228,7 +270,7 @@
     <div class="price">
       <div>
         <span class="free">Prvních 30 dní zdarma</span>
-        <div class="amount">750 Kč<small>měsíčně za firmu · bez závazků, zrušíte kdykoli ke konci měsíce</small></div>
+        <div class="amount"><span data-count="250">250</span> Kč<small>měsíčně za firmu · bez závazků, zrušíte kdykoli ke konci měsíce</small></div>
       </div>
       <div>
         <ul class="facts">
@@ -279,7 +321,38 @@ document.documentElement.classList.add("no3d");        // the flat picture until
     const id = chapters[at].id;
     links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + id));
   };
-  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  const head = document.querySelector("header");
+  addEventListener("scroll", () => { onScroll(); head.classList.toggle("solid", scrollY > 40); }, { passive: true }); onScroll();
+
+  // numbers count up when they come into view
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const counted = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting || calm) return;
+    counted.unobserve(e.target);
+    const end = +e.target.dataset.count, t0 = performance.now();
+    const tick = now => { const k = Math.min(1, (now - t0) / 1200); e.target.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }), { threshold: .6 });
+  document.querySelectorAll("[data-count]").forEach(n => counted.observe(n));
+
+  // warm sparks follow the mouse (desktop with a real pointer only)
+  const cv = document.getElementById("sparks");
+  if (!calm && matchMedia("(pointer: fine)").matches) {
+    const g = cv.getContext("2d"), dots = [], COL = ["#ef5b36", "#ffbf3c", "#21a596", "#b9a6ff"];
+    const size = () => { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; g.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); };
+    size(); addEventListener("resize", size);
+    addEventListener("pointermove", e => {
+      for (let k = 0; k < 2; k++) dots.push({ x: e.clientX, y: e.clientY, vx: (Math.random() - .5) * 1.6, vy: (Math.random() - .5) * 1.6 - .6, life: 1, r: 1.5 + Math.random() * 2.5, c: COL[(Math.random() * 4) | 0] });
+      if (dots.length > 140) dots.splice(0, dots.length - 140);
+    }, { passive: true });
+    const draw = () => {
+      g.clearRect(0, 0, innerWidth, innerHeight);
+      for (const d of dots) { d.x += d.vx; d.y += d.vy; d.vy += .03; d.life -= .022; if (d.life > 0) { g.globalAlpha = d.life; g.fillStyle = d.c; g.beginPath(); g.arc(d.x, d.y, d.r * d.life, 0, 7); g.fill(); } }
+      for (let k = dots.length - 1; k >= 0; k--) if (dots[k].life <= 0) dots.splice(k, 1);
+      requestAnimationFrame(draw);
+    };
+    draw();
+  }
 
   const T = {
     "Autoservis": [["Revize zvedáků", "ročně"], ["STK firemních vozů", "2 roky"], ["Revize elektro dílny", "3 roky"], ["Školení BOZP", "ročně"], ["Hasicí přístroje", "ročně"], ["Pojistka odpovědnosti", "ročně"]],
@@ -291,7 +364,8 @@ document.documentElement.classList.add("no3d");        // the flat picture until
   const trades = document.getElementById("trades"), duties = document.getElementById("duties");
   const show = name => {
     [...trades.children].forEach(b => b.setAttribute("aria-pressed", String(b.textContent === name)));
-    duties.innerHTML = T[name].map(([w, e], i) => `<div class="duty" style="--i:${i}"><b>${w}</b><small>${e}</small></div>`).join("");
+    const tint = ["#21a596", "#ef5b36", "#ffbf3c", "#b9a6ff", "#8fd3ff", "#13796f"];
+    duties.innerHTML = T[name].map(([w, e], i) => `<div class="duty" style="--i:${i};--c:${tint[i]}"><b>${w}</b><small>${e}</small></div>`).join("");
   };
   Object.keys(T).forEach(n => { const b = document.createElement("button"); b.className = "trade"; b.type = "button"; b.textContent = n; b.onclick = () => show(n); trades.append(b); });
   show("Autoservis");
@@ -336,7 +410,7 @@ const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMa
 floor.rotation.x = -Math.PI / 2; floor.position.y = -2.15; floor.receiveShadow = true; scene.add(floor);
 
 const clay = (color, extra = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.55, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.5, ...extra });
-const C = { teal: 0x1e716b, teal2: 0x2f9a8f, cream: 0xfff8ee, coral: 0xe2603f, sun: 0xf2b84b, ink: 0x1d2326, green: 0x3a9d5d };
+const C = { teal: 0x13796f, teal2: 0x21a596, cream: 0xfff8ee, coral: 0xef5b36, sun: 0xffbf3c, ink: 0x1d2326, green: 0x3a9d5d };
 
 /* ---------- the stopwatch ---------- */
 const watch = new THREE.Group(); scene.add(watch);
@@ -424,6 +498,31 @@ for (let i = 0; i < 70; i++) {
 }
 scene.add(beads);
 
+/* ---------- glowing dust: a soft cloud that swirls round the watch ---------- */
+const dot = (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d");
+  const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(.35, "rgba(255,255,255,.55)"); r.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = r; g.fillRect(0, 0, 64, 64); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+const DUST = vw() < 900 ? 260 : 600;
+const dustPos = new Float32Array(DUST * 3), dustCol = new Float32Array(DUST * 3), dustSeed = [];
+const dustPal = [new THREE.Color(0xffbf3c), new THREE.Color(0xef5b36), new THREE.Color(0x21a596), new THREE.Color(0xb9a6ff), new THREE.Color(0xffffff)];
+for (let k = 0; k < DUST; k++) {
+  dustSeed.push({ r: 2.2 + Math.random() * 4.5, a: Math.random() * Math.PI * 2, y: (Math.random() - .5) * 5, v: (0.05 + Math.random() * 0.15) * (Math.random() < .5 ? 1 : -1) });
+  dustPal[k % dustPal.length].toArray(dustCol, k * 3);
+}
+const dustGeo = new THREE.BufferGeometry();
+dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPos, 3)); dustGeo.setAttribute("color", new THREE.BufferAttribute(dustCol, 3));
+const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ size: 0.11, map: dot, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.9 }));
+scene.add(dust);
+
+/* ---------- confetti: bursts out of the card when it turns "hotovo" ---------- */
+const CONF = 140, conf = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.09, 0.05), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, toneMapped: false }), CONF);
+const confData = [];
+for (let k = 0; k < CONF; k++) { confData.push({ p: new THREE.Vector3(), v: new THREE.Vector3(), r: new THREE.Vector3(), life: 0 }); conf.setColorAt(k, dustPal[k % 4]); }
+conf.frustumCulled = false; scene.add(conf);
+function burst(at) {
+  confData.forEach(c => { c.p.copy(at); c.v.set((Math.random() - .5) * 0.16, 0.06 + Math.random() * 0.12, (Math.random() - .2) * 0.1); c.r.set(Math.random() * 6, Math.random() * 6, Math.random() * 6); c.life = 1; });
+}
+
 /* ---------- poses: one per chapter, blended by scroll ---------- */
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const wide = () => vw() >= 900;
@@ -503,7 +602,7 @@ function frame() {
 
   // the overdue card turns green once the "Hotovo" chapter is reached, and back if you scroll up
   const flip = shown > 2.6 && shown < 3.8;
-  if (flip !== doneFlip) { doneFlip = flip; setCard(1, flip ? { t: "Revize elektro", d: "hotovo · další 3/2027", tone: "ok" } : CARDS[1]); }
+  if (flip !== doneFlip) { doneFlip = flip; setCard(1, flip ? { t: "Revize elektro", d: "hotovo · další 3/2027", tone: "ok" } : CARDS[1]); if (flip && !calm) burst(cards[1].position); }
 
   cards.forEach((g, k) => {
     const pa = cardPlace(A.cards, k, t, A.watch), pb = cardPlace(B.cards, k, t, B.watch);
@@ -526,6 +625,24 @@ function frame() {
     tmp.scale.setScalar(b.s); tmp.updateMatrix(); beads.setMatrixAt(k, tmp.matrix);
   });
   beads.instanceMatrix.needsUpdate = true;
+
+  // dust swirls round wherever the watch is, a little faster while you scroll
+  const spin = 1 + Math.min(3, Math.abs(want - shown) * 20);
+  dustSeed.forEach((d, k) => {
+    d.a += d.v * 0.01 * spin;
+    dustPos[k * 3] = watch.position.x + Math.cos(d.a) * d.r;
+    dustPos[k * 3 + 1] = watch.position.y + d.y + Math.sin(t * 0.6 + k) * 0.15;
+    dustPos[k * 3 + 2] = watch.position.z + Math.sin(d.a) * d.r * 0.6 - 0.5;
+  });
+  dustGeo.attributes.position.needsUpdate = true;
+  dust.material.size = (wide() ? 0.11 : 0.08) * (0.85 + Math.sin(t * 2) * 0.15);
+
+  confData.forEach((c, k) => {
+    if (c.life > 0) { c.p.add(c.v); c.v.y -= 0.004; c.v.multiplyScalar(0.985); c.r.addScalar(0.12); c.life -= 0.008; }
+    tmp.position.copy(c.p); tmp.rotation.set(c.r.x, c.r.y, c.r.z); tmp.scale.setScalar(c.life > 0 ? 1 : 0); tmp.updateMatrix(); conf.setMatrixAt(k, tmp.matrix);
+  });
+  conf.instanceMatrix.needsUpdate = true;
+  tmp.rotation.set(0, 0, 0);
 
   camera.position.lerpVectors(A.cam, B.cam, f);
   camera.position.x += mouse.x * 0.4; camera.position.y -= mouse.y * 0.25;

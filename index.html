@@ -12,6 +12,8 @@
 <meta property="og:url" content="https://lhutnikapp.cz/">
 <meta property="og:locale" content="cs_CZ">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231e716b'/%3E%3Ccircle cx='16' cy='17' r='9' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3Cpath d='M16 12v5l3 2' stroke='%23fff' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=bricolage-grotesque:500,700,800|instrument-serif:400,400i|onest:400,500,600,700|jetbrains-mono:500,700&display=swap">
 <style>
   /* A scroll story around one 3D object (the stopwatch), like a product film: warm clay colours, Lhůtník teal, chunky type.
      System fonts only. The 3D scene is three.js; without WebGL (or with reduced motion) the page is a still, readable site. */
@@ -19,9 +21,10 @@
     --cream: #fbf1e4; --peach: #ffd6bd; --ink: #161b1e; --muted: #3f484c; --line: rgba(29, 35, 38, .12);
     --teal: #13796f; --teal-2: #21a596; --coral: #ef5b36; --sun: #ffbf3c; --lilac: #b9a6ff; --sky: #8fd3ff; --card: rgba(255, 252, 247, .82);
     --r: 10px; --ease: cubic-bezier(.2, .8, .2, 1);
-    --display: "Arial Black", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
-    --sans: Inter, ui-sans-serif, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+    --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+    --sans: "Onest", ui-sans-serif, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -65,7 +68,7 @@
   main { position: relative; z-index: 2; }
   .chapter { min-height: 115vh; display: flex; align-items: center; padding: 0 6vw; }
   .chapter.first { min-height: 115vh; }
-  .copy { max-width: 560px; position: relative; background: rgba(255, 251, 245, .86); backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  .copy { max-width: 560px; position: relative; z-index: 2; background: rgba(255, 251, 245, .86); backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3);
     padding: clamp(26px, 3vw, 44px); border-radius: 28px; border: 1px solid rgba(255, 255, 255, .7); box-shadow: 0 40px 80px -48px rgba(120, 60, 30, .55); }
   .copy::after { content: ""; position: absolute; left: 0; top: 28px; bottom: 28px; width: 5px; border-radius: 0 4px 4px 0;
     background: linear-gradient(var(--coral), var(--sun), var(--teal-2)); }
@@ -73,12 +76,12 @@
   .chapter.first .copy::after { display: none; }
   .kicker { font: 600 13px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--teal); margin-bottom: 18px; display: flex; gap: 10px; align-items: center; }
   .kicker b { color: var(--coral); font-weight: 600; }
-  h1, h2 { font-family: var(--display); font-weight: 900; letter-spacing: -.035em; line-height: .96; margin: 0 0 22px; }
+  h1, h2 { font-family: var(--display); font-weight: 800; letter-spacing: -.045em; line-height: .95; margin: 0 0 22px; font-variation-settings: "wdth" 85; }
   h1 { font-size: clamp(46px, 6vw, 96px); }
   h1 .w { display: inline-block; animation: rise .9s var(--ease) both; animation-delay: calc(var(--d) * 90ms + .15s); }
   @keyframes rise { from { opacity: 0; transform: translateY(.5em) rotate(4deg); } to { opacity: 1; transform: none; } }
   h2 { font-size: clamp(34px, 4.2vw, 62px); }
-  h1 em, h2 em { font-style: normal; background: linear-gradient(90deg, var(--teal), var(--teal-2), var(--coral), var(--teal)); background-size: 300% 100%;
+  h1 em, h2 em { font: italic 400 1.12em/0.9 var(--serif); letter-spacing: -.01em; padding-right: .06em; background: linear-gradient(90deg, var(--teal), var(--teal-2), var(--coral), var(--teal)); background-size: 300% 100%;
     -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 8s linear infinite; }
   @keyframes sheen { to { background-position: 300% 0; } }
   .contact h2 em { background: linear-gradient(90deg, var(--sun), var(--coral), var(--sun)); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; }
@@ -136,6 +139,61 @@
   .mails a { color: var(--ink); background: #f6efe6; text-decoration: none; font-weight: 700; padding: 14px 18px; border-radius: 4px; overflow-wrap: anywhere; transition: transform .2s var(--ease); }
   .mails a.main { background: var(--coral); color: #fff; }
   .mails a:hover { transform: translateY(-2px); }
+  /* depth: giant outlined chapter numbers, paper bits around the cards, a blurred foreground */
+  .chapter { position: relative; }
+  .chapter[data-n]::before { content: attr(data-n); position: absolute; left: 2vw; top: 6vh; z-index: -1; pointer-events: none;
+    font: 800 clamp(160px, 26vw, 420px)/.8 var(--display); letter-spacing: -.06em; color: transparent; -webkit-text-stroke: 2px rgba(22, 27, 30, .09); }
+  .bits { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+  .bit { position: absolute; will-change: transform; filter: drop-shadow(0 18px 22px rgba(90, 50, 30, .22)); }
+  .paper { background: #fffdf8; border-radius: 6px; padding: 16px 18px; font: 500 15px/1.35 var(--sans); color: var(--ink);
+    background-image: repeating-linear-gradient(transparent 0 27px, rgba(19, 121, 111, .12) 27px 28px); }
+  .tape::before { content: ""; position: absolute; top: -12px; left: 50%; width: 74px; height: 24px; transform: translateX(-50%) rotate(-4deg);
+    background: rgba(255, 214, 120, .7); box-shadow: 0 2px 4px rgba(0, 0, 0, .06); }
+  .sticky { background: #ffe07a; padding: 18px 18px 22px; width: 170px; font: italic 400 25px/1.05 var(--serif); border-radius: 2px 2px 14px 2px; }
+  .stamp { width: 132px; height: 132px; border-radius: 50%; display: grid; place-items: center; text-align: center; color: #fff; background: var(--coral);
+    font: 700 13px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; animation: spin 18s linear infinite; }
+  .stamp b { display: block; font: 800 40px/1 var(--display); letter-spacing: -.04em; text-transform: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .cal { width: 150px; background: #fffdf8; border-radius: 12px; overflow: hidden; text-align: center; }
+  .cal small { display: block; background: var(--coral); color: #fff; font: 700 13px var(--mono); letter-spacing: .14em; padding: 7px; }
+  .cal b { display: block; font: 800 74px/1.1 var(--display); letter-spacing: -.05em; position: relative; }
+  .cal b::after { content: ""; position: absolute; inset: 8px 24px; border: 3px solid var(--coral); border-radius: 50%; transform: rotate(-8deg); }
+  .bubble { max-width: 260px; padding: 12px 16px; border-radius: 20px; font: 500 15px/1.35 var(--sans); }
+  .bubble.in { background: #fff; border-bottom-left-radius: 6px; }
+  .bubble.out { background: #21a596; color: #fff; border-bottom-right-radius: 6px; }
+  .bubble small { display: block; font: 600 11px var(--mono); opacity: .6; margin-bottom: 4px; letter-spacing: .06em; }
+  .sheet-doc { width: 230px; height: 290px; padding: 22px; }
+  .sheet-doc h4 { margin: 0 0 10px; font: 800 17px var(--display); letter-spacing: -.02em; }
+  .sheet-doc i { display: block; height: 8px; border-radius: 4px; background: rgba(22, 27, 30, .1); margin: 9px 0; }
+  .redstamp { position: absolute; right: -26px; bottom: 46px; border: 4px solid #d83a24; color: #d83a24; padding: 6px 12px; border-radius: 8px;
+    font: 800 24px var(--display); letter-spacing: .04em; transform: rotate(-14deg); background: rgba(255, 255, 255, .5); mix-blend-mode: multiply; }
+  .badge { width: 230px; background: #fffdf8; border-radius: 16px; padding: 14px; display: grid; grid-template-columns: 46px 1fr; gap: 4px 12px; align-items: center; }
+  .badge .av { grid-row: span 2; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: #fff; font: 700 17px var(--display); }
+  .badge b { font: 700 16px var(--sans); } .badge small { color: var(--muted); font: 500 12px var(--mono); }
+  .badge .meter { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: rgba(22, 27, 30, .08); overflow: hidden; margin-top: 6px; }
+  .badge .meter i { display: block; height: 100%; border-radius: 4px; }
+  .scribble { position: absolute; left: -2%; bottom: -.18em; width: 104%; height: .32em; overflow: visible; pointer-events: none; }
+  .scribble path { fill: none; stroke: var(--coral); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 1.4s 1s var(--ease) forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  h1 em { position: relative; display: inline-block; }
+  .bokeh { position: fixed; inset: 0; z-index: 4; pointer-events: none; }
+  .bokeh i { position: absolute; border-radius: 50%; filter: blur(14px); opacity: .55; will-change: transform; }
+  /* the app itself, tilted on a desk */
+  .demo { perspective: 1600px; margin-top: 28px; }
+  .app { transform: rotateX(14deg) rotateY(-12deg) rotateZ(2deg); transform-style: preserve-3d; transition: transform .6s var(--ease);
+    background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 60px 90px -40px rgba(90, 40, 20, .55), 0 0 0 1px rgba(22, 27, 30, .06); }
+  .app .bar { display: flex; gap: 7px; padding: 12px 16px; background: #f4efe8; } .app .bar i { width: 11px; height: 11px; border-radius: 50%; background: #e3d8cb; }
+  .app .bar i:first-child { background: #ff6157; } .app .bar i:nth-child(2) { background: #ffc02e; } .app .bar i:nth-child(3) { background: #2acb42; }
+  .app .in { display: grid; grid-template-columns: 180px 1fr; min-height: 340px; }
+  .app aside { background: #13796f; color: #e9fffb; padding: 18px; font: 600 14px/2.2 var(--sans); }
+  .app aside b { display: block; font: 800 20px var(--display); letter-spacing: -.03em; margin-bottom: 10px; }
+  .app aside span { display: block; opacity: .75; } .app aside span.on { opacity: 1; background: rgba(255, 255, 255, .14); border-radius: 8px; padding: 0 10px; margin: 0 -10px; }
+  .app main { padding: 18px 22px; }
+  .app .row { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid #f1ebe3; font: 500 15px var(--sans); }
+  .pill { font: 700 12px var(--mono); padding: 5px 10px; border-radius: 999px; }
+  .pill.late { background: #fde4dc; color: #c8401f; } .pill.soon { background: #fff1cf; color: #9a6a00; } .pill.ok { background: #dff3e7; color: #23794a; }
+  .app .who { color: var(--muted); font-size: 13px; }
+
   /* a moving band of what Lhůtník watches, between the film and the sections */
   .band { position: relative; z-index: 2; overflow: hidden; background: var(--ink); color: #fff7ec; transform: rotate(-2deg); margin: 0 -2vw 10vh; padding: 18px 0; }
   .band div { display: flex; gap: 42px; width: max-content; animation: slide 38s linear infinite; font: 900 clamp(22px, 2.4vw, 34px)/1 var(--display); letter-spacing: -.02em; }
@@ -163,8 +221,14 @@
     .chapter.first { min-height: 100vh; padding-bottom: 8vh; }
     .copy { padding: 22px 22px 24px 26px; border-radius: 22px; }
     .chapter.first .copy { background: rgba(255, 251, 245, .78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 22px; }
-    .stats { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(3, 1fr); gap: 8px; } .stat { padding: 12px 10px; } .stat b { font-size: 28px; } .stat small { font-size: 12px; line-height: 1.3; display: block; }
+    .chapter.first { padding-top: 92px; }
+    .cta { padding: 16px 20px; font-size: 17px; gap: 10px; white-space: nowrap; } .cta small { font-size: 13px; }
+    .bokeh { display: none; }
     .sparks { display: none; }
+    .bits { display: none; }
+    .chapter[data-n]::before { font-size: 140px; top: 10vh; }
+    .app { transform: none; } .app .in { grid-template-columns: 1fr; } .app aside { display: none; }
     .ghost { display: inline-block; margin: 16px 0 0; }
     .scrollhint, .rail { display: none; }
     .after { padding: 8vh 12px 0; }
@@ -175,7 +239,7 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
-    .sparks, .blobs { display: none; }
+    .sparks, .blobs, .bokeh { display: none; }
     .copy > * { opacity: 1; transform: none; }
   }
 </style>
@@ -195,12 +259,13 @@
     <g stroke="#1d2326" stroke-width="4" stroke-linecap="round"><path d="M100 125V75"/><path d="M100 125l32 18"/></g><circle cx="100" cy="125" r="7" fill="#e2603f"/></svg>
 </div>
 <canvas class="sparks" id="sparks" aria-hidden="true"></canvas>
+<div class="bokeh" id="bokeh" aria-hidden="true"><i style="left:-4vw;top:70vh;width:150px;height:150px;background:#ffbf3c" data-speed=".5"></i><i style="right:-3vw;top:20vh;width:110px;height:110px;background:#21a596" data-speed=".8"></i><i style="left:38vw;top:96vh;width:90px;height:90px;background:#ef5b36" data-speed=".65"></i></div>
 <div class="grain" aria-hidden="true"></div>
 
 <header>
   <a class="logo" href="#top">Lhůtník</a>
   <nav class="chapters" aria-label="Kapitoly">
-    <a href="#lhuty">Lhůty</a><a href="#sms">SMS</a><a href="#hotovo">Hotovo</a><a href="#lide">Lidé</a><a href="#obory">Obory</a><a href="#cena">Cena</a>
+    <a href="#lhuty">Lhůty</a><a href="#sms">SMS</a><a href="#hotovo">Hotovo</a><a href="#lide">Lidé</a><a href="#ukazka">Ukázka</a><a href="#obory">Obory</a><a href="#cena">Cena</a>
   </nav>
   <a class="login" href="#kontakt">Chci ukázku</a>
 </header>
@@ -208,9 +273,13 @@
 
 <main id="top">
   <section class="chapter first" data-scene="0">
+    <div class="bits" aria-hidden="true">
+      <div class="bit" data-speed=".18" style="left:min(47vw,700px);top:16vh;transform:rotate(9deg)"><div class="stamp"><span><b>30</b>dní zdarma</span></div></div>
+      <div class="bit tape paper" data-speed="-.12" style="left:min(40vw,600px);bottom:12vh;width:200px;transform:rotate(-6deg)">STK · Ford Transit<br><b>12. 12.</b> objednat!</div>
+    </div>
     <div class="copy">
       <div class="kicker">Lhůtník <b>●</b> pro malé a střední firmy</div>
-      <h1><span class="w" style="--d:0">Žádná</span> <span class="w" style="--d:1">lhůta</span> <em class="w" style="--d:2">nepropadne.</em></h1>
+      <h1><span class="w" style="--d:0">Žádná</span> <span class="w" style="--d:1">lhůta</span> <em class="w" style="--d:2">nepropadne.<svg class="scribble" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 60 4, 120 18, 180 9 S 270 6, 297 12"/></svg></em></h1>
       <p class="lead">Revize, STK, školení, pojistky, majetek i limity dohod na jednom místě. Lhůtník hlídá termíny a včas napíše tomu, kdo to má na starosti.</p>
       <div><a class="cta" href="#kontakt">Vyzkoušet zdarma <small>250 Kč/měs.</small></a><a class="ghost" href="#lhuty">Jak to funguje</a></div>
       <div class="stats"><div class="stat"><b data-count="250">250</b><small>Kč měsíčně za celou firmu</small></div><div class="stat"><b data-count="30">30</b><small>dní zdarma, bez karty</small></div><div class="stat"><b data-count="15">15</b><small>minut a máte hotovo</small></div></div>
@@ -218,7 +287,11 @@
     <div class="scrollhint"><i></i>Posuňte dolů</div>
   </section>
 
-  <section class="chapter" id="lhuty" data-scene="1">
+  <section class="chapter" id="lhuty" data-scene="1" data-n="01">
+    <div class="bits" aria-hidden="true">
+      <div class="bit cal" data-speed=".22" style="left:min(44vw,640px);top:14vh;transform:rotate(7deg)"><small>PROSINEC</small><b>12</b></div>
+      <div class="bit sticky" data-speed="-.15" style="left:min(41vw,610px);bottom:14vh;transform:rotate(-5deg)">revize elektro do pátku!!</div>
+    </div>
     <div class="copy">
       <div class="kicker">01 <b>●</b> Lhůty</div>
       <h2>Všechno, co má <em>termín.</em></h2>
@@ -227,7 +300,11 @@
     </div>
   </section>
 
-  <section class="chapter" id="sms" data-scene="2">
+  <section class="chapter" id="sms" data-scene="2" data-n="02">
+    <div class="bits" aria-hidden="true">
+      <div class="bit bubble in" data-speed=".2" style="left:min(43vw,630px);top:16vh;transform:rotate(-3deg)"><small>LHŮTNÍK · SMS</small>Jano, STK vozu 2AB 1234 vyprší za 9 dní.</div>
+      <div class="bit bubble out" data-speed="-.1" style="left:min(47vw,690px);top:31vh;transform:rotate(2deg)">Objednáno na úterý 👍</div>
+    </div>
     <div class="copy">
       <div class="kicker">02 <b>●</b> SMS a e-mail</div>
       <h2>Napíše <em>včas.</em> Ne pozdě.</h2>
@@ -235,7 +312,10 @@
     </div>
   </section>
 
-  <section class="chapter" id="hotovo" data-scene="3">
+  <section class="chapter" id="hotovo" data-scene="3" data-n="03">
+    <div class="bits" aria-hidden="true">
+      <div class="bit paper sheet-doc" data-speed=".16" style="left:min(42vw,620px);top:12vh;transform:rotate(6deg)"><h4>Protokol o revizi</h4><i></i><i style="width:80%"></i><i></i><i style="width:60%"></i><i></i><i style="width:70%"></i><span class="redstamp">PROVEDENO</span></div>
+    </div>
     <div class="copy">
       <div class="kicker">03 <b>●</b> Hotovo</div>
       <h2>Jeden klik. Další termín <em>sám.</em></h2>
@@ -243,7 +323,11 @@
     </div>
   </section>
 
-  <section class="chapter" id="lide" data-scene="4">
+  <section class="chapter" id="lide" data-scene="4" data-n="04">
+    <div class="bits" aria-hidden="true">
+      <div class="bit badge" data-speed=".2" style="left:min(43vw,640px);top:14vh;transform:rotate(-4deg)"><span class="av" style="background:#ef5b36">JN</span><b>Jana Nováková</b><small>HPP · BOZP za 3 týdny</small></div>
+      <div class="bit badge" data-speed="-.12" style="left:min(45vw,660px);bottom:16vh;transform:rotate(3deg)"><span class="av" style="background:#13796f">PS</span><b>Petr Svoboda</b><small>DPP · 212 / 300 h</small><span class="meter"><i style="width:71%;background:#ffbf3c"></i></span></div>
+    </div>
     <div class="copy">
       <div class="kicker">04 <b>●</b> Lidé a týmy</div>
       <h2>HPP, DPP, DPČ. <em>Pod kontrolou.</em></h2>
@@ -258,6 +342,21 @@
   <span>Revize elektro</span><span>STK</span><span>Školení BOZP</span><span>Hasicí přístroje</span><span>Pojistky</span><span>Zdravotní průkazy</span><span>Limity DPP</span><span>Revize zvedáků</span>
 </div></div>
 <div class="after">
+  <section class="sheet" id="ukazka">
+    <div class="kicker">Ukázka <b>●</b> takhle to vypadá</div>
+    <h2>Ráno jeden pohled. <em>Celý den klid.</em></h2>
+    <p class="lead">Červeně co je po lhůtě, žlutě co se blíží, zeleně co je v pořádku. U každé lhůty kdo ji má na starosti.</p>
+    <div class="demo" aria-hidden="true"><div class="app" id="tilt"><div class="bar"><i></i><i></i><i></i></div><div class="in">
+      <aside><b>Lhůtník</b><span class="on">Přehled</span><span>Lhůty</span><span>Lidé</span><span>Majetek</span><span>Kalendář</span></aside>
+      <main>
+        <div class="row"><span>Revize elektro · dílna</span><span class="who">Tomáš</span><span class="pill late">po lhůtě 4 dny</span></div>
+        <div class="row"><span>STK · Ford Transit 2AB 1234</span><span class="who">Jana</span><span class="pill soon">za 9 dní</span></div>
+        <div class="row"><span>Hasicí přístroje</span><span class="who">Petr</span><span class="pill soon">za 12 dní</span></div>
+        <div class="row"><span>Školení BOZP · celý tým</span><span class="who">Jana</span><span class="pill ok">za 3 týdny</span></div>
+        <div class="row"><span>Pojistka odpovědnosti</span><span class="who">Tonda</span><span class="pill ok">za 2 měsíce</span></div>
+      </main></div></div></div>
+  </section>
+
   <section class="sheet" id="obory">
     <div class="kicker">05 <b>●</b> Obory</div>
     <h2>Hotové šablony pro <em>váš obor.</em></h2>
@@ -308,7 +407,7 @@
 /* the page without 3D: nav highlight, the copy arriving, the trade templates */
 document.documentElement.classList.add("no3d");        // the flat picture until the 3D scene has drawn (or if it can't)
 (() => {
-  const chapters = [...document.querySelectorAll("[data-scene], #obory, #cena")];
+  const chapters = [...document.querySelectorAll("[data-scene], #ukazka, #obory, #cena")];
   const links = [...document.querySelectorAll("nav.chapters a")], rail = document.getElementById("rail");
   chapters.forEach(() => rail.append(document.createElement("i")));
   const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add("in"); }), { threshold: .35 });
@@ -323,6 +422,26 @@ document.documentElement.classList.add("no3d");        // the flat picture until
   };
   const head = document.querySelector("header");
   addEventListener("scroll", () => { onScroll(); head.classList.toggle("solid", scrollY > 40); }, { passive: true }); onScroll();
+
+  // depth: paper bits and the blurred foreground drift at their own speed as you scroll; the app tilts toward the mouse
+  const bits = [...document.querySelectorAll(".bit, .bokeh i")];
+  const base = new Map(bits.map(b => [b, b.style.transform || ""]));
+  const calmP = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const drift = () => {
+    if (calmP) return;
+    for (const b of bits) {
+      const sp = +b.dataset.speed || 0, host = b.closest(".chapter");
+      const y = host ? (host.getBoundingClientRect().top + host.offsetHeight / 2 - innerHeight / 2) * sp : -scrollY * sp;
+      b.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) ${base.get(b)}`;
+    }
+  };
+  addEventListener("scroll", () => requestAnimationFrame(drift), { passive: true }); drift();
+  const tilt = document.getElementById("tilt");
+  if (tilt && !calmP && matchMedia("(pointer: fine)").matches) {
+    tilt.parentElement.addEventListener("pointermove", e => { const r = tilt.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      tilt.style.transform = `rotateX(${(8 - y * 10).toFixed(1)}deg) rotateY(${(x * 14 - 6).toFixed(1)}deg)`; });
+    tilt.parentElement.addEventListener("pointerleave", () => { tilt.style.transform = ""; });
+  }
 
   // numbers count up when they come into view
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -456,7 +575,7 @@ function cardTexture(c) {
   g.fillStyle = bg; g.beginPath(); g.roundRect(34, 34, 92, 92, 22); g.fill();
   g.strokeStyle = fg; g.lineWidth = 9; g.beginPath(); g.arc(80, 80, 25, 0, Math.PI * 2); g.stroke();
   g.beginPath(); g.moveTo(80, 64); g.lineTo(80, 82); g.lineTo(92, 90); g.stroke();
-  g.fillStyle = "#1d2326"; g.font = "800 38px system-ui, -apple-system, Segoe UI, Arial, sans-serif"; g.fillText(c.t, 34, 186, 444);
+  g.fillStyle = "#1d2326"; g.font = "800 38px Onest, system-ui, -apple-system, Segoe UI, Arial, sans-serif"; g.fillText(c.t, 34, 186, 444);
   g.fillStyle = bg; g.beginPath(); g.roundRect(34, 214, Math.min(440, 34 + g.measureText(c.d).width * 0.95 + 40), 56, 28); g.fill();
   g.fillStyle = fg; g.font = "700 30px system-ui, -apple-system, Segoe UI, Arial, sans-serif"; g.fillText(c.d, 58, 252);
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; return tex;

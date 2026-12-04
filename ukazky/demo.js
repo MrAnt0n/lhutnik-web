@@ -4,6 +4,9 @@
   "use strict";
   const D = window.DEMO;
   const root = document.getElementById("demo");
+  // ?embed: only the app, no page around it (the home page shows it in a frame, and the screenshots are taken this way)
+  const EMBED = /[?&]embed\b/.test(location.search);
+  if (EMBED) document.documentElement.classList.add("embed");
   if (!D || !root) return;
 
   const DAY = 864e5;
@@ -71,7 +74,7 @@
   };
   root.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
     go(t.dataset.v);
-    if (innerWidth <= 900) root.querySelector(".app").scrollIntoView({ block: "start", behavior: "smooth" });
+    if (innerWidth <= 900 && !EMBED) root.querySelector(".app").scrollIntoView({ block: "start", behavior: "smooth" });
   }));
 
   let toastT;
@@ -252,4 +255,7 @@
 
   all();
   go(location.hash.slice(1));
+  // ?embed&open=N: start with deadline N's detail open (used for the home page's screenshot of a finished revision)
+  const opened = EMBED && location.search.match(/[?&]open=(\d+)/);
+  if (opened && items[+opened[1]]) { openDetail(+opened[1]); document.activeElement.blur(); }
 })();

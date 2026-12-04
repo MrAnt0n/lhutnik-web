@@ -171,7 +171,7 @@ dialog::backdrop { background: rgba(22, 27, 30, .45); backdrop-filter: blur(3px)
 .dlg dd { margin: 0; overflow-wrap: anywhere; }
 .dlg .acts { display: flex; gap: 8px; flex-wrap: wrap; }
 .dlg .x { float: right; border: 0; background: #f4efe8; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 18px; line-height: 1; }
-.toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 140%); background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 12px; z-index: 40;
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, calc(100% + 40px)); background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 12px; z-index: 40;
   font-weight: 600; font-size: 14px; transition: transform .35s var(--ease); max-width: calc(100vw - 24px); text-align: center; }
 .toast.on { transform: translate(-50%, 0); }
 
@@ -227,3 +227,10 @@ footer { max-width: 1240px; margin: 0 auto; padding: 0 20px 40px; color: var(--m
   .grid { grid-template-columns: minmax(0, 1fr); padding: 10px 12px 30px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+/* ?embed: just the app window, for the live demo on the home page and the screenshots */
+html.embed .ribbon, html.embed .top, html.embed .intro, html.embed .after, html.embed footer { display: none; }
+html.embed body { background: #fff; min-height: 0; }
+html.embed .wrap-app { padding: 0; }
+html.embed .app { margin: 0; border-radius: 0; box-shadow: none; max-width: none; }
+html.embed .app .bar { display: none; }

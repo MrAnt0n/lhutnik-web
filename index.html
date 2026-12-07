@@ -3,506 +3,317 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lhůtník · žádná lhůta nepropadne</title>
+<title>Lhůtník: revize, STK, školení a pojistky na jednom místě</title>
 <meta name="description" content="Lhůtník hlídá firmě revize, školení, STK, pojistky, majetek i limity dohod a včas pošle SMS nebo e-mail odpovědnému člověku. 250 Kč měsíčně, 30 dní zdarma.">
-<meta name="theme-color" content="#f3ebe0">
+<meta name="theme-color" content="#f6f7f4">
 <link rel="canonical" href="https://lhutnikapp.online/">
-<meta property="og:title" content="Lhůtník · žádná lhůta nepropadne">
+<meta property="og:title" content="Lhůtník: žádná lhůta nepropadne">
 <meta property="og:description" content="Revize, školení, STK, pojistky a majetek pod kontrolou. SMS a e-mail včas. 250 Kč měsíčně, 30 dní zdarma.">
 <meta property="og:url" content="https://lhutnikapp.online/">
 <meta property="og:locale" content="cs_CZ">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231e716b'/%3E%3Ccircle cx='16' cy='17' r='9' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3Cpath d='M16 12v5l3 2' stroke='%23fff' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2313796f'/%3E%3Ccircle cx='16' cy='17' r='9' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3Cpath d='M16 12v5l3 2' stroke='%23fff' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.bunny.net">
-<link rel="stylesheet" href="https://fonts.bunny.net/css?family=bricolage-grotesque:500,700,800|instrument-serif:400,400i|onest:400,500,600,700|jetbrains-mono:500,700&display=swap">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=onest:400,500,600,700&display=swap">
 <style>
-  /* A scroll story in warm clay colours, Lhůtník teal and chunky type. The pictures are real screenshots of the app,
-     taken from the clickable demos in ukazky/ (?embed mode), and the Ukázka section runs a demo live in a frame. No libraries. */
+  /* Lhůtník (redesigned 7 Dec 2026). Calm and practical, for owners of small Czech firms. One typeface (Onest), cool paper,
+     Lhůtník teal for actions, and the app's own red / amber / green only where they mean a deadline's state.
+     The one memorable thing is the plan of deadlines in the opening: its dates are counted from today. */
   :root {
-    --cream: #fbf1e4; --peach: #ffd6bd; --ink: #161b1e; --muted: #3f484c; --line: rgba(29, 35, 38, .12);
-    --teal: #13796f; --teal-2: #21a596; --coral: #ef5b36; --sun: #ffbf3c; --lilac: #b9a6ff; --sky: #8fd3ff; --card: rgba(255, 252, 247, .82);
-    --r: 10px; --ease: cubic-bezier(.2, .8, .2, 1);
-    --display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
-    --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
-    --sans: "Onest", ui-sans-serif, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --paper: #f6f7f4; --white: #ffffff; --ink: #1d2629; --muted: #56636a; --line: #dadfdb; --soft: #ebeee9;
+    --teal: #13796f; --teal-dark: #0e5d55; --red: #c23a2b; --amber: #a86d06; --green: #2e7d4f;
+    --font: "Onest", -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --wrap: 1120px;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; color: var(--ink); font: 18px/1.65 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden;
-    background: radial-gradient(120% 90% at 75% 20%, #fbf3ea 0%, var(--cream) 45%, var(--peach) 100%) fixed; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--font); -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
   a { color: var(--teal); }
+  img { max-width: 100%; display: block; }
+  :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+  .wrap { width: min(var(--wrap), 100% - 40px); margin: 0 auto; }
+  h1, h2, h3 { font-weight: 650; letter-spacing: -.02em; line-height: 1.12; margin: 0; }
+  h1 { font-size: clamp(36px, 4.6vw, 56px); max-width: 14em; }
+  h2 { font-size: clamp(28px, 3vw, 38px); max-width: 20em; }
+  h3 { font-size: 19px; letter-spacing: -.01em; }
+  p { margin: 0 0 14px; max-width: 62ch; }
+  .lead { font-size: clamp(18px, 1.5vw, 20px); color: var(--muted); }
 
-  html { overflow-x: clip; }
-  .blobs { position: fixed; inset: -10%; z-index: 0; pointer-events: none; filter: blur(70px); opacity: .75; }
-  .blobs i { position: absolute; border-radius: 50%; animation: drift 22s ease-in-out infinite alternate; }
-  .blobs i:nth-child(1) { width: 46vmax; height: 46vmax; left: 52%; top: -8%; background: #ffc9a8; }
-  .blobs i:nth-child(2) { width: 34vmax; height: 34vmax; left: 70%; top: 48%; background: #a8efe2; animation-duration: 27s; animation-delay: -6s; }
-  .blobs i:nth-child(3) { width: 30vmax; height: 30vmax; left: -6%; top: 58%; background: #ffe39a; animation-duration: 31s; animation-delay: -12s; }
-  .blobs i:nth-child(4) { width: 26vmax; height: 26vmax; left: 30%; top: 20%; background: #d9cfff; opacity: .6; animation-duration: 25s; animation-delay: -3s; }
-  @keyframes drift { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-6vw, 5vh) scale(1.12); } 100% { transform: translate(4vw, -4vh) scale(.94); } }
-  .grain { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: .35; mix-blend-mode: multiply;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .4 0 0 0 0 .35 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  /* header */
+  header { position: sticky; top: 0; z-index: 10; background: rgba(246, 247, 244, .94); border-bottom: 1px solid var(--line); }
+  @supports (backdrop-filter: blur(8px)) { header { background: rgba(246, 247, 244, .85); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); } }
+  header .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+  .logo { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 19px; color: var(--ink); text-decoration: none; letter-spacing: -.01em; }
+  .logo svg { flex: none; }
+  header nav { display: flex; gap: 24px; margin-left: auto; }
+  header nav a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 15.5px; }
+  header nav a:hover { color: var(--ink); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--teal); color: #fff; text-decoration: none; font-weight: 600;
+    font-size: 16px; padding: 12px 20px; border-radius: 8px; border: 1px solid var(--teal); transition: background .15s; }
+  .btn:hover { background: var(--teal-dark); border-color: var(--teal-dark); }
+  .btn.quiet { background: var(--white); color: var(--ink); border-color: var(--line); }
+  .btn.quiet:hover { border-color: var(--ink); background: var(--white); }
+  header .btn { padding: 9px 16px; font-size: 15px; }
 
-  /* header, like a film's title card */
-  header { position: fixed; inset: 0 0 auto; z-index: 10; padding: 28px 4vw 0; display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: 24px; }
-  .logo { background: #fffaf3; padding: 10px 16px; border-radius: 10px; font: 900 18px/1 var(--display); letter-spacing: .14em; color: var(--ink); text-decoration: none; text-transform: uppercase;
-    box-shadow: 0 10px 30px -18px rgba(80, 40, 20, .5); }
-  header { transition: background .3s, padding .3s, box-shadow .3s; }
-  header.solid { background: rgba(255, 249, 241, .82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); padding-top: 14px; padding-bottom: 14px; box-shadow: 0 10px 30px -24px rgba(90, 50, 30, .5); }
-  nav.chapters { justify-self: center; display: flex; gap: 28px; align-self: center; grid-column: 2; grid-row: 1; }
-  nav.chapters a { color: rgba(22, 27, 30, .78); text-decoration: none; font-size: 16px; font-weight: 600; position: relative; padding-bottom: 4px; transition: color .3s; }
-  nav.chapters a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 2px; background: var(--coral);
-    transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
-  nav.chapters a.on { color: var(--ink); } nav.chapters a.on::after { transform: scaleX(1); }
-  .login { grid-column: 3; justify-self: end; background: var(--teal); color: #fff; text-decoration: none; font-weight: 700; padding: 11px 18px; border-radius: 12px;
-    box-shadow: 0 12px 26px -14px var(--teal); transition: transform .2s var(--ease); }
-  .login:hover { transform: translateY(-2px); }
+  /* opening: the promise on the left, a plan of deadlines on the right */
+  .hero { padding: clamp(48px, 8vw, 96px) 0 clamp(56px, 8vw, 96px); }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .hero h1 { margin-bottom: 20px; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 18px; }
+  .hero .terms { color: var(--muted); font-size: 15.5px; margin: 0; }
+  .plan { background: var(--white); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 1px 2px rgba(29, 38, 41, .05), 0 12px 32px -18px rgba(29, 38, 41, .25); }
+  .plan header { position: static; background: none; backdrop-filter: none; border-bottom: 1px solid var(--line); padding: 14px 18px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .plan header b { font-weight: 650; }
+  .plan header span { color: var(--muted); font-size: 14px; }
+  .plan ol { list-style: none; margin: 0; padding: 0; }
+  .plan li { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 18px; border-bottom: 1px solid var(--soft); font-size: 15.5px; }
+  .plan li:last-child { border-bottom: 0; }
+  .plan .state { font-size: 13.5px; font-weight: 600; display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+  .plan .state::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+  .plan .late { color: var(--red); } .plan .soon { color: var(--amber); } .plan .ok { color: var(--green); }
+  .plan .what b { display: block; font-weight: 600; }
+  .plan .what small { color: var(--muted); font-size: 13.5px; }
+  .plan time { color: var(--muted); font-size: 14px; }
+  .sms { margin: 14px 0 0 auto; width: min(360px, 92%); background: var(--ink); color: #f2f4f3; border-radius: 12px 12px 4px 12px; padding: 12px 16px; font-size: 15px; line-height: 1.45; }
+  .sms small { display: block; color: #a9b4b8; font-size: 12.5px; margin-bottom: 3px; }
 
-  /* chapters: tall scroll sections, the copy sits left while the scene plays right */
-  main { position: relative; z-index: 2; }
-  .chapter { min-height: 115vh; display: flex; align-items: center; padding: 0 6vw; }
-  .chapter.first { min-height: 115vh; }
-  .copy { max-width: 560px; position: relative; z-index: 2; background: rgba(255, 251, 245, .86); backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3);
-    padding: clamp(26px, 3vw, 44px); border-radius: 28px; border: 1px solid rgba(255, 255, 255, .7); box-shadow: 0 40px 80px -48px rgba(120, 60, 30, .55); }
-  .copy::after { content: ""; position: absolute; left: 0; top: 28px; bottom: 28px; width: 5px; border-radius: 0 4px 4px 0;
-    background: linear-gradient(var(--coral), var(--sun), var(--teal-2)); }
-  .chapter.first .copy { max-width: 700px; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; border: 0; box-shadow: none; padding-left: 0; }
-  .chapter.first .copy::after { display: none; }
-  .kicker { font: 600 13px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--teal); margin-bottom: 18px; display: flex; gap: 10px; align-items: center; }
-  .kicker b { color: var(--coral); font-weight: 600; }
-  h1, h2 { font-family: var(--display); font-weight: 800; letter-spacing: -.045em; line-height: .95; margin: 0 0 22px; font-variation-settings: "wdth" 85; }
-  h1 { font-size: clamp(46px, 6vw, 96px); }
-  h1 .w { display: inline-block; animation: rise .9s var(--ease) both; animation-delay: calc(var(--d) * 90ms + .15s); }
-  @keyframes rise { from { opacity: 0; transform: translateY(.5em) rotate(4deg); } to { opacity: 1; transform: none; } }
-  h2 { font-size: clamp(34px, 4.2vw, 62px); }
-  h1 em, h2 em { font: italic 400 1.12em/0.9 var(--serif); letter-spacing: -.01em; padding-right: .06em; background: linear-gradient(90deg, var(--teal), var(--teal-2), var(--coral), var(--teal)); background-size: 300% 100%;
-    -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 8s linear infinite; }
-  @keyframes sheen { to { background-position: 300% 0; } }
-  .contact h2 em { background: linear-gradient(90deg, var(--sun), var(--coral), var(--sun)); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; }
-  .lead { font-size: clamp(18px, 1.4vw, 21px); color: var(--muted); max-width: 32em; margin: 0 0 28px; }
-  .cta { display: inline-flex; align-items: center; gap: 16px; background: var(--coral); color: #fff; text-decoration: none; padding: 18px 26px; font-weight: 800; font-size: 18px;
-    border-radius: 14px; box-shadow: 0 18px 34px -18px var(--coral); transition: transform .25s var(--ease), box-shadow .25s; position: relative; overflow: hidden; }
-  .cta::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.45) 50%, transparent 65%);
-    transform: translateX(-120%); animation: shine 3.6s var(--ease) infinite; }
-  @keyframes shine { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
-  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
-  .cta small { font: 500 15px var(--mono); opacity: .9; }
-  .cta:hover { transform: translateY(-3px); box-shadow: 0 24px 40px -18px var(--coral); }
-  .ghost { margin-left: 18px; color: var(--ink); font-weight: 650; text-decoration: none; border-bottom: 2px solid var(--line); padding-bottom: 2px; }
-  .ghost:hover { border-color: var(--ink); }
-  .facts { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-  .facts li { display: flex; gap: 12px; align-items: baseline; font-size: 17px; }
-  .facts li::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--teal); flex: none; transform: translateY(-2px); }
-  .scrollhint { position: absolute; bottom: 34px; left: 6vw; font: 500 13px var(--mono); color: var(--muted); display: flex; gap: 10px; align-items: center; }
-  .scrollhint i { width: 1px; height: 34px; background: var(--ink); opacity: .4; animation: drip 2s var(--ease) infinite; transform-origin: top; }
-  @keyframes drip { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+  /* sections */
+  section { padding: clamp(56px, 8vw, 96px) 0; border-top: 1px solid var(--line); scroll-margin-top: 64px; }
+  .head { margin-bottom: 36px; }
+  .head h2 { margin-bottom: 12px; }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 40px; }
+  .cols h3 { margin-bottom: 8px; }
+  .cols p { color: var(--muted); font-size: 16px; margin: 0; }
+  .shot { margin: 48px 0 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--white); }
+  .shot figcaption { padding: 10px 16px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; margin-top: 64px; }
+  .pair .shot { margin: 0; }
+  .phone { width: min(280px, 100%); border: 7px solid var(--ink); border-radius: 30px; overflow: hidden; background: var(--white); margin: 0 auto; aspect-ratio: 9 / 18; }
+  .phone img { height: 100%; width: 100%; object-fit: cover; object-position: top; }
+  .ticks { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 8px; }
+  .ticks li { padding-left: 26px; position: relative; }
+  .ticks li::before { content: ""; position: absolute; left: 2px; top: .5em; width: 12px; height: 7px; border-left: 2px solid var(--teal); border-bottom: 2px solid var(--teal); transform: rotate(-45deg); }
 
-  /* the copy arrives as you reach it */
-  .copy > * { opacity: 0; transform: translateY(30px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
-  .copy.in > * { opacity: 1; transform: none; }
-  .copy.in > *:nth-child(2) { transition-delay: .08s; } .copy.in > *:nth-child(3) { transition-delay: .16s; } .copy.in > *:nth-child(4) { transition-delay: .24s; }
+  /* live demo */
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .tabs button { font: 500 15px var(--font); color: var(--ink); background: var(--white); border: 1px solid var(--line); border-radius: 7px; padding: 8px 14px; cursor: pointer; }
+  .tabs button:hover { border-color: var(--ink); }
+  .tabs button[aria-selected="true"], .tabs button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .demo { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--white); }
+  .demo .bar { display: flex; align-items: center; gap: 12px; padding: 9px 14px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  .demo .bar a { margin-left: auto; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .demo iframe { display: block; width: 100%; height: min(720px, 78vh); border: 0; }
+  .note { color: var(--muted); font-size: 15px; margin-top: 12px; }
 
-  /* after the film: plain sections on cream cards */
-  .after { position: relative; z-index: 2; padding: 12vh 6vw 0; }
-  .sheet { background: var(--card); backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2); border-radius: 28px;
-    padding: clamp(28px, 5vw, 64px); max-width: 1180px; margin: 0 auto 4vh; box-shadow: 0 40px 80px -50px rgba(90, 50, 30, .45); }
-  .trades { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 0; }
-  .trade { border: 1.5px solid var(--line); border-radius: 999px; padding: 10px 18px; font-weight: 650; background: #fffdf9; cursor: pointer; font: 650 15px var(--sans); color: var(--ink);
-    transition: all .2s var(--ease); }
-  .trade[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
-  .duties { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px; }
-  .duty { background: #fffdf9; border: 1px solid var(--line); border-left: 5px solid var(--c, var(--teal-2)); border-radius: 16px; padding: 16px 18px; transition: transform .25s var(--ease), box-shadow .25s; animation: pop .5s var(--ease) both; animation-delay: calc(var(--i) * 50ms); }
-  .duty:hover { transform: translateY(-4px) rotate(-.4deg); box-shadow: 0 20px 30px -22px rgba(90, 50, 30, .5); }
-  .duty b { display: block; font-size: 17px; } .duty small { color: var(--muted); font: 500 13px var(--mono); }
-  @keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
-  .price { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
-  .amount { font: 900 clamp(64px, 9vw, 120px)/.9 var(--display); letter-spacing: -.05em; }
-  .amount small { display: block; font: 600 17px var(--sans); color: var(--muted); letter-spacing: 0; margin-top: 10px; }
-  .free { display: inline-block; font: 600 13px var(--mono); color: var(--teal); background: rgba(30, 113, 107, .1); padding: 6px 10px; border-radius: 999px; margin-bottom: 18px; }
-  .faq details { border-top: 1px solid var(--line); }
-  .faq details:last-child { border-bottom: 1px solid var(--line); }
-  .faq summary { cursor: pointer; list-style: none; padding: 20px 0; font-weight: 750; font-size: 18px; display: flex; justify-content: space-between; gap: 16px; }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: "+"; font: 400 26px/1 var(--sans); color: var(--coral); transition: transform .3s var(--ease); }
-  .faq details[open] summary::after { transform: rotate(45deg); }
-  .faq p { margin: 0 0 20px; color: var(--muted); max-width: 46em; }
-  .contact { background: var(--ink); color: #f6efe6; }
-  .contact h2 em { color: var(--sun); }
-  .contact p { color: rgba(246, 239, 230, .75); }
-  .mails { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
-  .mails a { color: var(--ink); background: #f6efe6; text-decoration: none; font-weight: 700; padding: 14px 18px; border-radius: 4px; overflow-wrap: anywhere; transition: transform .2s var(--ease); }
-  .mails a.main { background: var(--coral); color: #fff; }
-  .mails a:hover { transform: translateY(-2px); }
-  /* depth: giant outlined chapter numbers, paper bits around the cards, a blurred foreground */
-  .chapter { position: relative; }
-  .chapter[data-n]::before { content: attr(data-n); position: absolute; left: 2vw; top: 6vh; z-index: -1; pointer-events: none;
-    font: 800 clamp(160px, 26vw, 420px)/.8 var(--display); letter-spacing: -.06em; color: transparent; -webkit-text-stroke: 2px rgba(22, 27, 30, .09); }
-  .bits { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
-  .bit { position: absolute; will-change: transform; filter: drop-shadow(0 18px 22px rgba(90, 50, 30, .22)); }
-  .paper { background: #fffdf8; border-radius: 6px; padding: 16px 18px; font: 500 15px/1.35 var(--sans); color: var(--ink);
-    background-image: repeating-linear-gradient(transparent 0 27px, rgba(19, 121, 111, .12) 27px 28px); }
-  .tape::before { content: ""; position: absolute; top: -12px; left: 50%; width: 74px; height: 24px; transform: translateX(-50%) rotate(-4deg);
-    background: rgba(255, 214, 120, .7); box-shadow: 0 2px 4px rgba(0, 0, 0, .06); }
-  .sticky { background: #ffe07a; padding: 18px 18px 22px; width: 170px; font: italic 400 25px/1.05 var(--serif); border-radius: 2px 2px 14px 2px; }
-  .stamp { width: 132px; height: 132px; border-radius: 50%; display: grid; place-items: center; text-align: center; color: #fff; background: var(--coral);
-    font: 700 13px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; animation: spin 18s linear infinite; }
-  .stamp b { display: block; font: 800 40px/1 var(--display); letter-spacing: -.04em; text-transform: none; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .cal { width: 150px; background: #fffdf8; border-radius: 12px; overflow: hidden; text-align: center; }
-  .cal small { display: block; background: var(--coral); color: #fff; font: 700 13px var(--mono); letter-spacing: .14em; padding: 7px; }
-  .cal b { display: block; font: 800 74px/1.1 var(--display); letter-spacing: -.05em; position: relative; }
-  .cal b::after { content: ""; position: absolute; inset: 8px 24px; border: 3px solid var(--coral); border-radius: 50%; transform: rotate(-8deg); }
-  .bubble { max-width: 260px; padding: 12px 16px; border-radius: 20px; font: 500 15px/1.35 var(--sans); }
-  .bubble.in { background: #fff; border-bottom-left-radius: 6px; }
-  .bubble.out { background: #21a596; color: #fff; border-bottom-right-radius: 6px; }
-  .bubble small { display: block; font: 600 11px var(--mono); opacity: .6; margin-bottom: 4px; letter-spacing: .06em; }
-  .sheet-doc { width: 230px; height: 290px; padding: 22px; }
-  .sheet-doc h4 { margin: 0 0 10px; font: 800 17px var(--display); letter-spacing: -.02em; }
-  .sheet-doc i { display: block; height: 8px; border-radius: 4px; background: rgba(22, 27, 30, .1); margin: 9px 0; }
-  .redstamp { position: absolute; right: -26px; bottom: 46px; border: 4px solid #d83a24; color: #d83a24; padding: 6px 12px; border-radius: 8px;
-    font: 800 24px var(--display); letter-spacing: .04em; transform: rotate(-14deg); background: rgba(255, 255, 255, .5); mix-blend-mode: multiply; }
-  .badge { width: 230px; background: #fffdf8; border-radius: 16px; padding: 14px; display: grid; grid-template-columns: 46px 1fr; gap: 4px 12px; align-items: center; }
-  .badge .av { grid-row: span 2; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: #fff; font: 700 17px var(--display); }
-  .badge b { font: 700 16px var(--sans); } .badge small { color: var(--muted); font: 500 12px var(--mono); }
-  .badge .meter { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: rgba(22, 27, 30, .08); overflow: hidden; margin-top: 6px; }
-  .badge .meter i { display: block; height: 100%; border-radius: 4px; }
-  .scribble { position: absolute; left: -2%; bottom: -.18em; width: 104%; height: .32em; overflow: visible; pointer-events: none; }
-  .scribble path { fill: none; stroke: var(--coral); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 1.4s 1s var(--ease) forwards; }
-  @keyframes draw { to { stroke-dashoffset: 0; } }
-  h1 em { position: relative; display: inline-block; }
-  .bokeh { position: fixed; inset: 0; z-index: 4; pointer-events: none; }
-  .bokeh i { position: absolute; border-radius: 50%; filter: blur(14px); opacity: .55; will-change: transform; }
-  .tryit { margin: 40px 0 0; text-align: center; } .tryit .cta { white-space: normal; }
+  /* templates by trade */
+  .duties { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); columns: 2; column-gap: 48px; }
+  .duties li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--soft); break-inside: avoid; }
+  .duties li span { color: var(--muted); white-space: nowrap; }
 
-  /* a moving band of what Lhůtník watches, between the film and the sections */
-  .band { position: relative; z-index: 2; overflow: hidden; background: var(--ink); color: #fff7ec; transform: rotate(-2deg); margin: 0 -2vw 10vh; padding: 18px 0; }
-  .band div { display: flex; gap: 42px; width: max-content; animation: slide 38s linear infinite; font: 900 clamp(22px, 2.4vw, 34px)/1 var(--display); letter-spacing: -.02em; }
-  .band span::after { content: "✦"; color: var(--sun); margin-left: 42px; }
-  @keyframes slide { to { transform: translateX(-50%); } }
-  /* the cursor leaves a few warm sparks (canvas, desktop only) */
-  .sparks { position: fixed; inset: 0; z-index: 3; pointer-events: none; width: 100%; height: 100%; }
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 30px; }
-  .stat { background: #fffdf9; border-radius: 18px; padding: 18px; border: 1px solid var(--line); }
-  .stat b { display: block; font: 900 clamp(30px, 3vw, 44px)/1 var(--display); color: var(--teal); letter-spacing: -.03em; }
-  .stat small { color: var(--muted); font-size: 15px; }
-  footer { position: relative; z-index: 2; padding: 30px 6vw 50px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; color: var(--muted); font-size: 14px; }
+  /* how to start: a real sequence, so numbered */
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; counter-reset: s; }
+  .steps li { counter-increment: s; border-top: 2px solid var(--ink); padding-top: 16px; }
+  .steps li::before { content: counter(s) "."; display: block; font-weight: 650; font-size: 15px; color: var(--muted); margin-bottom: 6px; }
+  .steps p { color: var(--muted); font-size: 16px; margin: 8px 0 0; }
 
-  /* the progress rail, right edge */
-  .rail { position: fixed; right: 22px; top: 50%; transform: translateY(-50%); z-index: 9; display: grid; gap: 10px; }
-  .rail i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink); opacity: .18; transition: all .4s var(--ease); }
-  .rail i.on { opacity: 1; height: 22px; border-radius: 4px; background: var(--coral); }
+  /* price */
+  .price { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  .amount { font-size: clamp(56px, 7vw, 84px); font-weight: 650; letter-spacing: -.04em; line-height: 1; margin: 6px 0 10px; }
+  .amount small { font-size: 22px; font-weight: 500; letter-spacing: 0; color: var(--muted); }
 
+  /* questions */
+  .faq > * { max-width: 760px; }
+  details { border-bottom: 1px solid var(--line); }
+  details:first-of-type { border-top: 1px solid var(--line); }
+  summary { cursor: pointer; list-style: none; padding: 18px 36px 18px 0; font-weight: 600; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ""; position: absolute; right: 6px; top: 26px; width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .2s; }
+  details[open] summary::after { transform: rotate(225deg); top: 30px; }
+  details p { color: var(--muted); margin: -4px 0 18px; }
 
-  /* real screenshots of the app beside each chapter */
-  .chapter { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
-  .chapter.first { grid-template-columns: minmax(0, 660px) minmax(0, 1fr); }
-  .shot { margin: 0; position: relative; z-index: 2; perspective: 1800px; }
-  .win { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 60px 100px -50px rgba(90, 40, 20, .6), 0 0 0 1px rgba(22, 27, 30, .07); }
-  .shot .win { transform: rotateY(-10deg) rotateX(4deg); transform-origin: left center; transition: transform .8s var(--ease); }
-  .shot:hover .win { transform: rotateY(-3deg) rotateX(1deg); }
-  .win .bar { display: flex; gap: 7px; align-items: center; padding: 10px 14px; background: #f4efe8; }
-  .win .bar i { width: 11px; height: 11px; border-radius: 50%; background: #e3d8cb; flex: none; }
-  .win .bar i:first-child { background: #ff6157; } .win .bar i:nth-child(2) { background: #ffc02e; } .win .bar i:nth-child(3) { background: #2acb42; }
-  .win .bar span { margin-left: 8px; font: 500 12px var(--mono); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-  .win img, .phone img { display: block; width: 100%; height: auto; }
-  .phone { width: clamp(150px, 14vw, 210px); border: 8px solid #161b1e; border-radius: 32px; overflow: hidden; background: #fff;
-    aspect-ratio: 9 / 18; box-shadow: 0 50px 80px -40px rgba(60, 30, 15, .7); }
-  .phone img { height: 100%; object-fit: cover; object-position: top; }
-  .shot .phone { position: absolute; left: -7%; bottom: -16%; transform: rotate(-4deg); transition: transform .8s var(--ease); }
-  .shot:hover .phone { transform: rotate(-1deg) translateY(-8px); }
-  .shot.solo .phone { position: relative; left: auto; bottom: auto; width: clamp(220px, 21vw, 290px); margin: 0 auto; transform: rotate(3deg); }
-  .shot.solo:hover .phone { transform: rotate(0) translateY(-8px); }
-  .shot figcaption { margin-top: 16px; font: 500 12px var(--mono); letter-spacing: .06em; color: var(--muted); text-transform: uppercase; }
-  .shot.solo figcaption { text-align: center; margin-top: 22px; }
-  .first .shot figcaption { text-align: right; }
-  .first .shot { margin-right: -3vw; }
-  .chapter .copy { grid-column: 1; }
-
-  /* the live demo: a real Lhůtník demo running in a frame, switchable by trade */
-  .live { margin-top: 30px; }
-  .live-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-  .live-tabs button { border: 1.5px solid var(--line); border-radius: 999px; padding: 9px 16px; background: #fffdf9; cursor: pointer; font: 650 15px var(--sans); color: var(--ink); transition: all .2s var(--ease); }
-  .live-tabs button[aria-selected="true"] { background: var(--teal); color: #fff; border-color: var(--teal); }
-  .live .bar a { margin-left: auto; font: 600 13px var(--sans); color: var(--teal); text-decoration: none; white-space: nowrap; }
-  .live iframe { display: block; width: 100%; height: min(720px, 78vh); border: 0; background: #fff; }
-  .live .hint { margin: 14px 0 0; color: var(--muted); font-size: 15px; }
-  .trade-link { margin: 18px 0 0; } .trade-link a { font-weight: 700; text-decoration: none; border-bottom: 2px solid currentColor; }
-
-  /* how to start, in three steps */
-  .stepper { list-style: none; padding: 0; margin: 26px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; counter-reset: s; }
-  .stepper li { background: #fffdf9; border: 1px solid var(--line); border-radius: 20px; padding: 22px; position: relative; }
-  .stepper b { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font: 800 20px var(--display); margin-bottom: 14px; }
-  .stepper li:nth-child(2) b { background: var(--coral); } .stepper li:nth-child(3) b { background: var(--teal); }
-  .stepper h3 { margin: 0 0 6px; font: 800 21px/1.15 var(--display); letter-spacing: -.02em; }
-  .stepper p { margin: 0; color: var(--muted); font-size: 16px; }
-
-  /* phones: two buttons stay at hand at the bottom */
-  .dock { display: none; }
+  /* contact */
+  #kontakt { background: var(--ink); color: #eef1f0; border-top: 0; }
+  #kontakt .lead { color: #b6c0c3; }
+  #kontakt .btn.quiet { background: transparent; color: #eef1f0; border-color: #45535a; }
+  #kontakt .btn.quiet:hover { border-color: #eef1f0; }
+  #kontakt .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  footer { padding: 28px 0 40px; color: var(--muted); font-size: 14.5px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 
   @media (max-width: 900px) {
-    header { padding: 16px 16px 0; }
-    nav.chapters { display: none; }
-    .logo { font-size: 15px; padding: 9px 12px; }
-    .login { padding: 9px 14px; font-size: 15px; }
-    .copy { padding: 22px 22px 24px 26px; border-radius: 22px; }
-    .chapter.first .copy { background: rgba(255, 251, 245, .78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 22px; }
-    .stats { grid-template-columns: repeat(3, 1fr); gap: 8px; } .stat { padding: 12px 10px; } .stat b { font-size: 28px; } .stat small { font-size: 12px; line-height: 1.3; display: block; }
-    .cta { padding: 16px 20px; font-size: 17px; gap: 10px; white-space: nowrap; } .cta small { font-size: 13px; }
-    .bokeh { display: none; }
-    .sparks { display: none; }
-    .bits { display: none; }
-    .chapter, .chapter.first { grid-template-columns: minmax(0, 1fr); min-height: 0; align-items: start; padding: 80px 16px 40px; gap: 34px; }
-    .chapter.first { padding-top: 100px; }
-    .shot .win, .shot:hover .win { transform: none; }
-    .shot .phone { width: 30vw; left: auto; right: -2%; bottom: -12%; }
-    .first .shot figcaption { margin-left: 0; }
-    .shot.solo .phone { width: 62vw; }
-    .live iframe { height: 640px; }
-    .stepper { grid-template-columns: 1fr; }
-    .dock { display: flex; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 12; gap: 8px; padding: 8px;
-      background: rgba(22, 27, 30, .92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 18px; box-shadow: 0 20px 40px -20px rgba(0, 0, 0, .6);
-      transform: translateY(140%); transition: transform .4s var(--ease); }
-    .dock.show { transform: none; }
-    .dock a { flex: 1; text-align: center; padding: 12px 10px; border-radius: 12px; color: #fff; text-decoration: none; font-weight: 700; font-size: 15px; background: rgba(255, 255, 255, .1); }
-    .dock a.hot { background: var(--coral); }
-    footer { padding-bottom: 110px; }
-    .chapter[data-n]::before { font-size: 140px; top: 10vh; }
-    .ghost { display: inline-block; margin: 16px 0 0; }
-    .scrollhint, .rail { display: none; }
-    .after { padding: 8vh 12px 0; }
-    .duties { grid-template-columns: 1fr; }
-    .price { grid-template-columns: 1fr; }
+    header nav { display: none; }
+    header .btn { margin-left: auto; }
+    .hero .wrap, .pair, .price { grid-template-columns: minmax(0, 1fr); }
+    .cols, .steps { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .duties { columns: 1; }
+    .plan li { grid-template-columns: minmax(0, 1fr) auto; }
+    .plan .state { grid-column: 1 / -1; }
+    .demo iframe { height: 620px; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-    .sparks, .blobs, .bokeh { display: none; }
-    .copy > * { opacity: 1; transform: none; }
-  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
 </head>
 <body>
-<div class="blobs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<canvas class="sparks" id="sparks" aria-hidden="true"></canvas>
-<div class="bokeh" id="bokeh" aria-hidden="true"><i style="left:-4vw;top:70vh;width:150px;height:150px;background:#ffbf3c" data-speed=".5"></i><i style="right:-3vw;top:20vh;width:110px;height:110px;background:#21a596" data-speed=".8"></i><i style="left:38vw;top:96vh;width:90px;height:90px;background:#ef5b36" data-speed=".65"></i></div>
-<div class="grain" aria-hidden="true"></div>
-
 <header>
-  <a class="logo" href="#top">Lhůtník</a>
-  <nav class="chapters" aria-label="Kapitoly">
-    <a href="#lhuty">Lhůty</a><a href="#sms">SMS</a><a href="#hotovo">Hotovo</a><a href="#lide">Lidé</a><a href="#ukazka">Ukázka</a><a href="#obory">Obory</a><a href="#cena">Cena</a>
-  </nav>
-  <a class="login" href="#ukazka">Proklikat ukázku</a>
+  <div class="wrap">
+    <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#13796f"/><circle cx="16" cy="17" r="9" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M16 12v5l3 2" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>Lhůtník</a>
+    <nav aria-label="Hlavní">
+      <a href="#co-hlida">Co hlídá</a><a href="#ukazka">Ukázka</a><a href="#obory">Obory</a><a href="#cena">Cena</a><a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="btn" href="#ukazka">Proklikat ukázku</a>
+  </div>
 </header>
-<div class="rail" id="rail" aria-hidden="true"></div>
 
 <main id="top">
-  <section class="chapter first" data-scene="0">
-    <div class="bits" aria-hidden="true">
-      <div class="bit" data-speed=".18" style="right:3vw;top:13vh;transform:rotate(9deg);z-index:3"><div class="stamp"><span><b>30</b>dní zdarma</span></div></div>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Revize, STK a školení si pohlídá Lhůtník.</h1>
+        <p class="lead">Všechny termíny firmy na jednom místě: revize, školení, STK, pojistky, majetek i limity dohod. Lhůtník včas pošle SMS nebo e-mail tomu, kdo to má na starosti.</p>
+        <div class="actions"><a class="btn" href="#kontakt">Vyzkoušet 30 dní zdarma</a><a class="btn quiet" href="#ukazka">Proklikat ukázku</a></div>
+        <p class="terms">250 Kč měsíčně za celou firmu. Bez karty, bez instalace, zrušíte kdykoli.</p>
+      </div>
+      <div>
+        <div class="plan" aria-label="Ukázkový plán lhůt autoservisu">
+          <header><b>Autoservis Zelený klíč</b><span id="plan-today">Plán lhůt</span></header>
+          <ol id="plan">
+            <li><span class="state late">Po lhůtě 3 dny</span><span class="what"><b>Revize zvedáku č. 2</b><small>Petr Hladík</small></span><time>4. 12.</time></li>
+            <li><span class="state soon">Za 9 dní</span><span class="what"><b>STK, Octavia 2AB 1234</b><small>Jana Nováková</small></span><time>16. 12.</time></li>
+            <li><span class="state soon">Za 3 týdny</span><span class="what"><b>Školení BOZP, celá dílna</b><small>Petr Hladík</small></span><time>28. 12.</time></li>
+            <li><span class="state ok">V pořádku</span><span class="what"><b>Hasicí přístroje</b><small>Jana Nováková</small></span><time>3. 4.</time></li>
+            <li><span class="state ok">V pořádku</span><span class="what"><b>Pojištění odpovědnosti</b><small>Majitel</small></span><time>1. 7.</time></li>
+          </ol>
+        </div>
+        <p class="sms" id="sms"><small>SMS od Lhůtníku, Janě Novákové</small>STK vozu Octavia 2AB 1234 vyprší za 9 dní (16. 12.). Objednejte prosím termín.</p>
+      </div>
     </div>
-    <div class="copy">
-      <div class="kicker">Lhůtník <b>●</b> pro malé a střední firmy</div>
-      <h1><span class="w" style="--d:0">Žádná</span> <span class="w" style="--d:1">lhůta</span> <em class="w" style="--d:2">nepropadne.<svg class="scribble" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 60 4, 120 18, 180 9 S 270 6, 297 12"/></svg></em></h1>
-      <p class="lead">Revize, STK, školení, pojistky, majetek i limity dohod na jednom místě. Lhůtník hlídá termíny a včas napíše tomu, kdo to má na starosti.</p>
-      <div><a class="cta" href="#kontakt">Vyzkoušet zdarma <small>250 Kč/měs.</small></a><a class="ghost" href="#lhuty">Jak to funguje</a></div>
-      <div class="stats"><div class="stat"><b data-count="250">250</b><small>Kč měsíčně za celou firmu</small></div><div class="stat"><b data-count="30">30</b><small>dní zdarma, bez karty</small></div><div class="stat"><b data-count="15">15</b><small>minut a máte hotovo</small></div></div>
+  </div>
+
+  <section id="co-hlida">
+    <div class="wrap">
+      <div class="head">
+        <h2>Co Lhůtník dělá</h2>
+        <p class="lead">Nahradí tabulku v Excelu a lístečky na nástěnce. Ráno otevřete přehled a hned vidíte, co je po lhůtě, co se blíží a co je v pořádku.</p>
+      </div>
+      <div class="cols">
+        <div><h3>Hlídá každý termín</h3><p>Každá povinnost má interval, odpovědného člověka a vazbu na auto, stroj nebo zaměstnance. Šablona podle oboru je hotová za pár minut.</p></div>
+        <div><h3>Napíše včas</h3><p>S předstihem pošle SMS nebo e-mail přímo tomu, kdo termín řeší. Nikdo nemusí nic držet v hlavě.</p></div>
+        <div><h3>Další termín založí sám</h3><p>Po revizi kliknete „Provedeno“ a Lhůtník podle intervalu naplánuje další. Údaje umí přečíst i z fotky protokolu nebo z PDF.</p></div>
+      </div>
+      <figure class="shot"><img src="img/app-prehled.jpg" width="1600" height="975" alt="Přehled Lhůtníku: co je po lhůtě, co se blíží tento týden a měsíc a co je v pořádku" loading="lazy" decoding="async"><figcaption>Přehled ve skutečné aplikaci: po lhůtě, tento týden, tento měsíc, v pořádku.</figcaption></figure>
+      <div class="pair">
+        <div>
+          <h3>Lidé, úvazky a dohody</h3>
+          <p class="lead" style="font-size:17px">Ke každému člověku jeho školení, lékařské prohlídky a svěřený majetek. U DPP a DPČ Lhůtník počítá hodiny a upozorní dřív, než se překročí zákonný limit.</p>
+          <ul class="ticks"><li>Role majitel, manažer a uživatel: každý vidí jen svůj tým</li><li>Dvoufázové ověření, data každé firmy oddělená</li><li>Přílohy, certifikáty a protokoly u každé lhůty</li><li>Kalendář a export do Google Kalendáře</li></ul>
+        </div>
+        <figure class="shot"><img src="img/app-lide.jpg" width="1600" height="975" alt="Lidé v Lhůtníku: úvazky HPP, DPP a DPČ, prohlídky a hodiny na dohodu" loading="lazy" decoding="async"><figcaption>Lidé: úvazky, prohlídky a hodiny na dohodu.</figcaption></figure>
+      </div>
     </div>
-    <figure class="shot"><div class="win"><div class="bar"><i></i><i></i><i></i><span>app.lhutnik · Přehled</span></div><img src="img/app-prehled.jpg" width="1600" height="975" alt="Přehled Lhůtníku: co je po lhůtě, co se blíží tento týden a měsíc a co je v pořádku" fetchpriority="high" decoding="async"></div><div class="phone"><img src="img/phone-prehled.jpg" width="760" height="1520" alt="Lhůtník na mobilu: ranní přehled lhůt" decoding="async"></div><figcaption>Skutečné obrazovky z ukázky · zkuste si je níže</figcaption></figure>
-    <div class="scrollhint"><i></i>Posuňte dolů</div>
   </section>
 
-  <section class="chapter" id="lhuty" data-scene="1" data-n="01">
-    <div class="copy">
-      <div class="kicker">01 <b>●</b> Lhůty</div>
-      <h2>Všechno, co má <em>termín.</em></h2>
-      <p class="lead">Každá povinnost má interval, odpovědného člověka a vazbu na lidi nebo majetek. Ráno otevřete přehled a hned vidíte, co je po lhůtě, co se blíží a co je v pořádku.</p>
-      <ul class="facts"><li>Šablony podle oboru: hotové za pár minut</li><li>Přílohy, certifikáty a protokoly u každé lhůty</li><li>Kalendář a export do Google Kalendáře</li></ul>
-    </div>
-    <figure class="shot"><div class="win"><div class="bar"><i></i><i></i><i></i><span>app.lhutnik · Lhůty</span></div><img src="img/app-lhuty.jpg" width="1600" height="975" alt="Seznam lhůt v Lhůtníku s filtry podle stavu a oblasti" loading="lazy" decoding="async"></div><figcaption>Lhůty · filtr podle stavu, oblasti i hledání</figcaption></figure>
-  </section>
-
-  <section class="chapter" id="sms" data-scene="2" data-n="02">
-    <div class="copy">
-      <div class="kicker">02 <b>●</b> SMS a e-mail</div>
-      <h2>Napíše <em>včas.</em> Ne pozdě.</h2>
-      <p class="lead">S předstihem pošle SMS nebo e-mail přímo odpovědné osobě: „Jano, STK vozu 2AB 1234 vyprší za 9 dní." Nikdo nemusí nic hlídat v hlavě ani v Excelu.</p>
-    </div>
-    <figure class="shot solo"><div class="phone"><img src="img/phone-sms.jpg" width="760" height="1520" alt="Ukázka SMS připomínky od Lhůtníku na mobilu" loading="lazy" decoding="async"></div><figcaption>Takhle přijde SMS · ukázka</figcaption></figure>
-  </section>
-
-  <section class="chapter" id="hotovo" data-scene="3" data-n="03">
-    <div class="copy">
-      <div class="kicker">03 <b>●</b> Hotovo</div>
-      <h2>Jeden klik. Další termín <em>sám.</em></h2>
-      <p class="lead">Po revizi kliknete „Provedeno" a Lhůtník podle intervalu založí další termín. Údaje navíc umí přečíst z fotky protokolu nebo z PDF: vy jen zkontrolujete a uložíte.</p>
-    </div>
-    <figure class="shot"><div class="win"><div class="bar"><i></i><i></i><i></i><span>app.lhutnik · Revize zvedáku</span></div><img src="img/app-detail.jpg" width="1600" height="975" alt="Detail lhůty s tlačítkem Provedeno, termínem, odpovědnou osobou a přílohou" loading="lazy" decoding="async"></div><figcaption>Detail lhůty · „Provedeno“ založí další termín</figcaption></figure>
-  </section>
-
-  <section class="chapter" id="lide" data-scene="4" data-n="04">
-    <div class="copy">
-      <div class="kicker">04 <b>●</b> Lidé a týmy</div>
-      <h2>HPP, DPP, DPČ. <em>Pod kontrolou.</em></h2>
-      <p class="lead">Ke každému člověku jeho školení, prohlídky a majetek. U dohod Lhůtník počítá hodiny a upozorní dřív, než se překročí limit 300 hodin. Role majitel, manažer a uživatel: každý vidí jen svůj tým.</p>
-      <ul class="facts"><li>Dvoufázové ověření, data každé firmy oddělená</li><li>Koš s 30denní obnovou</li></ul>
-    </div>
-    <figure class="shot"><div class="win"><div class="bar"><i></i><i></i><i></i><span>app.lhutnik · Lidé</span></div><img src="img/app-lide.jpg" width="1600" height="975" alt="Lidé v Lhůtníku: úvazky HPP, DPP a DPČ, prohlídky a hodiny na dohodu" loading="lazy" decoding="async"></div><figcaption>Lidé · úvazky, prohlídky a hlídání 300 h na DPP</figcaption></figure>
-  </section>
-</main>
-
-<div class="band" aria-hidden="true"><div>
-  <span>Revize elektro</span><span>STK</span><span>Školení BOZP</span><span>Hasicí přístroje</span><span>Pojistky</span><span>Zdravotní průkazy</span><span>Limity DPP</span><span>Revize zvedáků</span>
-  <span>Revize elektro</span><span>STK</span><span>Školení BOZP</span><span>Hasicí přístroje</span><span>Pojistky</span><span>Zdravotní průkazy</span><span>Limity DPP</span><span>Revize zvedáků</span>
-</div></div>
-<div class="after">
-  <section class="sheet" id="ukazka">
-    <div class="kicker">Ukázka <b>●</b> takhle to vypadá</div>
-    <h2>Ráno jeden pohled. <em>Celý den klid.</em></h2>
-    <p class="lead">Červeně co je po lhůtě, žlutě co se blíží, zeleně co je v pořádku. U každé lhůty kdo ji má na starosti.</p>
-    <div class="live">
-      <div class="live-tabs" id="live-tabs" role="tablist" aria-label="Ukázka podle oboru">
+  <section id="ukazka">
+    <div class="wrap">
+      <div class="head">
+        <h2>Vyzkoušejte si to přímo tady</h2>
+        <p class="lead">Živá ukázka pro pět oborů. Klikejte na přehled, lhůty, lidi i připomínky. Firma i data jsou smyšlené a nic se nikam neposílá.</p>
+      </div>
+      <div class="tabs" id="live-tabs" role="tablist" aria-label="Ukázka podle oboru">
         <button type="button" role="tab" aria-selected="true" data-demo="autoservis" data-firm="Autoservis Zelený klíč">Autoservis</button>
         <button type="button" role="tab" aria-selected="false" data-demo="gastro" data-firm="Bistro U Modré konvice">Gastro</button>
         <button type="button" role="tab" aria-selected="false" data-demo="stavba" data-firm="Stavby Pevný základ">Stavba</button>
         <button type="button" role="tab" aria-selected="false" data-demo="sklad" data-firm="Logistika Rovná police">Sklad</button>
         <button type="button" role="tab" aria-selected="false" data-demo="kancelar" data-firm="Účetní kancelář Pečlivá">Kancelář</button>
       </div>
-      <div class="win"><div class="bar"><i></i><i></i><i></i><span id="live-name">app.lhutnik · Autoservis Zelený klíč · živá ukázka</span><a id="live-full" href="ukazky/autoservis.html">Celá obrazovka ↗</a></div>
-        <iframe id="live" src="ukazky/autoservis.html?embed" title="Živá ukázka Lhůtníku" loading="lazy"></iframe></div>
-      <p class="hint">Klikejte přímo tady: přehled, lhůty, lidé i připomínky fungují. Firma i data jsou smyšlené a nic se nikam neposílá.</p>
-    </div>
-    <p class="tryit"><a class="cta" href="ukazky/">Všechny ukázky na celou obrazovku <small>5 oborů</small></a></p>
-  </section>
-
-  <section class="sheet" id="obory">
-    <div class="kicker">05 <b>●</b> Obory</div>
-    <h2>Hotové šablony pro <em>váš obor.</em></h2>
-    <p class="lead">Vyberete obor a Lhůtník založí typické povinnosti. Doplníte jen data a lidi.</p>
-    <div class="trades" id="trades" role="group" aria-label="Obory"></div>
-    <div class="duties" id="duties" aria-live="polite"></div>
-    <p class="trade-link"><a id="trade-demo" href="ukazky/autoservis.html">Proklikat ukázku: Autoservis →</a></p>
-  </section>
-
-  <section class="sheet" id="zacit">
-    <div class="kicker">Jak začít</div>
-    <h2>Tři kroky. <em>Žádná instalace.</em></h2>
-    <ol class="stepper">
-      <li><b>1</b><h3>Proklikejte si ukázku</h3><p>Vyberte svůj obor a vyzkoušejte přehled, lhůty, lidi i připomínky. Bez registrace.</p></li>
-      <li><b>2</b><h3>Napište nám</h3><p>Založíme vám účet se šablonou vašeho oboru a s prvním nahráním dat pomůžeme.</p></li>
-      <li><b>3</b><h3>30 dní zdarma</h3><p>Lhůtník začne hlídat a psát. Pak 250 Kč měsíčně za firmu, zrušit jde kdykoli.</p></li>
-    </ol>
-  </section>
-
-  <section class="sheet" id="cena">
-    <div class="price">
-      <div>
-        <span class="free">Prvních 30 dní zdarma</span>
-        <div class="amount"><span data-count="250">250</span> Kč<small>měsíčně za firmu · bez závazků, zrušíte kdykoli ke konci měsíce</small></div>
+      <div class="demo">
+        <div class="bar"><span id="live-name">Autoservis Zelený klíč, ukázka</span><a id="live-full" href="ukazky/autoservis.html">Otevřít na celou obrazovku</a></div>
+        <iframe id="live" src="ukazky/autoservis.html?embed" title="Živá ukázka Lhůtníku" loading="lazy"></iframe>
       </div>
+      <p class="note">Na mobilu je pohodlnější <a href="ukazky/">otevřít ukázky na celou obrazovku</a>.</p>
+    </div>
+  </section>
+
+  <section id="obory">
+    <div class="wrap">
+      <div class="head">
+        <h2>Hotové šablony pro Váš obor</h2>
+        <p class="lead">Vyberete obor a Lhůtník založí typické povinnosti s jejich intervaly. Doplníte jen data a lidi.</p>
+      </div>
+      <div class="tabs" id="trades" role="group" aria-label="Obory"></div>
+      <ul class="duties" id="duties" aria-live="polite"></ul>
+      <p class="note"><a id="trade-demo" href="ukazky/autoservis.html">Proklikat ukázku pro autoservis</a></p>
+    </div>
+  </section>
+
+  <section id="zacit">
+    <div class="wrap">
+      <div class="head"><h2>Jak začít</h2></div>
+      <ol class="steps">
+        <li><h3>Proklikejte si ukázku</h3><p>Vyberte svůj obor a vyzkoušejte přehled, lhůty, lidi i připomínky. Bez registrace.</p></li>
+        <li><h3>Napište nám</h3><p>Založíme Vám účet se šablonou Vašeho oboru a s prvním nahráním dat pomůžeme.</p></li>
+        <li><h3>30 dní zdarma</h3><p>Lhůtník začne hlídat a psát. Pak 250 Kč měsíčně za firmu, zrušit jde kdykoli.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="cena">
+    <div class="wrap price">
       <div>
-        <ul class="facts">
-          <li>Neomezeně povinností, lidí a majetku</li><li>Připomínky e-mailem i SMS v ceně</li><li>Šablony podle oboru a čtení z fotky</li>
-          <li>Uživatelé a role pro celý tým</li><li>Kalendář, přílohy, export do Google Kalendáře</li><li>S prvním nahráním dat pomůžeme</li>
-        </ul>
-        <p><a class="cta" href="#kontakt">Vyzkoušet zdarma <small>30 dní</small></a></p>
+        <h2>Jedna cena za celou firmu</h2>
+        <div class="amount">250 Kč <small>měsíčně</small></div>
+        <p class="lead">Prvních 30 dní zdarma, bez karty. Bez závazků: zrušíte kdykoli ke konci měsíce.</p>
+        <a class="btn" href="#kontakt">Vyzkoušet zdarma</a>
+      </div>
+      <ul class="ticks">
+        <li>Neomezeně povinností, lidí a majetku</li><li>Připomínky e-mailem i SMS v ceně</li><li>Šablony podle oboru a čtení z fotky</li>
+        <li>Uživatelé a role pro celý tým</li><li>Kalendář, přílohy, export do Google Kalendáře</li><li>S prvním nahráním dat pomůžeme</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="otazky">
+    <div class="wrap faq">
+      <div class="head"><h2>Časté otázky</h2></div>
+      <details><summary>Musím něco instalovat?</summary><p>Ne. Lhůtník běží v prohlížeči na počítači i na mobilu. Přihlásíte se e-mailem nebo účtem Google.</p></details>
+      <details><summary>Kolik stojí SMS?</summary><p>Připomínky jsou v ceně. Kdyby Vaše firma potřebovala opravdu hodně SMS, domluvíme se předem.</p></details>
+      <details><summary>Jde to propojit s Google Kalendářem?</summary><p>Ano, lhůty exportujete do Google Kalendáře najednou (soubor .ics) nebo jednotlivě tlačítkem. Obousměrnou synchronizaci zatím nemáme.</p></details>
+      <details><summary>Jsou moje data v bezpečí?</summary><p>Data každé firmy jsou oddělená, přístup řídí role a týmy, přihlášení podporuje dvoufázové ověření a přílohy jsou uložené soukromě.</p></details>
+      <details><summary>Co když skončím?</summary><p>Žádné závazky. Zrušíte kdykoli ke konci měsíce a svá data si můžete vyexportovat.</p></details>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <div class="wrap">
+      <h2>Chcete začít, nebo se na něco zeptat?</h2>
+      <p class="lead" style="margin-top:12px">Pokud Vám něco chybí, nevíte si rady nebo chcete rovnou začít, napište nám. Odpovídáme do druhého dne.</p>
+      <div class="actions">
+        <a class="btn" href="mailto:tonda.pokorny@icloud.com,matej.pechac09@gmail.com?subject=Lh%C5%AFtn%C3%ADk%20%E2%80%93%20dotaz">Napsat nám</a>
+        <a class="btn quiet" href="mailto:tonda.pokorny@icloud.com?subject=Lh%C5%AFtn%C3%ADk">tonda.pokorny@icloud.com</a>
+        <a class="btn quiet" href="mailto:matej.pechac09@gmail.com?subject=Lh%C5%AFtn%C3%ADk">matej.pechac09@gmail.com</a>
       </div>
     </div>
   </section>
-
-  <section class="sheet faq">
-    <h2>Časté <em>otázky.</em></h2>
-    <details><summary>Musím něco instalovat?</summary><p>Ne. Lhůtník běží v prohlížeči na počítači i na mobilu. Přihlásíte se e-mailem nebo účtem Google.</p></details>
-    <details><summary>Kolik stojí SMS?</summary><p>Připomínky jsou v ceně. Kdyby vaše firma potřebovala opravdu hodně SMS, domluvíme se předem.</p></details>
-    <details><summary>Jde to propojit s Google Kalendářem?</summary><p>Ano, lhůty exportujete do Google Kalendáře najednou (soubor .ics) nebo jednotlivě tlačítkem. Obousměrnou synchronizaci zatím nemáme.</p></details>
-    <details><summary>Jsou moje data v bezpečí?</summary><p>Data každé firmy jsou oddělená, přístup řídí role a týmy, přihlášení podporuje dvoufázové ověření a přílohy jsou uložené soukromě.</p></details>
-    <details><summary>Co když skončím?</summary><p>Žádné závazky. Zrušíte kdykoli ke konci měsíce a svá data si můžete vyexportovat.</p></details>
-  </section>
-
-  <section class="sheet contact" id="kontakt">
-    <div class="kicker">Kontakt</div>
-    <h2>Máte ještě <em>otázky?</em></h2>
-    <p class="lead">Ukázky si proklikáte sami. Pokud vám něco chybí, nevíte si rady nebo chcete rovnou začít, napište nám. Odpovídáme do druhého dne.</p>
-    <div class="mails">
-      <a class="main" href="mailto:tonda.pokorny@icloud.com,matej.pechac09@gmail.com?subject=Lh%C5%AFtn%C3%ADk%20%E2%80%93%20dotaz">Napsat nám →</a>
-      <a href="mailto:tonda.pokorny@icloud.com?subject=Lh%C5%AFtn%C3%ADk">tonda.pokorny@icloud.com</a>
-      <a href="mailto:matej.pechac09@gmail.com?subject=Lh%C5%AFtn%C3%ADk">matej.pechac09@gmail.com</a>
-    </div>
-  </section>
-</div>
-<nav class="dock" id="dock" aria-label="Rychlé odkazy"><a href="#ukazka">Proklikat ukázku</a><a class="hot" href="#kontakt">Napsat nám</a></nav>
-<footer><span>© 2026 Lhůtník</span><span>Tento web nepoužívá cookies ani sledování.</span></footer>
+</main>
+<footer><div class="wrap"><span>© 2026 Lhůtník</span><span>Tento web nepoužívá cookies ani sledování.</span></div></footer>
 
 <script>
-/* the page without 3D: nav highlight, the copy arriving, the trade templates */
 (() => {
-  const chapters = [...document.querySelectorAll("[data-scene], #ukazka, #obory, #cena")];
-  const links = [...document.querySelectorAll("nav.chapters a")], rail = document.getElementById("rail");
-  chapters.forEach(() => rail.append(document.createElement("i")));
-  const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add("in"); }), { threshold: .35 });
-  document.querySelectorAll(".copy").forEach(c => seen.observe(c));
-  const onScroll = () => {
-    const mid = innerHeight * .5;
-    let at = 0;
-    chapters.forEach((c, i) => { if (c.getBoundingClientRect().top < mid) at = i; });
-    [...rail.children].forEach((d, i) => d.classList.toggle("on", i === at));
-    const id = chapters[at].id;
-    links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + id));
-  };
-  const head = document.querySelector("header");
-  addEventListener("scroll", () => { onScroll(); head.classList.toggle("solid", scrollY > 40); }, { passive: true }); onScroll();
-
-  // depth: paper bits and the blurred foreground drift at their own speed as you scroll
-  const bits = [...document.querySelectorAll(".bit, .bokeh i")];
-  const base = new Map(bits.map(b => [b, b.style.transform || ""]));
-  const calmP = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const drift = () => {
-    if (calmP) return;
-    for (const b of bits) {
-      const sp = +b.dataset.speed || 0, host = b.closest(".chapter");
-      const y = host ? (host.getBoundingClientRect().top + host.offsetHeight / 2 - innerHeight / 2) * sp : -scrollY * sp;
-      b.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) ${base.get(b)}`;
-    }
-  };
-  addEventListener("scroll", () => requestAnimationFrame(drift), { passive: true }); drift();
-
-  // numbers count up when they come into view
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const counted = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting || calm) return;
-    counted.unobserve(e.target);
-    const end = +e.target.dataset.count, t0 = performance.now();
-    const tick = now => { const k = Math.min(1, (now - t0) / 1200); e.target.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
-    requestAnimationFrame(tick);
-  }), { threshold: .6 });
-  document.querySelectorAll("[data-count]").forEach(n => counted.observe(n));
-
-  // warm sparks follow the mouse (desktop with a real pointer only)
-  const cv = document.getElementById("sparks");
-  if (!calm && matchMedia("(pointer: fine)").matches) {
-    const g = cv.getContext("2d"), dots = [], COL = ["#ef5b36", "#ffbf3c", "#21a596", "#b9a6ff"];
-    const size = () => { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; g.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); };
-    size(); addEventListener("resize", size);
-    addEventListener("pointermove", e => {
-      for (let k = 0; k < 2; k++) dots.push({ x: e.clientX, y: e.clientY, vx: (Math.random() - .5) * 1.6, vy: (Math.random() - .5) * 1.6 - .6, life: 1, r: 1.5 + Math.random() * 2.5, c: COL[(Math.random() * 4) | 0] });
-      if (dots.length > 140) dots.splice(0, dots.length - 140);
-    }, { passive: true });
-    const draw = () => {
-      g.clearRect(0, 0, innerWidth, innerHeight);
-      for (const d of dots) { d.x += d.vx; d.y += d.vy; d.vy += .03; d.life -= .022; if (d.life > 0) { g.globalAlpha = d.life; g.fillStyle = d.c; g.beginPath(); g.arc(d.x, d.y, d.r * d.life, 0, 7); g.fill(); } }
-      for (let k = dots.length - 1; k >= 0; k--) if (dots[k].life <= 0) dots.splice(k, 1);
-      requestAnimationFrame(draw);
-    };
-    draw();
+  // the plan of deadlines in the opening: dates counted from today, so it always reads true
+  const day = 864e5, now = new Date(); now.setHours(12, 0, 0, 0);
+  const fmt = d => `${d.getDate()}. ${d.getMonth() + 1}.`;
+  const rows = [[-3, "Revize zvedáku č. 2", "Petr Hladík"], [9, "STK, Octavia 2AB 1234", "Jana Nováková"], [21, "Školení BOZP, celá dílna", "Petr Hladík"],
+                [117, "Hasicí přístroje", "Jana Nováková"], [206, "Pojištění odpovědnosti", "Majitel"]];
+  const state = n => n < 0 ? ["late", `Po lhůtě ${-n} ${-n === 1 ? "den" : -n < 5 ? "dny" : "dní"}`] : n <= 14 ? ["soon", `Za ${n} ${n === 1 ? "den" : n < 5 ? "dny" : "dní"}`]
+    : n <= 45 ? ["soon", `Za ${Math.round(n / 7)} týdny`] : ["ok", "V pořádku"];
+  const plan = document.getElementById("plan");
+  plan.innerHTML = "";
+  for (const [n, what, who] of rows) {
+    const [cls, label] = state(n), d = new Date(+now + n * day), li = document.createElement("li");
+    li.innerHTML = `<span class="state ${cls}"></span><span class="what"><b></b><small></small></span><time datetime="${d.toISOString().slice(0, 10)}"></time>`;
+    li.querySelector(".state").textContent = label; li.querySelector("b").textContent = what; li.querySelector("small").textContent = who; li.querySelector("time").textContent = fmt(d);
+    plan.append(li);
   }
-
-  const T = {
-    "Autoservis": [["Revize zvedáků", "ročně"], ["STK firemních vozů", "2 roky"], ["Revize elektro dílny", "3 roky"], ["Školení BOZP", "ročně"], ["Hasicí přístroje", "ročně"], ["Pojistka odpovědnosti", "ročně"]],
-    "Gastro": [["Zdravotní průkazy", "při nástupu"], ["Školení HACCP", "ročně"], ["Revize plynu a digestoře", "ročně"], ["Deratizace", "čtvrtletně"], ["Limity DPP brigádníků", "300 h"], ["Hasicí přístroje", "ročně"]],
-    "Stavba": [["Školení BOZP", "ročně"], ["Strojní průkazy", "dle platnosti"], ["Revize nářadí", "6 měsíců"], ["Lékařské prohlídky", "2 roky"], ["STK techniky", "2 roky"], ["Pojištění zakázek", "dle smlouvy"]],
-    "Sklad": [["Revize regálů", "ročně"], ["Průkazy VZV", "dle platnosti"], ["Školení řidičů VZV", "ročně"], ["Revize vrat", "ročně"], ["Hasicí přístroje", "ročně"], ["Pojištění zásob", "ročně"]],
-    "Kancelář": [["Revize spotřebičů", "2 roky"], ["Školení BOZP a PO", "2 roky"], ["Nájemní smlouva", "výpovědní lhůta"], ["Pojistky", "ročně"], ["Licence a domény", "ročně"], ["Hasicí přístroje", "ročně"]],
-  };
+  document.getElementById("plan-today").textContent = "Dnes " + fmt(now);
+  const stk = new Date(+now + 9 * day);
+  document.getElementById("sms").lastChild.textContent = `STK vozu Octavia 2AB 1234 vyprší za 9 dní (${fmt(stk)}). Objednejte prosím termín.`;
 
   // the live demo: switch trades in the frame
   const live = document.getElementById("live"), liveName = document.getElementById("live-name"), liveFull = document.getElementById("live-full");
@@ -510,24 +321,27 @@
     document.querySelectorAll("#live-tabs button").forEach(x => x.setAttribute("aria-selected", String(x === b)));
     live.src = `ukazky/${b.dataset.demo}.html?embed`;
     liveFull.href = `ukazky/${b.dataset.demo}.html`;
-    liveName.textContent = `app.lhutnik · ${b.dataset.firm} · živá ukázka`;
+    liveName.textContent = `${b.dataset.firm}, ukázka`;
   }));
-  // phones: the dock appears once you've scrolled past the top
-  const dock = document.getElementById("dock");
-  addEventListener("scroll", () => dock.classList.toggle("show", scrollY > innerHeight * .6), { passive: true });
-  const trades = document.getElementById("trades"), duties = document.getElementById("duties");
-  const FILE = { "Autoservis": "autoservis", "Gastro": "gastro", "Stavba": "stavba", "Sklad": "sklad", "Kancelář": "kancelar" }, tradeDemo = document.getElementById("trade-demo");
+
+  // templates by trade
+  const T = {
+    "Autoservis": [["Revize zvedáků", "ročně"], ["STK firemních vozů", "2 roky"], ["Revize elektro dílny", "3 roky"], ["Školení BOZP", "ročně"], ["Hasicí přístroje", "ročně"], ["Pojistka odpovědnosti", "ročně"]],
+    "Gastro": [["Zdravotní průkazy", "při nástupu"], ["Školení HACCP", "ročně"], ["Revize plynu a digestoře", "ročně"], ["Deratizace", "čtvrtletně"], ["Limity DPP brigádníků", "300 h ročně"], ["Hasicí přístroje", "ročně"]],
+    "Stavba": [["Školení BOZP", "ročně"], ["Strojní průkazy", "dle platnosti"], ["Revize nářadí", "6 měsíců"], ["Lékařské prohlídky", "2 roky"], ["STK techniky", "2 roky"], ["Pojištění zakázek", "dle smlouvy"]],
+    "Sklad": [["Revize regálů", "ročně"], ["Průkazy VZV", "dle platnosti"], ["Školení řidičů VZV", "ročně"], ["Revize vrat", "ročně"], ["Hasicí přístroje", "ročně"], ["Pojištění zásob", "ročně"]],
+    "Kancelář": [["Revize spotřebičů", "2 roky"], ["Školení BOZP a PO", "2 roky"], ["Nájemní smlouva", "výpovědní lhůta"], ["Pojistky", "ročně"], ["Licence a domény", "ročně"], ["Hasicí přístroje", "ročně"]],
+  };
+  const FILE = { "Autoservis": ["autoservis", "autoservis"], "Gastro": ["gastro", "gastro"], "Stavba": ["stavba", "stavbu"], "Sklad": ["sklad", "sklad"], "Kancelář": ["kancelar", "kancelář"] };
+  const trades = document.getElementById("trades"), duties = document.getElementById("duties"), tradeDemo = document.getElementById("trade-demo");
   const show = name => {
     [...trades.children].forEach(b => b.setAttribute("aria-pressed", String(b.textContent === name)));
-    const tint = ["#21a596", "#ef5b36", "#ffbf3c", "#b9a6ff", "#8fd3ff", "#13796f"];
-    if (FILE[name]) { tradeDemo.href = `ukazky/${FILE[name]}.html`; tradeDemo.textContent = `Proklikat ukázku: ${name} →`; }
-    duties.innerHTML = T[name].map(([w, e], i) => `<div class="duty" style="--i:${i};--c:${tint[i]}"><b>${w}</b><small>${e}</small></div>`).join("");
+    duties.replaceChildren(...T[name].map(([w, e]) => { const li = document.createElement("li"), s = document.createElement("span"); li.textContent = w; s.textContent = e; li.append(s); return li; }));
+    tradeDemo.href = `ukazky/${FILE[name][0]}.html`; tradeDemo.textContent = `Proklikat ukázku pro ${FILE[name][1]}`;
   };
-  Object.keys(T).forEach(n => { const b = document.createElement("button"); b.className = "trade"; b.type = "button"; b.textContent = n; b.onclick = () => show(n); trades.append(b); });
+  Object.keys(T).forEach(n => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.onclick = () => show(n); trades.append(b); });
   show("Autoservis");
 })();
 </script>
-
-<noscript><style>.copy > * { opacity: 1; transform: none; }</style></noscript>
 </body>
 </html>

@@ -103,7 +103,7 @@
         <p>Do konce roku zbývá ${300 - p.h} h. Nad 300 h by dohoda musela být DPČ nebo HPP. Naplánujte směny s rezervou.</p>
         <button class="b" data-go="lide">Otevřít lidi</button></div></div>`).join("")}
       <div class="cols">${col("late", "var(--late)")}${col("week", "#d9870b")}${col("month", "#c9a100")}</div>
-      ${nextSms ? `<p class="next">📱 Další připomínka: <b>${esc(nextSms.n)}</b> → SMS pro ${esc(nextSms.w)} zítra v 7:00. <button class="b" data-sms="${nextSms.id}">Ukázat SMS</button></p>` : ""}`;
+      ${nextSms ? `<p class="next">📱 Další připomínka: <b>${esc(nextSms.n)}</b> → SMS dostane ${esc(nextSms.w)} zítra v 7:00. <button class="b" data-sms="${nextSms.id}">Ukázat SMS</button></p>` : ""}`;
     root.querySelectorAll("[data-late]").forEach(e => { const n = count("late"); e.textContent = n || ""; e.hidden = !n; });
   };
 

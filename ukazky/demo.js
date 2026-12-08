@@ -198,7 +198,7 @@
           <div class="mail">
             <div class="mh"><span>Od: <b>Lhůtník</b></span><span>Komu: <b>${esc(D.boss)}</b> (${esc(D.firm)})</span><span>Předmět: <b>Tento týden: ${count("late")} po lhůtě, ${count("week")} do 7 dní</b></span></div>
             <div class="mb"><h4>Dobré ráno.</h4>
-              <p>Tady je, co vás čeká v příštích 30 dnech:</p>
+              <p>Tady je, co Vás čeká v příštích 30 dnech:</p>
               ${digest.map(x => `<div class="it"><span>${esc(x.n)} · <small>${esc(x.w)}</small></span><span class="pill ${state(x.d)}">${label(x.d)}</span></div>`).join("")}
               <p style="margin-top:12px">Odpovědní lidé dostali SMS. Vše ostatní je v pořádku.</p>
               <a class="go" href="#lhuty" data-go="lhuty">Otevřít Lhůtník</a>

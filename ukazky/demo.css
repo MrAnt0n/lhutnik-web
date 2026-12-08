@@ -200,7 +200,7 @@ footer { max-width: 1240px; margin: 0 auto; padding: 0 20px 40px; color: var(--m
 .demo-card .open { margin-top: auto; font-weight: 800; color: var(--c); }
 
 @media (max-width: 900px) {
-  .app { scroll-margin-top: 70px; } /* a tapped tab scrolls the app up: keep it clear of the sticky .ribbon */
+  .ribbon { position: static; } /* on phones the banner scrolls away, so it never covers the app's sticky tab bar */
   .shell { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .side { flex-direction: row; padding: 8px; gap: 4px; position: sticky; top: 0; }
   .side .brand, .side .firm, .side .foot { display: none; }

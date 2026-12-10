@@ -28,6 +28,8 @@
   body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--font); -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
   a { color: var(--teal); }
   img { max-width: 100%; display: block; }
+  .skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--teal-dark); color: #fff; padding: 10px 16px; border-radius: 8px; font-weight: 600; text-decoration: none; }
+  .skip:focus { top: 12px; }
   :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
   .wrap { width: min(var(--wrap), 100% - 40px); margin: 0 auto; }
   h1, h2, h3 { font-weight: 650; letter-spacing: -.02em; line-height: 1.12; margin: 0; }
@@ -152,6 +154,7 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#top">Přeskočit na obsah</a>
 <header>
   <div class="wrap">
     <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#13796f"/><circle cx="16" cy="17" r="9" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M16 12v5l3 2" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>Lhůtník</a>

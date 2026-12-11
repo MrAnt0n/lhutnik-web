@@ -1,261 +1,217 @@
-/* Lhůtník — clickable demo engine. Each demo page sets window.DEMO (fictional firm, deadlines, people) and loads this file.
-   Deadlines are stored as "days from today", so the demo always looks current. Nothing is saved or sent anywhere. */
+/* Lhůtník: clickable demo engine, a static copy of the real app's demo (Base44: src/components/demo/*).
+   Each page sets window.DEMO = { company: {name, industry}, people, assets, obligations } in the app's own data model;
+   an obligation's `d` is its next deadline in days from today (null = no date yet). Nothing is saved or sent. */
 (() => {
-  "use strict";
+  const APP = "https://lhutnik-term-flow.base44.app";
   const D = window.DEMO;
-  const root = document.getElementById("demo");
-  // ?embed: only the app, no page around it (the home page shows it in a frame, and the screenshots are taken this way)
-  const EMBED = /[?&]embed\b/.test(location.search);
-  if (EMBED) document.documentElement.classList.add("embed");
-  if (!D || !root) return;
+  const embed = new URLSearchParams(location.search).has("embed");
 
-  const DAY = 864e5;
-  const today = new Date(); today.setHours(0, 0, 0, 0);
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const dateOf = d => new Date(today.getTime() + d * DAY);
-  const fmt = d => { const x = dateOf(d); return `${x.getDate()}. ${x.getMonth() + 1}. ${x.getFullYear()}`; };
-  const dny = n => n === 1 ? "den" : n >= 2 && n <= 4 ? "dny" : "dní";
-  const state = d => d < 0 ? "late" : d <= 7 ? "week" : d <= 30 ? "month" : "ok";
-  const label = d => {
-    if (d < 0) return `po lhůtě ${-d} ${dny(-d)}`;
-    if (d === 0) return "dnes";
-    if (d === 1) return "zítra";
-    if (d <= 30) return `za ${d} ${dny(d)}`;
-    if (d < 70) { const w = Math.round(d / 7); return `za ${w} ${w <= 4 ? "týdny" : "týdnů"}`; }
-    return `za ${Math.round(d / 30)} měs.`;
+  // lucide icons, as the app uses them
+  const P = {
+    calendarClock: '<path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><path d="M17.5 17.5 16 16.3V14"/><circle cx="16" cy="16" r="6"/>',
+    flask: '<path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/>',
+    logOut: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
+    dash: '<rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>',
+    calDays: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/>',
+    clip: '<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>',
+    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    boxes: '<path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"/><path d="m7 16.5-4.74-2.85"/><path d="m7 16.5 5-3"/><path d="M7 16.5v5.17"/><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"/><path d="m17 16.5-5-3"/><path d="m17 16.5 4.74-2.85"/><path d="M17 16.5v5.17"/><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"/><path d="M12 8 7.26 5.15"/><path d="m12 8 4.74-2.85"/><path d="M12 13.5V8"/>',
+    file: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+    settings: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+    lock: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+    alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+    clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    checkCircle: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+    dashed: '<path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/>',
+    arrowRight: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
+    pencil: '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',
+    trash: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/>',
+    sparkles: '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/>',
+    left: '<path d="m15 18-6-6 6-6"/>', right: '<path d="m9 18 6-6-6-6"/>',
   };
-  const GROUPS = { late: "Po lhůtě", week: "Tento týden", month: "Tento měsíc", ok: "V pořádku" };
+  const ic = (k, cls = "") => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[k]}</svg>`;
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  const items = D.items.map((it, i) => ({ id: i, ...it }));
-  const people = D.people;
-  const personOf = name => people.find(p => p.n === name);
-  const initials = n => n.split(" ").map(w => w[0]).join("").slice(0, 2);
-  const AV = ["#13796f", "#ef5b36", "#b08a00", "#7b62e0", "#1f6a9c", "#c2477a", "#3e8e41"];
-  const sorted = () => [...items].sort((a, b) => a.d - b.d);
-  const count = s => items.filter(it => state(it.d) === s).length;
-
-  const ICONS = {
-    prehled: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>',
-    lhuty: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>',
-    lide: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M22 21c0-3-2-5-5-5.5"/></svg>',
-    pripominky: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>',
+  // dates (the app's src/lib/cz.js)
+  const pad = n => String(n).padStart(2, "0");
+  const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d, 12); };
+  const today = () => { const d = new Date(); d.setHours(12, 0, 0, 0); return d; };
+  const inDays = n => { const d = today(); d.setDate(d.getDate() + n); return iso(d); };
+  const addMonths = (s, m) => { const d = parse(s), day = d.getDate(); d.setDate(1); d.setMonth(d.getMonth() + m); const last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); d.setDate(Math.min(day, last)); return iso(d); };
+  const daysUntil = s => s ? Math.round((parse(s) - today()) / 864e5) : null;
+  const fmt = s => { if (!s) return "—"; const d = parse(s); return `${d.getDate()}. ${d.getMonth() + 1}. ${d.getFullYear()}`; };
+  const SOON = 30;
+  const status = s => {
+    if (!s) return { key: "todo", label: "Doplnit datum" };
+    const n = daysUntil(s);
+    return n < 0 ? { key: "overdue", label: "Po lhůtě" } : n <= SOON ? { key: "soon", label: "Blíží se" } : { key: "ok", label: "V pořádku" };
   };
+  const badge = s => { const st = status(s); return `<span class="badge st-${st.key}"><i></i>${st.label}</span>`; };
+  const CAT = { "Školení": "#0ea5e9", "Lékařská prohlídka": "#10b981", "Řidičské oprávnění": "#6366f1", "Vozidlo": "#f59e0b", "Revize zařízení": "#f97316",
+    "Požární ochrana": "#ef4444", "Pojištění": "#8b5cf6", "Smlouva": "#64748b", "Jiné": "#14b8a6" };
+  const catColor = c => CAT[c] || "#94a3b8";
+  const CATEGORIES = Object.keys(CAT), PERSON_TYPES = ["HPP", "DPP", "DPČ", "Brigádník", "OSVČ"], ASSET_CATEGORIES = ["Vozidlo", "Stroj", "Požární technika", "IT", "Jiné"];
+  const INTERVALS = [["0", "Bez opakování"], ["3", "Každé 3 měsíce"], ["6", "Každých 6 měsíců"], ["12", "Každý rok"], ["24", "Každé 2 roky"], ["60", "Každých 5 let"]];
 
-  /* ---------- skeleton ---------- */
-  root.innerHTML = `
-  <div class="app" role="application" aria-label="Ukázka aplikace Lhůtník">
-    <div class="bar"><i></i><i></i><i></i><span>app.lhutnik · ${esc(D.firm)} · ukázka</span></div>
-    <div class="shell">
-      <nav class="side" role="tablist" aria-label="Části aplikace">
-        <div class="brand">Lhůtník</div>
-        <div class="firm">${esc(D.firm)}<br>${esc(D.place)}</div>
-        <button class="tab" role="tab" data-v="prehled">${ICONS.prehled}<span>Přehled</span><em class="n" data-late></em></button>
-        <button class="tab" role="tab" data-v="lhuty">${ICONS.lhuty}<span>Lhůty</span></button>
-        <button class="tab" role="tab" data-v="lide">${ICONS.lide}<span>Lidé</span></button>
-        <button class="tab" role="tab" data-v="pripominky">${ICONS.pripominky}<span>Připomínky</span></button>
-        <div class="foot">Šablona: <b>${esc(D.obor)}</b><br>${items.length} hlídaných lhůt · ${people.length} lidí</div>
-      </nav>
-      <section class="view" id="v-prehled" role="tabpanel"></section>
-      <section class="view" id="v-lhuty" role="tabpanel" hidden></section>
-      <section class="view" id="v-lide" role="tabpanel" hidden></section>
-      <section class="view" id="v-pripominky" role="tabpanel" hidden></section>
-    </div>
-  </div>
-  <dialog id="dlg"></dialog>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>`;
-
-  const $ = s => root.querySelector(s);
-  const views = ["prehled", "lhuty", "lide", "pripominky"];
-  const go = v => {
-    if (!views.includes(v)) v = "prehled";
-    root.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.v === v)));
-    views.forEach(x => { $("#v-" + x).hidden = x !== v; });
-    if (location.hash.slice(1) !== v) history.replaceState(null, "", "#" + v);
+  // state
+  let uid = 100;
+  const S = {
+    company: D.company,
+    people: D.people.map(p => ({ active: true, ...p })),
+    assets: D.assets.map(a => ({ active: true, ...a })),
+    obligations: D.obligations.map(o => ({ ...o, next_due_date: o.d == null ? null : inDays(o.d) })),
   };
-  root.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
-    go(t.dataset.v);
-    if (innerWidth <= 900 && !EMBED) root.querySelector(".app").scrollIntoView({ block: "start", behavior: "smooth" });
-  }));
+  const NAV = [["prehled", "Přehled", "dash"], ["kalendar", "Kalendář", "calDays"], ["povinnosti", "Povinnosti", "clip"], ["lide", "Lidé", "users"], ["majetek", "Majetek", "boxes"]];
+  let view = (location.hash.slice(1) || "prehled"), filter = "all", month = (() => { const d = today(); d.setDate(1); return d; })(), selected = null;
+  if (!NAV.some(n => n[0] === view)) view = "prehled";
 
-  let toastT;
-  const toast = msg => { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2600); };
+  const complete = id => { const o = S.obligations.find(x => x.id === id); if (!o) return; const base = o.next_due_date || iso(today()); o.last_done_date = iso(today()); o.next_due_date = o.interval_months ? addMonths(base, o.interval_months) : null; render(); };
+  const remove = (list, id) => { S[list] = S[list].filter(x => x.id !== id); render(); };
 
-  /* ---------- Přehled ---------- */
-  const dppHot = people.filter(p => p.t === "DPP" && p.h >= 240);
-  const mini = it => `<button class="mini" data-id="${it.id}"><b>${esc(it.n)}</b><span><em>${esc(it.w)}</em><span class="pill ${state(it.d)}">${label(it.d)}</span></span></button>`;
-  const renderPrehled = () => {
-    const s = sorted();
-    const col = (key, c) => {
-      const list = s.filter(it => state(it.d) === key);
-      return `<div class="col" style="--c:${c}"><h3>${GROUPS[key]} · ${list.length}</h3>${list.length ? list.slice(0, 5).map(mini).join("") + (list.length > 5 ? `<button class="b" data-filter="${key}">+ dalších ${list.length - 5}</button>` : "") : '<p class="empty">Nic. Klid.</p>'}</div>`;
-    };
-    const nextSms = s.find(it => it.d >= 0 && it.d <= 14);
-    $("#v-prehled").innerHTML = `
-      <h2>Dobré ráno.</h2>
-      <p class="sub">${esc(D.firm)} · ${fmt(0)} · co hoří, co se blíží a co je v pořádku.</p>
-      <div class="tiles">
-        <button class="tile t-late" data-filter="late"><b>${count("late")}</b><small>Po lhůtě</small><i>vyřešit hned</i></button>
-        <button class="tile t-week" data-filter="week"><b>${count("week")}</b><small>Tento týden</small><i>do 7 dní</i></button>
-        <button class="tile t-month" data-filter="month"><b>${count("month")}</b><small>Tento měsíc</small><i>do 30 dní</i></button>
-        <button class="tile t-ok" data-filter="ok"><b>${count("ok")}</b><small>V pořádku</small><i>víc než měsíc</i></button>
-      </div>
-      ${dppHot.map(p => `<div class="alert"><span class="ic">!</span><div><b>${esc(p.n)} má odpracováno ${p.h} h z 300 h na DPP</b>
-        <p>Do konce roku zbývá ${300 - p.h} h. Nad 300 h by dohoda musela být DPČ nebo HPP. Naplánujte směny s rezervou.</p>
-        <button class="b" data-go="lide">Otevřít lidi</button></div></div>`).join("")}
-      <div class="cols">${col("late", "var(--late)")}${col("week", "#d9870b")}${col("month", "#c9a100")}</div>
-      ${nextSms ? `<p class="next">📱 Další připomínka: <b>${esc(nextSms.n)}</b> → SMS dostane ${esc(nextSms.w)} zítra v 7:00. <button class="b" data-sms="${nextSms.id}">Ukázat SMS</button></p>` : ""}`;
-    root.querySelectorAll("[data-late]").forEach(e => { const n = count("late"); e.textContent = n || ""; e.hidden = !n; });
+  // pages
+  const overview = () => {
+    const c = { overdue: 0, soon: 0, ok: 0, todo: 0 };
+    S.obligations.forEach(o => { c[status(o.next_due_date).key]++; });
+    const cards = [["overdue", "Po lhůtě", "alert", "c-red"], ["soon", "Blíží se", "clock", "c-amber"], ["ok", "V pořádku", "checkCircle", "c-em"], ["todo", "Doplnit datum", "dashed", "c-slate"]];
+    const up = S.obligations.filter(o => o.next_due_date).sort((a, b) => a.next_due_date.localeCompare(b.next_due_date)).slice(0, 6);
+    return `<div class="stack lg">
+      <div class="ph"><div><h1>Přehled</h1><p>Ukázková firma ${esc(S.company.name)} · ${esc(S.company.industry)}</p></div></div>
+      <div class="stats">${cards.map(([k, l, i, cl]) => `<div class="card stat"><div class="ic ${cl}">${ic(i, "s5")}</div><div class="n">${c[k]}</div><div class="l">${l}</div></div>`).join("")}</div>
+      <div class="card list-card"><div class="lc-head"><h2>Nejbližší lhůty</h2><button class="link" data-go="povinnosti">Všechny povinnosti ${ic("arrowRight", "s35")}</button></div>
+        ${up.length ? `<ul class="rows hover">${up.map(o => { const d = daysUntil(o.next_due_date); return `<li>
+          <div class="grow"><div class="ttl">${esc(o.title)}</div><div class="meta"><span class="cat"><span class="dot" style="background:${catColor(o.category)}"></span>${esc(o.category)}</span>${o.responsible_user ? `<span class="hide-sm">${esc(o.responsible_user)}</span>` : ""}</div></div>
+          <div class="when"><div class="d">${fmt(o.next_due_date)}</div><div class="r">${d < 0 ? `přes ${-d} dní` : `za ${d} dní`}</div></div>
+          <div class="hide-sm">${badge(o.next_due_date)}</div>
+          <button class="btn btn-outline" data-done="${o.id}" title="Označit jako splněné">${ic("check", "s35")}Splněno</button></li>`; }).join("")}</ul>`
+          : `<div class="empty"><div class="ei">${ic("dashed", "s5")}</div><h3>Zatím žádné lhůty</h3><p>Přidejte povinnost v sekci Povinnosti.</p></div>`}</div>
+      <div class="tip"><div class="h">${ic("sparkles", "s4")}<h2>Co si v demu vyzkoušet</h2></div><ul>
+        <li>Klikněte na „Splněno“ a termín se posune o další interval.</li><li>Přidejte si vlastní povinnost s termínem a odpovědnou osobou.</li><li>Upravte lidi a majetek, ať vidíte, jak jdou dohromady.</li></ul></div></div>`;
   };
 
-  /* ---------- Lhůty ---------- */
-  let fState = "all", fCat = "all", fText = "";
-  const cats = [...new Set(items.map(it => it.c))];
-  const renderLhuty = () => {
-    const s = sorted();
-    const chipS = (k, t) => `<button class="chip" data-s="${k}" aria-pressed="${fState === k}">${t}<span class="c">${k === "all" ? items.length : count(k)}</span></button>`;
-    const chipC = (k, t) => `<button class="chip" data-c="${esc(k)}" aria-pressed="${fCat === k}">${esc(t)}</button>`;
-    const list = s.filter(it => (fState === "all" || state(it.d) === fState) && (fCat === "all" || it.c === fCat)
-      && (!fText || (it.n + " " + it.w + " " + it.c).toLowerCase().includes(fText)));
-    $("#v-lhuty").innerHTML = `
-      <h2>Lhůty</h2>
-      <p class="sub">Klikněte na lhůtu: uvidíte detail, odpovědného člověka a tlačítkem „Provedeno“ založíte další termín.</p>
-      <div class="filters" aria-label="Stav">${chipS("all", "Vše")}${chipS("late", "Po lhůtě")}${chipS("week", "Do 7 dní")}${chipS("month", "Do 30 dní")}${chipS("ok", "V pořádku")}</div>
-      <div class="filters" aria-label="Oblast">${chipC("all", "Všechny oblasti")}${cats.map(c => chipC(c, c)).join("")}</div>
-      <input class="search" type="search" placeholder="Hledat (např. ${esc(D.searchHint || "revize")})" value="${esc(fText)}" aria-label="Hledat lhůtu">
-      <div class="list" id="rows">${list.length ? list.map(it => `
-        <button class="row" data-id="${it.id}"><span class="what"><b>${esc(it.n)}</b><small>${esc(it.c)} · ${esc(it.p)}</small></span>
-          <span class="who">${esc(it.w)}</span><span class="date">${fmt(it.d)}</span><span class="pill ${state(it.d)}">${label(it.d)}</span></button>`).join("")
-        : '<p class="none">Tomuhle filtru nic neodpovídá.</p>'}</div>`;
-    const inp = $("#v-lhuty .search");
-    inp.addEventListener("input", () => { fText = inp.value.trim().toLowerCase(); const pos = inp.selectionStart; renderLhuty(); const n = $("#v-lhuty .search"); n.focus(); n.setSelectionRange(pos, pos); });
+  const obligations = () => {
+    const F = [["all", "Vše"], ["overdue", "Po lhůtě"], ["soon", "Blíží se"], ["ok", "V pořádku"], ["todo", "Bez data"]];
+    const vis = S.obligations.filter(o => filter === "all" || status(o.next_due_date).key === filter).sort((a, b) => (a.next_due_date || "9999").localeCompare(b.next_due_date || "9999"));
+    return `<div class="stack">
+      <div class="ph"><div><h1>Povinnosti</h1><p>Lhůty ukázkové firmy. Zkuste přidat nebo splnit libovolnou položku.</p></div><button class="btn btn-primary" data-new="o">${ic("plus", "s4")}Přidat povinnost</button></div>
+      <div class="filters">${F.map(([k, l]) => `<button data-filter="${k}" class="${filter === k ? "on" : ""}">${l}</button>`).join("")}</div>
+      <div class="card list-card">${vis.length ? `<ul class="rows">${vis.map(o => `<li>
+        <div class="grow"><div class="ttl">${esc(o.title)}</div><div class="meta"><span class="cat"><span class="dot" style="background:${catColor(o.category)}"></span>${esc(o.category)}</span>${o.responsible_user ? `<span class="hide-sm">${esc(o.responsible_user)}</span>` : ""}<span>${fmt(o.next_due_date)}</span></div></div>
+        ${badge(o.next_due_date)}
+        <div class="acts"><button class="btn btn-outline" data-done="${o.id}">${ic("check", "s35")}Splnit</button><button class="btn btn-ghost" data-edit="o:${o.id}" aria-label="Upravit">${ic("pencil", "s4")}</button><button class="btn btn-ghost del" data-del="obligations:${o.id}" aria-label="Smazat">${ic("trash", "s4")}</button></div></li>`).join("")}</ul>`
+        : `<div class="empty"><div class="ei">${ic("check", "s5")}</div><h3>Nic tu není</h3><p>V tomto filtru nemáte žádné povinnosti.</p></div>`}</div></div>`;
   };
 
-  /* ---------- Lidé ---------- */
-  let fType = "all";
-  const renderLide = () => {
-    const chip = (k, t) => `<button class="chip" data-t="${k}" aria-pressed="${fType === k}">${t}<span class="c">${k === "all" ? people.length : people.filter(p => p.t === k).length}</span></button>`;
-    const list = people.filter(p => fType === "all" || p.t === fType);
-    $("#v-lide").innerHTML = `
-      <h2>Lidé</h2>
-      <p class="sub">Zaměstnanci a jejich lhůty: prohlídky, průkazy, školení. U dohod Lhůtník hlídá roční limit hodin.</p>
-      <div class="filters">${chip("all", "Všichni")}${chip("HPP", "HPP")}${chip("DPP", "DPP")}${chip("DPČ", "DPČ")}</div>
-      <div class="people">${list.map(p => {
-        const idx = people.indexOf(p);
-        const own = sorted().filter(it => it.w === p.n).slice(0, 4);
-        const docs = (p.docs || []).map(([n, d]) => ({ n, d }));
-        const all = [...docs, ...own].sort((a, b) => a.d - b.d).slice(0, 4);
-        let meter = "";
-        if (p.t === "DPP") {
-          const pct = Math.min(100, p.h / 3), hot = p.h >= 240;
-          meter = `<div class="meter${hot ? " hot" : ""}"><div class="lab"><span>DPP v ${today.getFullYear()}</span><span>${p.h} / 300 h</span></div>
-            <div class="track"><i style="width:${pct}%"></i></div>${hot ? `<p class="msg">⚠ Blíží se limit 300 h, zbývá ${300 - p.h} h.</p>` : ""}</div>`;
-        } else if (p.t === "DPČ") {
-          meter = `<div class="meter"><div class="lab"><span>DPČ · průměr týdně</span><span>${p.h} / 20 h</span></div><div class="track"><i style="width:${p.h * 5}%"></i></div></div>`;
-        }
-        return `<article class="person${p.t === "DPP" && p.h >= 240 ? " warn" : ""}">
-          <header><span class="av" style="background:${AV[idx % AV.length]}">${esc(initials(p.n))}</span><div><h3>${esc(p.n)}</h3><div class="role">${esc(p.r)}</div></div><span class="ctype ${p.t}">${p.t}</span></header>
-          ${meter}
-          <ul class="duties">${all.map(x => `<li><span>${esc(x.n)}</span><span class="pill ${state(x.d)}">${label(x.d)}</span></li>`).join("") || "<li><span>Žádné osobní lhůty</span></li>"}</ul>
-        </article>`;
-      }).join("")}</div>`;
+  const people = () => `<div class="stack">
+    <div class="ph"><div><h1>Lidé</h1><p>Zaměstnanci a brigádníci ukázkové firmy.</p></div><button class="btn btn-primary" data-new="p">${ic("plus", "s4")}Přidat osobu</button></div>
+    ${S.people.length ? `<div class="grid3">${S.people.map(p => { const n = S.obligations.filter(o => (o.linked_person_ids || []).includes(p.id)).length; return `<div class="card pcard">
+      <div class="top"><div class="ava">${esc(p.full_name.slice(0, 1))}</div><div class="grow"><div class="nm">${esc(p.full_name)}</div><div class="ps">${esc(p.position || "Bez pozice")}</div></div><span class="chip">${esc(p.type)}</span></div>
+      <div class="info">${p.team ? `<span>Tým: ${esc(p.team)}</span>` : ""}<span>${n} navázaných lhůt</span></div>${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}
+      <div class="acts"><button class="btn btn-outline" data-edit="p:${p.id}">${ic("pencil", "s35")}Upravit</button><button class="btn btn-ghost del" data-del="people:${p.id}" aria-label="Smazat">${ic("trash", "s4")}</button></div></div>`; }).join("")}</div>`
+    : `<div class="card"><div class="empty"><div class="ei">${ic("users", "s5")}</div><h3>Zatím žádní lidé</h3><p>Přidejte první osobu, ať máte komu přiřadit lhůty.</p></div></div>`}</div>`;
+
+  const assets = () => `<div class="stack">
+    <div class="ph"><div><h1>Majetek</h1><p>Vozidla, stroje a vybavení, na která se vážou revize.</p></div><button class="btn btn-primary" data-new="a">${ic("plus", "s4")}Přidat majetek</button></div>
+    ${S.assets.length ? `<div class="grid3">${S.assets.map(a => { const n = S.obligations.filter(o => (o.linked_asset_ids || []).includes(a.id)).length, who = S.people.find(p => p.id === a.responsible_person_id); return `<div class="card pcard">
+      <div class="top" style="justify-content:space-between"><div class="grow"><div class="nm">${esc(a.name)}</div><div class="ps">${esc(a.category)}</div></div>${a.identifier ? `<span class="chip sq">${esc(a.identifier)}</span>` : ""}</div>
+      <div class="info">${a.location ? `<span>${esc(a.location)}</span>` : ""}${who ? `<span>Odpovídá: ${esc(who.full_name)}</span>` : ""}<span>${n} navázaných lhůt</span></div>
+      <div class="acts"><button class="btn btn-outline" data-edit="a:${a.id}">${ic("pencil", "s35")}Upravit</button><button class="btn btn-ghost del" data-del="assets:${a.id}" aria-label="Smazat">${ic("trash", "s4")}</button></div></div>`; }).join("")}</div>`
+    : `<div class="card"><div class="empty"><div class="ei">${ic("boxes", "s5")}</div><h3>Zatím žádný majetek</h3><p>Přidejte stroj nebo vozidlo, ať k němu můžete navázat revizi.</p></div></div>`}</div>`;
+
+  const calendar = () => {
+    const by = {};
+    S.obligations.forEach(o => { if (o.next_due_date) (by[o.next_due_date] ||= []).push(o); });
+    const y = month.getFullYear(), m = month.getMonth(), offset = (month.getDay() + 6) % 7, dim = new Date(y, m + 1, 0).getDate();
+    const key = d => `${y}-${pad(m + 1)}-${pad(d)}`, tkey = iso(today());
+    const cells = [...Array(offset).fill(0), ...Array.from({ length: dim }, (_, i) => i + 1)];
+    const count = cells.reduce((s, d) => s + (d ? (by[key(d)] || []).length : 0), 0);
+    const name = month.toLocaleDateString("cs-CZ", { month: "long", year: "numeric" });
+    const items = selected ? by[selected] || [] : [];
+    return `<div class="stack">
+      <div><h1 style="font-size:24px;font-weight:700">Kalendář</h1><p class="sub">Měsíční přehled všech lhůt ukázkové firmy.</p></div>
+      <div class="calwrap"><div class="card cal">
+        <div class="hd"><div><div class="mo">${name}</div><div class="cnt">${count} lhůt v tomto měsíci</div></div>
+          <div class="nav"><button class="btn btn-outline sq" data-month="-1" aria-label="Předchozí měsíc">${ic("left", "s4")}</button><button class="btn btn-outline" data-month="0">Dnes</button><button class="btn btn-outline sq" data-month="1" aria-label="Další měsíc">${ic("right", "s4")}</button></div></div>
+        <div class="wd">${["Po", "Út", "St", "Čt", "Pá", "So", "Ne"].map(d => `<div>${d}</div>`).join("")}</div>
+        <div class="days">${cells.map(d => { if (!d) return "<div></div>"; const k = key(d), its = by[k] || []; return `<button class="day${selected === k ? " sel" : ""}${its.length ? " has" : ""}" data-day="${k}"><span class="num${k === tkey ? " today" : ""}">${d}</span>${its.slice(0, 2).map(o => `<span class="ev st-${status(o.next_due_date).key}">${esc(o.title)}</span>`).join("")}${its.length > 2 ? `<span class="more">+${its.length - 2} další</span>` : ""}</button>`; }).join("")}</div>
+      </div><div class="card dayside">${selected ? `<h3>${fmt(selected)}</h3>${items.length ? `<ul>${items.map(o => { const st = status(o.next_due_date); return `<li><div class="r1"><span>${esc(o.title)}</span><span class="badge st-${st.key}">${st.label}</span></div>${o.category ? `<div class="c">${esc(o.category)}</div>` : ""}<button class="btn btn-outline" data-done="${o.id}">${ic("check", "s35")}Označit jako hotové</button></li>`; }).join("")}</ul>` : `<p>Na tento den nic nepřipadá.</p>`}`
+        : `<h3>Vyberte den</h3><p>Klikněte na den v kalendáři a uvidíte lhůty, které na něj připadají.</p><p><button class="link" data-go="povinnosti" style="font-size:14px">Všechny povinnosti →</button></p>`}</div></div></div>`;
   };
 
-  /* ---------- Připomínky ---------- */
-  let remId = null, remMode = "sms";
-  const smsText = it => {
-    const when = it.d < 0 ? `je ${label(it.d)} (${fmt(it.d)})` : `vyprší ${fmt(it.d)} (${label(it.d)})`;
-    return `LHŮTNÍK · ${D.short}: ${it.n} ${when}. Odpovídá: ${it.w}.`;
-  };
-  const renderRem = () => {
-    const s = sorted();
-    if (remId === null) remId = (s.find(it => it.d >= 0) || s[0]).id;
-    const it = items[remId];
-    const p = personOf(it.w) || { n: it.w };
-    const digest = s.filter(x => x.d <= 30);
-    $("#v-pripominky").innerHTML = `
-      <h2>Připomínky</h2>
-      <p class="sub">Takhle Lhůtník upozorní odpovědného člověka. Vyberte lhůtu a podívejte se na SMS nebo týdenní e-mail.</p>
-      <div class="rem">
-        <div class="picker">
-          <label for="pick">Lhůta</label>
-          <select id="pick">${s.map(x => `<option value="${x.id}"${x.id === remId ? " selected" : ""}>${esc(x.n)} · ${label(x.d)}</option>`).join("")}</select>
-          <ul class="how">
-            <li>Přijde s předstihem přímo odpovědnému člověku</li>
-            <li>Kolik dní předem, si nastavíte (v ukázce 30, 14 a 3 dny)</li>
-            <li>Po splnění stačí kliknout „Provedeno“ a další termín se založí sám</li>
-            <li>Majitel vidí souhrn v e-mailu i v přehledu</li>
-          </ul>
-        </div>
-        <div>
-          <div class="seg" role="group" aria-label="Typ připomínky"><button data-m="sms" aria-pressed="${remMode === "sms"}">SMS</button><button data-m="mail" aria-pressed="${remMode === "mail"}">E-mail</button></div>
-          ${remMode === "sms" ? `
-          <div class="phone"><div class="scr">
-            <div class="hd"><b>Lhůtník</b>SMS · ${esc(p.n)}</div>
-            <div class="time">${it.d <= 3 ? "Dnes" : "Před 2 dny"} 7:00</div>
-            <div class="sms">${esc(smsText(it))}</div>
-            <div class="sms out">${esc(it.reply || "Zařídím 👍")}</div>
-          </div></div>` : `
-          <div class="mail">
-            <div class="mh"><span>Od: <b>Lhůtník</b></span><span>Komu: <b>${esc(D.boss)}</b> (${esc(D.firm)})</span><span>Předmět: <b>Tento týden: ${count("late")} po lhůtě, ${count("week")} do 7 dní</b></span></div>
-            <div class="mb"><h4>Dobré ráno.</h4>
-              <p>Tady je, co Vás čeká v příštích 30 dnech:</p>
-              ${digest.map(x => `<div class="it"><span>${esc(x.n)} · <small>${esc(x.w)}</small></span><span class="pill ${state(x.d)}">${label(x.d)}</span></div>`).join("")}
-              <p style="margin-top:12px">Odpovědní lidé dostali SMS. Vše ostatní je v pořádku.</p>
-              <a class="go" href="#lhuty" data-go="lhuty">Otevřít Lhůtník</a>
-            </div>
-          </div>`}
-        </div>
-      </div>`;
-  };
-
-  /* ---------- detail ---------- */
-  const dlg = document.getElementById("dlg");
-  const openDetail = id => {
-    const it = items[id];
-    const p = personOf(it.w);
-    dlg.innerHTML = `<div class="dlg">
-      <button class="x" data-close aria-label="Zavřít">×</button>
-      <span class="pill ${state(it.d)}">${label(it.d)}</span>
-      <h3>${esc(it.n)}</h3>
-      <dl><dt>Oblast</dt><dd>${esc(it.c)}</dd><dt>Termín</dt><dd>${fmt(it.d)}</dd><dt>Opakuje se</dt><dd>${esc(it.p)}</dd>
-        <dt>Odpovídá</dt><dd>${esc(it.w)}${p ? ` · ${esc(p.r)}` : ""}</dd>${it.note ? `<dt>Poznámka</dt><dd>${esc(it.note)}</dd>` : ""}
-        <dt>Příloha</dt><dd>${esc(it.att || "protokol z minula.pdf")}</dd></dl>
-      <div class="acts"><button class="b pri" data-done="${it.id}">✓ Provedeno</button><button class="b" data-sms="${it.id}">Ukázat připomínku</button><button class="b" data-close>Zavřít</button></div>
-    </div>`;
-    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
-  };
-  const closeDlg = () => { if (dlg.open) dlg.close ? dlg.close() : dlg.removeAttribute("open"); };
-  dlg.addEventListener("click", e => { if (e.target === dlg) closeDlg(); });
-
-  const all = () => { renderPrehled(); renderLhuty(); renderLide(); renderRem(); };
-
-  /* ---------- one click handler for everything ---------- */
-  document.addEventListener("click", e => {
-    const t = e.target.closest("button, a");
-    if (!t || !(root.contains(t) || dlg.contains(t))) return;
-    const ds = t.dataset;
-    if (ds.close !== undefined) return closeDlg();
-    if (ds.id !== undefined) return openDetail(+ds.id);
-    if (ds.filter) { fState = ds.filter; fCat = "all"; fText = ""; renderLhuty(); go("lhuty"); return; }
-    if (ds.s) { fState = ds.s; renderLhuty(); return; }
-    if (ds.c) { fCat = ds.c; renderLhuty(); return; }
-    if (ds.t) { fType = ds.t; renderLide(); return; }
-    if (ds.m) { remMode = ds.m; renderRem(); return; }
-    if (ds.go) { e.preventDefault(); go(ds.go); return; }
-    if (ds.sms !== undefined) { remId = +ds.sms; remMode = "sms"; closeDlg(); renderRem(); go("pripominky"); return; }
-    if (ds.done !== undefined) {
-      const it = items[+ds.done];
-      it.d = Math.max(it.d, 0) + (it.e || 365);
-      closeDlg(); all();
-      toast(`Provedeno. Další termín: ${fmt(it.d)}`);
+  // dialogs (add / edit, and the "only in the full version" lock)
+  const field = (id, label, html) => `<div><label for="${id}">${label}</label>${html}</div>`;
+  const opts = (list, v) => list.map(x => { const [val, lab] = Array.isArray(x) ? x : [x, x]; return `<option value="${esc(val)}"${String(v) === String(val) ? " selected" : ""}>${esc(lab)}</option>`; }).join("");
+  const dialog = html => { const ov = document.createElement("div"); ov.className = "ov"; ov.innerHTML = `<div class="dlg" role="dialog" aria-modal="true">${html}</div>`;
+    ov.addEventListener("click", e => { if (e.target === ov || e.target.closest("[data-close]")) ov.remove(); }); document.body.append(ov); ov.querySelector("input,select,button")?.focus(); return ov; };
+  const openForm = (kind, id) => {
+    const list = { o: "obligations", p: "people", a: "assets" }[kind], cur = id ? S[list].find(x => x.id === id) : null;
+    let title, body;
+    if (kind === "o") {
+      const v = cur || { title: "", category: "Školení", next_due_date: "", interval_months: 12, responsible_user: "", notes: "" };
+      title = cur ? "Upravit povinnost" : "Nová povinnost";
+      body = field("f-title", "Název", `<input id="f-title" name="title" required placeholder="Např. Revize elektroinstalace" value="${esc(v.title)}">`)
+        + `<div class="two">${field("f-cat", "Kategorie", `<select id="f-cat" name="category">${opts(CATEGORIES, v.category)}</select>`)}${field("f-due", "Další termín", `<input id="f-due" name="next_due_date" type="date" value="${esc(v.next_due_date || "")}">`)}</div>`
+        + `<div class="two">${field("f-int", "Opakování", `<select id="f-int" name="interval_months">${opts(INTERVALS, v.interval_months ?? 0)}</select>`)}${field("f-resp", "Odpovědná osoba", `<input id="f-resp" name="responsible_user" placeholder="Kdo to hlídá" value="${esc(v.responsible_user || "")}">`)}</div>`
+        + field("f-notes", "Poznámka", `<textarea id="f-notes" name="notes" rows="3">${esc(v.notes || "")}</textarea>`);
+    } else if (kind === "p") {
+      const v = cur || { full_name: "", type: "HPP", position: "", team: "", note: "" };
+      title = cur ? "Upravit osobu" : "Nová osoba";
+      body = field("f-name", "Jméno a příjmení", `<input id="f-name" name="full_name" required value="${esc(v.full_name)}">`)
+        + `<div class="two">${field("f-type", "Typ úvazku", `<select id="f-type" name="type">${opts(PERSON_TYPES, v.type)}</select>`)}${field("f-pos", "Pozice", `<input id="f-pos" name="position" placeholder="Např. Automechanik" value="${esc(v.position || "")}">`)}</div>`
+        + field("f-team", "Tým", `<input id="f-team" name="team" placeholder="Např. Dílna" value="${esc(v.team || "")}">`)
+        + field("f-note", "Poznámka", `<textarea id="f-note" name="note" rows="3">${esc(v.note || "")}</textarea>`);
+    } else {
+      const v = cur || { name: "", category: "Stroj", identifier: "", location: "", responsible_person_id: "" };
+      title = cur ? "Upravit majetek" : "Nový majetek";
+      body = field("f-aname", "Název", `<input id="f-aname" name="name" required placeholder="Např. Vozík paletový" value="${esc(v.name)}">`)
+        + `<div class="two">${field("f-acat", "Kategorie", `<select id="f-acat" name="category">${opts(ASSET_CATEGORIES, v.category)}</select>`)}${field("f-id", "Evidenční číslo", `<input id="f-id" name="identifier" placeholder="Např. VO-03" value="${esc(v.identifier || "")}">`)}</div>`
+        + `<div class="two">${field("f-loc", "Umístění", `<input id="f-loc" name="location" placeholder="Např. Dílna" value="${esc(v.location || "")}">`)}${field("f-who", "Odpovědná osoba", `<select id="f-who" name="responsible_person_id">${opts([["", "Nikdo"], ...S.people.map(p => [p.id, p.full_name])], v.responsible_person_id || "")}</select>`)}</div>`;
     }
-  });
-  root.addEventListener("change", e => { if (e.target.id === "pick") { remId = +e.target.value; renderRem(); } });
-  addEventListener("hashchange", () => go(location.hash.slice(1)));
+    const ov = dialog(`<h2>${title}</h2><form>${body}<div class="ft"><button type="button" class="btn btn-outline" data-close>Zrušit</button><button type="submit" class="btn btn-primary">Uložit</button></div></form>`);
+    ov.querySelector("form").addEventListener("submit", e => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target));
+      if (kind === "o") { data.next_due_date = data.next_due_date || null; data.interval_months = Number(data.interval_months) || null; }
+      if (kind === "a") data.responsible_person_id = data.responsible_person_id || null;
+      if (cur) Object.assign(cur, data); else S[list].push({ id: `n${uid++}`, ...data });
+      ov.remove(); render();
+    });
+  };
+  const lockDialog = feature => dialog(`<h2>${esc(feature)} je jen v plné verzi</h2><p>V ukázce si můžete vyzkoušet přehled, kalendář, povinnosti, lidi a majetek. Ostatní části otevře vlastní účet.</p>
+    <div class="ft"><button type="button" class="btn btn-outline" data-close>Zavřít</button><a class="btn btn-primary" href="${APP}/register" target="_top">Vytvořit účet</a></div>`);
 
-  all();
-  go(location.hash.slice(1));
-  // ?embed&open=N: start with deadline N's detail open (used for the home page's screenshot of a finished revision)
-  const opened = EMBED && location.search.match(/[?&]open=(\d+)/);
-  if (opened && items[+opened[1]]) { openDetail(+opened[1]); document.activeElement.blur(); }
+  // shell
+  const root = document.getElementById("demo");
+  const shell = () => `<div class="frame">
+    <header class="topbar"><div class="in"><div class="logo-tile">${ic("calendarClock", "s4")}</div><div class="brand">Lhůtník</div>
+      <span class="pill-demo">${ic("flask", "s35")}Ukázkové prostředí</span>
+      <div class="right"><span class="who">${esc(S.company.name)}</span><a class="btn btn-primary btn-top" href="${APP}/register" target="_top">Vytvořit účet</a>
+        <a class="btn btn-icon" href="${embed ? "../" : "./"}" target="_top" title="Ukončit demo" aria-label="Ukončit demo">${ic("logOut", "s4")}</a></div></div></header>
+    <div class="body"><aside class="side"><nav>${NAV.map(([k, l, i]) => `<button class="nav-a${view === k ? " on" : ""}" data-go="${k}">${ic(i)}${l}</button>`).join("")}
+      <div class="sec">Jen v plné verzi</div>${[["Záznamy", "file"], ["Nastavení firmy", "settings"]].map(([l, i]) => `<button class="nav-a locked" data-lock="${l}">${ic(i)}${l}${ic("lock", "s35 lock")}</button>`).join("")}</nav>
+      <div class="foot">Ukázková data jsou smyšlená a nic se neukládá. Po obnovení stránky začnete znovu.</div></aside>
+      <main class="page" id="page"></main></div>
+    <nav class="bottom">${NAV.map(([k, l, i]) => `<button class="${view === k ? "on" : ""}" data-go="${k}">${ic(i, "s5")}<span>${l}</span></button>`).join("")}</nav></div>`;
+  const PAGES = { prehled: overview, kalendar: calendar, povinnosti: obligations, lide: people, majetek: assets };
+  const render = () => {
+    root.innerHTML = shell();
+    root.querySelector("#page").innerHTML = PAGES[view]();
+  };
+  root.addEventListener("click", e => {
+    const t = e.target.closest("button"); if (!t) return;
+    const d = t.dataset;
+    if (d.go) { view = d.go; history.replaceState(null, "", `#${view}`); render(); window.scrollTo(0, 0); }
+    else if (d.done) complete(d.done);
+    else if (d.filter) { filter = d.filter; render(); }
+    else if (d.del) { const [l, id] = d.del.split(":"); remove(l, id); }
+    else if (d.edit) { const [k, id] = d.edit.split(":"); openForm(k, id); }
+    else if (d.new) openForm(d.new);
+    else if (d.lock) lockDialog(d.lock);
+    else if (d.month) { const n = Number(d.month); if (n) month.setMonth(month.getMonth() + n); else { month = today(); month.setDate(1); } selected = null; render(); }
+    else if (d.day) { selected = d.day; render(); }
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelector(".ov")?.remove(); });
+  render();
 })();

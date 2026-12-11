@@ -4,39 +4,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ukázky podle oboru · Lhůtník</title>
-<meta name="description" content="Proklikejte si Lhůtník na pěti fiktivních firmách: autoservis, gastro, stavba, sklad a kancelář.">
-<meta name="theme-color" content="#f3ebe0">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231e716b'/%3E%3Ccircle cx='16' cy='17' r='9' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3Cpath d='M16 12v5l3 2' stroke='%23fff' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="description" content="Proklikejte si Lhůtník na pěti ukázkových firmách: autoservis, gastro, stavba, sklad a kancelář.">
+<meta name="theme-color" content="#fdfefe">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e716b'/%3E%3Ccircle cx='16' cy='17' r='9' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3Cpath d='M16 12v5l3 2' stroke='%23fff' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.bunny.net">
-<link rel="stylesheet" href="https://fonts.bunny.net/css?family=bricolage-grotesque:500,700,800|instrument-serif:400,400i|onest:400,500,600,700|jetbrains-mono:500,700&display=swap">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=inter:400,500,600|plus-jakarta-sans:600,700&display=swap">
 <link rel="stylesheet" href="demo.css">
+<style>
+  .wrapx { max-width: 1024px; margin: 0 auto; padding: 40px 24px 64px; }
+  .pick { display: block; padding: 20px; transition: border-color .15s; }
+  .pick:hover { border-color: var(--primary); }
+  .pick .ind { font-size: 12px; font-weight: 600; color: var(--primary); }
+  .pick h2 { margin-top: 4px; font-size: 18px; font-weight: 700; }
+  .pick p { margin: 8px 0 0; font-size: 14px; color: var(--muted-fg); }
+  .pick .go { margin-top: 16px; display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 500; color: var(--primary); }
+</style>
 </head>
 <body>
-<div class="ribbon"><b>Ukázka s fiktivními daty</b> — zatím zdarma <a href="../#kontakt">Chci to pro svou firmu →</a></div>
-<header class="top"><a class="logo" href="../">Lhůtník</a>
-  <nav><a href="./">Všechny ukázky</a><a class="btn" href="../#kontakt">Vyzkoušet zdarma</a></nav></header>
-
-<section class="intro">
-  <div class="kicker">Ukázky <b>●</b> podle oboru</div>
-  <h1>Proklikejte si Lhůtník <em>na svém oboru.</em></h1>
-  <p>Pět smyšlených firem, každá s typickými lhůtami svého oboru, lidmi na HPP, DPP a DPČ a ukázkou SMS a e-mailu. Funguje na mobilu i na počítači, nic se nikam neposílá.</p>
-</section>
-<div class="grid"><a class="demo-card" href="autoservis.html" style="--c:#13796f">
-    <span class="obor">Autoservis</span><h2>Autoservis Zelený klíč</h2><p>Malý servis se třemi mechaniky. Hlídá STK a emise vozů svých klientů, revize zvedáků a kompresoru, školení i pojistky.</p>
-    <ul><li>STK a emise klientských aut</li><li>Revize zvedáků a tlakové nádoby</li><li>Brigádník na DPP těsně pod 300 h</li><li>14 lhůt · 2 po lhůtě · 2 tento týden</li></ul><span class="open">Otevřít ukázku →</span></a><a class="demo-card" href="gastro.html" style="--c:#ef5b36">
-    <span class="obor">Gastro</span><h2>Bistro U Modré konvice</h2><p>Bistro se dvěma směnami a brigádníky. Zdravotní průkazy, HACCP, deratizace, revize plynu a hasicích přístrojů.</p>
-    <ul><li>Zdravotní průkazy celé kuchyně</li><li>HACCP, deratizace, revize plynu</li><li>Brigádnice na DPP: 287 z 300 h</li><li>12 lhůt · 2 po lhůtě · 2 tento týden</li></ul><span class="open">Otevřít ukázku →</span></a><a class="demo-card" href="stavba.html" style="--c:#d9870b">
-    <span class="obor">Stavba</span><h2>Stavby Pevný základ</h2><p>Stavební parta s technikou. Revize lešení, práce ve výškách, technické prohlídky strojů, průkazy a STK.</p>
-    <ul><li>Revize lešení a postrojů</li><li>Technické prohlídky bagru a míchačky</li><li>Pomocník na DPP: 265 z 300 h</li><li>12 lhůt · 2 po lhůtě · 2 tento týden</li></ul><span class="open">Otevřít ukázku →</span></a><a class="demo-card" href="sklad.html" style="--c:#7b62e0">
-    <span class="obor">Sklad</span><h2>Logistika Rovná police</h2><p>Sklad se třemi vozíky a nočními směnami. Revize regálů, průkazy VZV, revize elektro, vrat a nabíječek.</p>
-    <ul><li>Revize regálů a vrat</li><li>Průkazy a školení řidičů VZV</li><li>Skladník na DPP: 291 z 300 h</li><li>12 lhůt · 2 po lhůtě · 2 tento týden</li></ul><span class="open">Otevřít ukázku →</span></a><a class="demo-card" href="kancelar.html" style="--c:#1f6a9c">
-    <span class="obor">Kancelář</span><h2>Účetní kancelář Pečlivá</h2><p>Malá kancelář, kde se nejvíc zapomíná na smlouvy. Revize spotřebičů, BOZP a PO, nájem, pojistky, licence a doména.</p>
-    <ul><li>Výpovědní lhůty smluv a nájmu</li><li>Revize spotřebičů, BOZP a PO</li><li>Studentka na DPP: 252 z 300 h</li><li>12 lhůt · 1 po lhůtě · 2 tento týden</li></ul><span class="open">Otevřít ukázku →</span></a></div>
-<section class="after">
-  <div class="card"><h2>Váš obor tu <em>není?</em></h2><p>Šablonu upravíme na míru: kadeřnictví, úklid, zdravotnictví, výroba… Napište nám, co ve firmě hlídáte, a šablonu pro Váš obor připravíme.</p>
-    <a class="cta" href="../#kontakt">Napsat nám <small>→</small></a></div>
-  <div class="card"><h2>Cena</h2><p>Zatím zdarma, bez závazků. Později 250 Kč měsíčně za firmu, SMS i e-mail v ceně.</p><a class="b pri" href="../#cena">Více o ceně</a></div>
-</section>
-<footer>Všechny firmy, lidé a data v ukázkách jsou smyšlené. · <a href="../">Zpět na Lhůtník</a></footer>
+<div class="frame">
+  <header class="topbar"><div class="in">
+    <a href="../" style="display:flex;align-items:center;gap:12px"><span class="logo-tile"><svg class="i s4" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><path d="M17.5 17.5 16 16.3V14"/><circle cx="16" cy="16" r="6"/></svg></span><span class="brand">Lhůtník</span></a>
+    <div class="right"><a class="btn btn-primary btn-top" href="../#zacit">Vyzkoušet zdarma</a></div>
+  </div></header>
+  <div class="wrapx stack">
+    <div class="ph"><div><h1>Ukázky podle oboru</h1><p>Stejná aplikace, jiné povinnosti. Data jsou smyšlená a nic se neukládá.</p></div></div>
+    <div class="grid3">
+      <a class="card pick" href="autoservis.html"><div class="ind">Autoservis</div><h2>Autoservis Novák</h2><p>STK služebních vozů, revize zvedáků a kotle, lékařské prohlídky řidičů, brigádnice na DPP.</p><span class="go">Otevřít ukázku →</span></a>
+      <a class="card pick" href="gastro.html"><div class="ind">Gastro</div><h2>Bistro U Modré konvice</h2><p>HACCP, revize plynu a chlazení, prohlídky pracovníků s potravinami, obsluha na DPP.</p><span class="go">Otevřít ukázku →</span></a>
+      <a class="card pick" href="stavba.html"><div class="ind">Stavba</div><h2>Stavby Pevný základ</h2><p>Revize lešení a ručního nářadí, prohlídky stavebních pracovníků, STK dodávky, řidičská oprávnění.</p><span class="go">Otevřít ukázku →</span></a>
+      <a class="card pick" href="sklad.html"><div class="ind">Sklad</div><h2>Logistika Rovná police</h2><p>Revize VZV a regálů, školení a prohlídky řidičů vozíků, kompletace na DPP.</p><span class="go">Otevřít ukázku →</span></a>
+      <a class="card pick" href="kancelar.html"><div class="ind">Kancelář</div><h2>Účetní kancelář Pečlivá</h2><p>Revize elektroinstalace, BOZP a PO, pracovní smlouvy, STK služebního auta, nájem.</p><span class="go">Otevřít ukázku →</span></a>
+    </div>
+  </div>
+</div>
 </body>
 </html>

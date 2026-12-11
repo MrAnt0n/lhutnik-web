@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lhůtník: revize, STK, školení a pojistky na jednom místě</title>
-<meta name="description" content="Lhůtník hlídá firmě revize, školení, STK, pojistky, majetek i limity dohod a včas pošle SMS nebo e-mail odpovědnému člověku. Zatím zdarma, později 250 Kč měsíčně za firmu.">
+<meta name="description" content="Hlídá termíny Vaší firmy Excel a lístečky? Lhůtník hlídá revize, školení, STK, pojistky, majetek i limity dohod a včas pošle SMS nebo e-mail odpovědnému člověku. Zatím zdarma.">
 <meta name="theme-color" content="#f6f7f4">
 <link rel="canonical" href="https://lhutnikapp.online/">
 <meta property="og:title" content="Lhůtník: žádná lhůta nepropadne">
@@ -19,142 +19,175 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2313796f'/%3E%3Ccircle cx='16' cy='17' r='9' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3Cpath d='M16 12v5l3 2' stroke='%23fff' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.bunny.net">
-<link rel="stylesheet" href="https://fonts.bunny.net/css?family=onest:400,500,600,700&display=swap">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=onest:400,500,600|jetbrains-mono:500&display=swap">
 <style>
-  /* Lhůtník (redesigned 7 Dec 2026). Calm and practical, for owners of small Czech firms. One typeface (Onest), cool paper,
-     Lhůtník teal for actions, and the app's own red / amber / green only where they mean a deadline's state.
-     The one memorable thing is the plan of deadlines in the opening: its dates are counted from today. */
+  /* Lhůtník (redesigned 11 Dec 2026, unslop pass, following his napkin brief: problem → tailored demo → free trial).
+     Direction: calm, exact, a little official. World: a workshop office, inspection tags on machines, protocols in binders.
+     Signature: every deadline date is a small inspection tag (.tag), the kind hung on a lift or an extinguisher.
+     One family (Onest) plus JetBrains Mono for dates; cool paper neutrals; teal is the one accent; red / amber / green
+     only where they mean a deadline's state. */
   :root {
-    --paper: #f6f7f4; --white: #ffffff; --ink: #1d2629; --muted: #56636a; --line: #dadfdb; --soft: #ebeee9;
-    --teal: #13796f; --teal-dark: #0e5d55; --red: #c23a2b; --amber: #a86d06; --green: #2e7d4f;
-    --font: "Onest", -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --wrap: 1120px;
+    --paper: #f6f7f4; --white: #ffffff; --ink: #1d2629; --muted: #56636a; --faint: #7a868b; --line: #dadfdb; --soft: #ebeee9;
+    --teal: #13796f; --teal-dark: #0e5d55; --red: #b8372a; --amber: #96600a; --green: #2b7449;
+    --font: "Onest", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --ease: cubic-bezier(.2, .7, .2, 1); --wrap: 1120px;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--font); -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
-  a { color: var(--teal); }
+  a { color: var(--teal-dark); }
   img { max-width: 100%; display: block; }
-  .skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--teal-dark); color: #fff; padding: 10px 16px; border-radius: 8px; font-weight: 600; text-decoration: none; }
+  .skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--teal-dark); color: #fff; padding: 8px 16px; border-radius: 8px; font-weight: 500; text-decoration: none; }
   .skip:focus { top: 12px; }
   :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
-  .wrap { width: min(var(--wrap), 100% - 40px); margin: 0 auto; }
-  h1, h2, h3 { font-weight: 650; letter-spacing: -.02em; line-height: 1.12; margin: 0; }
-  h1 { font-size: clamp(36px, 4.6vw, 56px); max-width: 14em; }
-  h2 { font-size: clamp(28px, 3vw, 38px); max-width: 20em; }
-  h3 { font-size: 19px; letter-spacing: -.01em; }
-  p { margin: 0 0 14px; max-width: 62ch; }
+  .wrap { width: min(var(--wrap), 100% - 48px); margin: 0 auto; }
+  h1, h2, h3 { font-weight: 600; line-height: 1.12; margin: 0; }
+  h1 { font-size: clamp(36px, 4.4vw, 54px); letter-spacing: -.025em; max-width: 13em; }
+  h2 { font-size: clamp(28px, 3vw, 38px); letter-spacing: -.02em; max-width: 20em; }
+  h3 { font-size: 19px; font-weight: 500; }
+  p { margin: 0 0 16px; max-width: 62ch; }
   .lead { font-size: clamp(18px, 1.5vw, 20px); color: var(--muted); }
+
+  /* the signature: a deadline date as an inspection tag */
+  .tag { --c: var(--muted); display: inline-flex; align-items: center; gap: 8px; height: 24px; padding: 0 8px 0 6px; border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
+    border-radius: 4px 8px 8px 4px; background: color-mix(in srgb, var(--c) 7%, var(--white)); color: var(--c); font: 500 12.5px/1 var(--mono); white-space: nowrap; }
+  .tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; border: 1.5px solid currentColor; flex: none; }
+  .tag.late { --c: var(--red); } .tag.soon { --c: var(--amber); } .tag.ok { --c: var(--green); }
 
   /* header */
   header { position: sticky; top: 0; z-index: 10; background: rgba(246, 247, 244, .94); border-bottom: 1px solid var(--line); }
-  @supports (backdrop-filter: blur(8px)) { header { background: rgba(246, 247, 244, .85); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); } }
-  header .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
-  .logo { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 19px; color: var(--ink); text-decoration: none; letter-spacing: -.01em; }
+  header .wrap { display: flex; align-items: center; gap: 32px; height: 64px; }
+  .logo { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 19px; color: var(--ink); text-decoration: none; }
   .logo svg { flex: none; }
   header nav { display: flex; gap: 24px; margin-left: auto; }
-  header nav a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 15.5px; }
+  header nav a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 15px; transition: color .15s var(--ease); }
   header nav a:hover { color: var(--ink); }
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--teal); color: #fff; text-decoration: none; font-weight: 600;
-    font-size: 16px; padding: 12px 20px; border-radius: 8px; border: 1px solid var(--teal); transition: background .15s; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--teal); color: #fff; text-decoration: none; font: 500 16px/1 var(--font);
+    height: 48px; padding: 0 24px; border-radius: 8px; border: 1px solid var(--teal); cursor: pointer; transition: background-color .15s var(--ease), border-color .15s var(--ease), transform .1s var(--ease); }
   .btn:hover { background: var(--teal-dark); border-color: var(--teal-dark); }
+  .btn:active { transform: scale(.98); }
   .btn.quiet { background: var(--white); color: var(--ink); border-color: var(--line); }
-  .btn.quiet:hover { border-color: var(--ink); background: var(--white); }
-  header .btn { padding: 9px 16px; font-size: 15px; }
+  .btn.quiet:hover { border-color: var(--ink); }
+  header .btn { height: 40px; padding: 0 16px; font-size: 15px; }
+  .btn svg { width: 16px; height: 16px; }
 
-  /* opening: the promise on the left, a plan of deadlines on the right */
-  .hero { padding: clamp(48px, 8vw, 96px) 0 clamp(56px, 8vw, 96px); }
-  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: clamp(32px, 5vw, 72px); align-items: center; }
-  .hero h1 { margin-bottom: 20px; }
-  .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 18px; }
-  .hero .terms { color: var(--muted); font-size: 15.5px; margin: 0; }
-  .plan { background: var(--white); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 1px 2px rgba(29, 38, 41, .05), 0 12px 32px -18px rgba(29, 38, 41, .25); }
-  .plan header { position: static; background: none; backdrop-filter: none; border-bottom: 1px solid var(--line); padding: 14px 18px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-  .plan header b { font-weight: 650; }
-  .plan header span { color: var(--muted); font-size: 14px; }
+  /* 01 hook: their problems first, then the way out */
+  .hook { padding: clamp(48px, 7vw, 88px) 0 clamp(56px, 8vw, 96px); }
+  .hook .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .hook h1 { margin-bottom: 16px; }
+  .hook .lead { margin-bottom: 24px; }
+  .problems { list-style: none; margin: 0 0 32px; padding: 0; border-top: 1px solid var(--line); max-width: 560px; }
+  .problems li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .hook .terms { color: var(--muted); font-size: 15px; margin: 16px 0 0; }
+
+  /* the visual: their world (a workshop office) with the fix laid over it */
+  .scene { position: relative; border-radius: 16px; background: var(--soft); min-height: 520px; overflow: hidden; }
+  .scene > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .scene .layer { position: relative; padding: 24px; display: flex; flex-direction: column; justify-content: flex-end; min-height: 520px; }
+  .plan { background: var(--white); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 1px 2px rgba(29, 38, 41, .06), 0 16px 40px -24px rgba(29, 38, 41, .45); }
+  .plan .bar { border-bottom: 1px solid var(--line); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 15px; }
+  .plan .bar b { font-weight: 500; }
+  .plan .bar span { color: var(--muted); font: 500 13px var(--mono); }
   .plan ol { list-style: none; margin: 0; padding: 0; }
-  .plan li { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 18px; border-bottom: 1px solid var(--soft); font-size: 15.5px; }
+  .plan li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--soft); font-size: 15px; }
   .plan li:last-child { border-bottom: 0; }
-  .plan .state { font-size: 13.5px; font-weight: 600; display: flex; align-items: center; gap: 7px; white-space: nowrap; }
-  .plan .state::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
-  .plan .late { color: var(--red); } .plan .soon { color: var(--amber); } .plan .ok { color: var(--green); }
-  .plan .what b { display: block; font-weight: 600; }
+  .plan .what b { display: block; font-weight: 500; }
   .plan .what small { color: var(--muted); font-size: 13.5px; }
-  .plan time { color: var(--muted); font-size: 14px; }
-  .sms { margin: 14px 0 0 auto; width: min(360px, 92%); background: var(--ink); color: #f2f4f3; border-radius: 12px 12px 4px 12px; padding: 12px 16px; font-size: 15px; line-height: 1.45; }
-  .sms small { display: block; color: #a9b4b8; font-size: 12.5px; margin-bottom: 3px; }
+  .sms { margin: 12px 0 0 auto; width: min(340px, 92%); background: var(--ink); color: #f2f4f3; border-radius: 12px 12px 4px 12px; padding: 12px 16px; font-size: 14.5px; line-height: 1.45; }
+  .sms small { display: block; color: #a9b4b8; font-size: 12.5px; margin-bottom: 4px; }
 
   /* sections */
   section { padding: clamp(56px, 8vw, 96px) 0; border-top: 1px solid var(--line); scroll-margin-top: 64px; }
-  .head { margin-bottom: 36px; }
+  .head { margin-bottom: 40px; }
   .head h2 { margin-bottom: 12px; }
-  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 40px; }
-  .cols h3 { margin-bottom: 8px; }
-  .cols p { color: var(--muted); font-size: 16px; margin: 0; }
-  .shot { margin: 48px 0 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--white); }
-  .shot figcaption { padding: 10px 16px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
-  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; margin-top: 64px; }
-  .pair .shot { margin: 0; }
-  .phone { width: min(280px, 100%); border: 7px solid var(--ink); border-radius: 30px; overflow: hidden; background: var(--white); margin: 0 auto; aspect-ratio: 9 / 18; }
-  .phone img { height: 100%; width: 100%; object-fit: cover; object-position: top; }
-  .ticks { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 8px; }
-  .ticks li { padding-left: 26px; position: relative; }
-  .ticks li::before { content: ""; position: absolute; left: 2px; top: .5em; width: 12px; height: 7px; border-left: 2px solid var(--teal); border-bottom: 2px solid var(--teal); transform: rotate(-45deg); }
+  .step { display: block; color: var(--faint); font: 500 13px var(--mono); margin-bottom: 12px; }
 
-  /* live demo */
-  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-  .tabs button { font: 500 15px var(--font); color: var(--ink); background: var(--white); border: 1px solid var(--line); border-radius: 7px; padding: 8px 14px; cursor: pointer; }
-  .tabs button:hover { border-color: var(--ink); }
-  .tabs button[aria-selected="true"], .tabs button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
-  .demo { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--white); }
-  .demo .bar { display: flex; align-items: center; gap: 12px; padding: 9px 14px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--muted); }
-  .demo .bar a { margin-left: auto; font-weight: 600; text-decoration: none; white-space: nowrap; }
-  .demo iframe { display: block; width: 100%; height: min(720px, 78vh); border: 0; }
+  /* 02 offer: every problem matched with its fix */
+  .fixes { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .fixes li { display: grid; grid-template-columns: minmax(0, 5fr) 24px minmax(0, 7fr); gap: 16px; align-items: start; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .fixes .was { color: var(--muted); }
+  .fixes .arrow { color: var(--faint); padding-top: 2px; }
+  .fixes .arrow svg { width: 18px; height: 18px; }
+  .fixes h3 { margin-bottom: 4px; }
+  .fixes p { color: var(--muted); font-size: 16px; margin: 0; }
+
+  .fit { scroll-margin-top: 88px; margin-top: 72px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .fit h3 { font-size: 24px; font-weight: 600; letter-spacing: -.01em; }
+  .pickers { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 20px; align-items: center; }
+  .pickers .label { color: var(--muted); font-size: 15px; }
+  .seg { display: flex; flex-wrap: wrap; gap: 4px; }
+  .seg button { font: 500 15px var(--font); color: var(--ink); background: var(--white); border: 1px solid var(--line); border-radius: 8px; height: 36px; padding: 0 14px; cursor: pointer;
+    transition: border-color .15s var(--ease), background-color .15s var(--ease); }
+  .seg button:hover { border-color: var(--ink); }
+  .seg button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .tailored { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px; align-items: start; }
+  .for-you { border-top: 2px solid var(--ink); padding-top: 16px; }
+  .for-you .role { font-size: 18px; margin-bottom: 20px; }
+  .duties { list-style: none; margin: 0 0 20px; padding: 0; border-top: 1px solid var(--line); }
+  .duties li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--soft); font-size: 15.5px; }
+  .demo { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--white); }
+  .demo .bar { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 16px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  .demo .bar a { margin-left: auto; font-weight: 500; text-decoration: none; white-space: nowrap; }
+  .demo iframe { display: block; width: 100%; height: min(680px, 78vh); border: 0; }
   .note { color: var(--muted); font-size: 15px; margin-top: 12px; }
 
-  /* templates by trade */
-  .duties { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); columns: 2; column-gap: 48px; }
-  .duties li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--soft); break-inside: avoid; }
-  .duties li span { color: var(--muted); white-space: nowrap; }
+  .shots { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; margin-top: 72px; }
+  .shot { margin: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--white); }
+  .shot figcaption { padding: 12px 16px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
 
-  /* how to start: a real sequence, so numbered */
-  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; counter-reset: s; }
-  .steps li { counter-increment: s; border-top: 2px solid var(--ink); padding-top: 16px; }
-  .steps li::before { content: counter(s) "."; display: block; font-weight: 650; font-size: 15px; color: var(--muted); margin-bottom: 6px; }
-  .steps p { color: var(--muted); font-size: 16px; margin: 8px 0 0; }
+  /* 03 convert: one action */
+  #zacit .wrap { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 56px; align-items: start; }
+  .cta { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 28px; }
+  .signup { display: grid; gap: 8px; width: min(360px, 100%); }
+  .signup .btn { height: 52px; justify-content: flex-start; gap: 12px; background: var(--white); color: var(--ink); border-color: var(--line); }
+  .signup .btn:hover { border-color: var(--ink); background: var(--white); }
+  .signup .btn svg { width: 20px; height: 20px; }
+  .cta small { color: var(--muted); font-size: 14px; }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 24px; counter-reset: s; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 12px; }
+  .steps li::before { content: counter(s); grid-row: span 2; width: 28px; height: 28px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; font: 500 13px var(--mono); color: var(--muted); background: var(--white); }
+  .steps p { color: var(--muted); font-size: 16px; margin: 4px 0 0; }
 
   /* price */
   .price { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
-  .amount { font-size: clamp(56px, 7vw, 84px); font-weight: 650; letter-spacing: -.04em; line-height: 1; margin: 6px 0 10px; }
-  .amount small { font-size: 22px; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+  .amount { font-size: clamp(56px, 7vw, 80px); font-weight: 500; letter-spacing: -.04em; line-height: 1; margin: 8px 0 12px; }
+  .amount small { font-size: 22px; letter-spacing: 0; color: var(--muted); }
+  .ticks { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .ticks li { padding-left: 28px; position: relative; }
+  .ticks li::before { content: ""; position: absolute; left: 2px; top: .5em; width: 12px; height: 7px; border-left: 1.5px solid var(--teal); border-bottom: 1.5px solid var(--teal); transform: rotate(-45deg); }
 
   /* questions */
   .faq > * { max-width: 760px; }
   details { border-bottom: 1px solid var(--line); }
   details:first-of-type { border-top: 1px solid var(--line); }
-  summary { cursor: pointer; list-style: none; padding: 18px 36px 18px 0; font-weight: 600; position: relative; }
+  summary { cursor: pointer; list-style: none; padding: 16px 36px 16px 0; font-weight: 500; position: relative; }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: ""; position: absolute; right: 6px; top: 26px; width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .2s; }
-  details[open] summary::after { transform: rotate(225deg); top: 30px; }
-  details p { color: var(--muted); margin: -4px 0 18px; }
+  summary::after { content: ""; position: absolute; right: 8px; top: 24px; width: 8px; height: 8px; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg); transition: transform .2s var(--ease); }
+  details[open] summary::after { transform: rotate(225deg); top: 28px; }
+  details p { color: var(--muted); margin: -4px 0 16px; }
 
   /* contact */
   #kontakt { background: var(--ink); color: #eef1f0; border-top: 0; }
   #kontakt .lead { color: #b6c0c3; }
-  #kontakt .btn.quiet { background: transparent; color: #eef1f0; border-color: #45535a; }
-  #kontakt .btn.quiet:hover { border-color: #eef1f0; }
-  #kontakt .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  #kontakt a { color: #eef1f0; }
+  #kontakt .actions { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 20px; font-size: 16px; }
   footer { padding: 28px 0 40px; color: var(--muted); font-size: 14.5px; }
   footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 
   @media (max-width: 900px) {
     header nav { display: none; }
     header .btn { margin-left: auto; }
-    .hero .wrap, .pair, .price { grid-template-columns: minmax(0, 1fr); }
-    .cols, .steps { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-    .duties { columns: 1; }
-    .plan li { grid-template-columns: minmax(0, 1fr) auto; }
-    .plan .state { grid-column: 1 / -1; }
-    .demo iframe { height: 620px; }
+    .hook .wrap, .price, #zacit .wrap, .tailored, .shots { grid-template-columns: minmax(0, 1fr); }
+    .scene, .scene .layer { min-height: 0; }
+    .scene .layer { padding: 140px 16px 16px; }
+    .fixes li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .fixes .arrow { display: none; }
+    .fixes .was::after { content: " →"; color: var(--faint); }
+    .pickers { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .pickers .label:not(:first-child) { margin-top: 8px; }
+    .demo iframe { height: 600px; }
+    .problems li { align-items: flex-start; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
@@ -165,100 +198,118 @@
   <div class="wrap">
     <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#13796f"/><circle cx="16" cy="17" r="9" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M16 12v5l3 2" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>Lhůtník</a>
     <nav aria-label="Hlavní">
-      <a href="#co-hlida">Co hlídá</a><a href="#ukazka">Ukázka</a><a href="#obory">Obory</a><a href="#cena">Cena</a><a href="#kontakt">Kontakt</a>
+      <a href="#reseni">Řešení</a><a href="#obor">Ukázka pro Váš obor</a><a href="#cena">Cena</a><a href="#otazky">Otázky</a>
     </nav>
-    <a class="btn" href="#ukazka">Proklikat ukázku</a>
+    <a class="btn" href="#zacit">Vyzkoušet zdarma</a>
   </div>
 </header>
 
 <main id="top">
-  <div class="hero">
+  <!-- 01 Hook: their problems, not us -->
+  <div class="hook">
     <div class="wrap">
       <div>
-        <h1>Revize, STK a školení si pohlídá Lhůtník.</h1>
-        <p class="lead">Všechny termíny firmy na jednom místě: revize, školení, STK, pojistky, majetek i limity dohod. Lhůtník včas pošle SMS nebo e-mail tomu, kdo to má na starosti.</p>
-        <div class="actions"><a class="btn" href="#kontakt">Vyzkoušet zdarma</a><a class="btn quiet" href="#ukazka">Proklikat ukázku</a></div>
-        <p class="terms">Zatím zdarma. Později 250 Kč měsíčně za celou firmu, včas dáme vědět. Bez karty, bez instalace.</p>
+        <h1>Hlídá termíny Vaší firmy Excel a lístečky na nástěnce?</h1>
+        <p class="lead">Pak tohle nejspíš znáte</p>
+        <ul class="problems">
+          <li><span>STK firemního auta propadla a nikdo si nevšiml</span><span class="tag late">po lhůtě</span></li>
+          <li><span>Revize stroje je po termínu a protokol nejde najít</span><span class="tag late">po lhůtě</span></li>
+          <li><span>Školení BOZP vyprší dřív, než si na něj někdo vzpomene</span><span class="tag soon">za 9 dní</span></li>
+          <li><span>Brigádník na DPP se blíží k limitu 300 hodin</span><span class="tag soon">288 / 300 h</span></li>
+        </ul>
+        <a class="btn" href="#reseni">Ukažte mi řešení <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+        <p class="terms">Lhůtník hlídá revize, STK, školení, pojistky a majetek na jednom místě. Zatím zdarma.</p>
       </div>
-      <div>
-        <div class="plan" aria-label="Ukázkový plán lhůt autoservisu">
-          <header><b>Autoservis Zelený klíč</b><span id="plan-today">Plán lhůt</span></header>
-          <ol id="plan">
-            <li><span class="state late">Po lhůtě 3 dny</span><span class="what"><b>Revize zvedáku č. 2</b><small>Petr Hladík</small></span><time>4. 12.</time></li>
-            <li><span class="state soon">Za 9 dní</span><span class="what"><b>STK, Octavia 2AB 1234</b><small>Jana Nováková</small></span><time>16. 12.</time></li>
-            <li><span class="state soon">Za 3 týdny</span><span class="what"><b>Školení BOZP, celá dílna</b><small>Petr Hladík</small></span><time>28. 12.</time></li>
-            <li><span class="state ok">V pořádku</span><span class="what"><b>Hasicí přístroje</b><small>Jana Nováková</small></span><time>3. 4.</time></li>
-            <li><span class="state ok">V pořádku</span><span class="what"><b>Pojištění odpovědnosti</b><small>Majitel</small></span><time>1. 7.</time></li>
-          </ol>
+      <div class="scene">
+        <img src="img/hero-dilna.jpg" alt="" width="1040" height="1040" decoding="async" onerror="this.remove()">
+        <div class="layer">
+          <div class="plan" aria-label="Ukázkový plán lhůt autoservisu">
+            <div class="bar"><b>Nejbližší lhůty</b><span id="plan-today">Autoservis Novák</span></div>
+            <ol id="plan">
+              <li><span class="what"><b>Revize plynového kotle</b><small>Revize zařízení</small></span><span class="tag late">po lhůtě 3 dny</span></li>
+              <li><span class="what"><b>Školení BOZP – celý tým</b><small>Školení</small></span><span class="tag soon">za 4 dny</span></li>
+              <li><span class="what"><b>STK – Škoda Octavia</b><small>Vozidlo</small></span><span class="tag soon">za 12 dní</span></li>
+              <li><span class="what"><b>Revize hasicích přístrojů</b><small>Požární ochrana</small></span><span class="tag ok">za 38 dní</span></li>
+            </ol>
+          </div>
+          <p class="sms" id="sms"><small>SMS od Lhůtníku</small>Lhutnik: 3 lhut k reseni, 1 po terminu. Podrobnosti v aplikaci.</p>
         </div>
-        <p class="sms" id="sms"><small>SMS od Lhůtníku, Janě Novákové</small>STK vozu Octavia 2AB 1234 vyprší za 9 dní (16. 12.). Objednejte prosím termín.</p>
       </div>
     </div>
   </div>
 
-  <section id="co-hlida">
+  <!-- 02 Offer: every problem matched with a solution, then a demo for their trade and role -->
+  <section id="reseni">
     <div class="wrap">
       <div class="head">
-        <h2>Co Lhůtník dělá</h2>
-        <p class="lead">Nahradí tabulku v Excelu a lístečky na nástěnce. Ráno otevřete přehled a hned vidíte, co je po lhůtě, co se blíží a co je v pořádku.</p>
+        <span class="step">Řešení</span>
+        <h2>Na každý z těch problémů má Lhůtník odpověď</h2>
+        <p class="lead">Ráno otevřete jeden přehled a hned vidíte, co je po lhůtě, co se blíží a co je v pořádku.</p>
       </div>
-      <div class="cols">
-        <div><h3>Hlídá každý termín</h3><p>Každá povinnost má interval, odpovědného člověka a vazbu na auto, stroj nebo zaměstnance. Šablona podle oboru je hotová za pár minut.</p></div>
-        <div><h3>Napíše včas</h3><p>S předstihem pošle SMS nebo e-mail přímo tomu, kdo termín řeší. Nikdo nemusí nic držet v hlavě.</p></div>
-        <div><h3>Další termín založí sám</h3><p>Po revizi kliknete „Provedeno“ a Lhůtník podle intervalu naplánuje další. Údaje umí přečíst i z fotky protokolu nebo z PDF.</p></div>
-      </div>
-      <figure class="shot"><img src="img/app-prehled.jpg" width="1600" height="975" alt="Přehled Lhůtníku: co je po lhůtě, co se blíží tento týden a měsíc a co je v pořádku" loading="lazy" decoding="async"><figcaption>Přehled ve skutečné aplikaci: po lhůtě, tento týden, tento měsíc, v pořádku.</figcaption></figure>
-      <div class="pair">
-        <div>
-          <h3>Lidé, úvazky a dohody</h3>
-          <p class="lead" style="font-size:17px">Ke každému člověku jeho školení, lékařské prohlídky a svěřený majetek. U DPP a DPČ Lhůtník počítá hodiny a upozorní dřív, než se překročí zákonný limit.</p>
-          <ul class="ticks"><li>Role majitel, manažer a uživatel: každý vidí jen svůj tým</li><li>Dvoufázové ověření, data každé firmy oddělená</li><li>Přílohy, certifikáty a protokoly u každé lhůty</li><li>Kalendář a export do Google Kalendáře</li></ul>
+      <ul class="fixes">
+        <li><span class="was">STK propadla a nikdo si nevšiml</span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div><h3>Připomene včas</h3><p>E-mailem nebo SMS 60, 30 a 7 dní předem a v den termínu, dny si nastavíte. Nikdo nemusí nic držet v hlavě.</p></div></li>
+        <li><span class="was">Revize po termínu, protokol nejde najít</span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div><h3>Protokol u lhůty, další termín sám</h3><p>Přílohy a certifikáty leží u každé lhůty. Po revizi kliknete „Splněno“ a Lhůtník naplánuje další termín. Údaje přečte i z fotky protokolu nebo z PDF.</p></div></li>
+        <li><span class="was">Školení a prohlídky vyprší bez povšimnutí</span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div><h3>Ke každému člověku jeho termíny</h3><p>Školení, lékařské prohlídky a svěřený majetek u každého zaměstnance, s připomínkou dopředu.</p></div></li>
+        <li><span class="was">DPP přetáhne zákonný limit hodin</span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div><h3>Počítá hodiny na dohody</h3><p>U DPP a DPČ sčítá hodiny a upozorní dřív, než se limit překročí.</p></div></li>
+        <li><span class="was">Všechno v Excelu, hlídá to jeden člověk</span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div><h3>Šablona pro Váš obor za pár minut</h3><p>Typické povinnosti oboru i s intervaly jsou předvyplněné. Doplníte jen data a lidi, s prvním nahráním pomůžeme.</p></div></li>
+      </ul>
+
+      <div class="fit" id="obor">
+        <h3>Ukázka pro Váš obor a Vaši roli</h3>
+        <div class="pickers">
+          <span class="label" id="l-obor">Obor</span>
+          <div class="seg" id="trades" role="group" aria-labelledby="l-obor"></div>
+          <span class="label" id="l-role">Jsem</span>
+          <div class="seg" id="roles" role="group" aria-labelledby="l-role"></div>
         </div>
-        <figure class="shot"><img src="img/app-lide.jpg" width="1600" height="975" alt="Lidé v Lhůtníku: úvazky HPP, DPP a DPČ, prohlídky a hodiny na dohodu" loading="lazy" decoding="async"><figcaption>Lidé: úvazky, prohlídky a hodiny na dohodu.</figcaption></figure>
+        <div class="tailored">
+          <div class="for-you">
+            <p class="role" id="role-text"></p>
+            <ul class="duties" id="duties" aria-live="polite"></ul>
+            <a class="btn quiet" id="trial-mid" href="#zacit">Vyzkoušet pro <span id="trade-acc">autoservis</span></a>
+          </div>
+          <div>
+            <div class="demo">
+              <div class="bar"><span id="live-name">Autoservis Novák, ukázka</span><a id="live-full" href="ukazky/autoservis.html">Na celou obrazovku</a></div>
+              <iframe id="live" src="ukazky/autoservis.html?embed" title="Živá ukázka Lhůtníku" loading="lazy"></iframe>
+            </div>
+            <p class="note">Firma i data jsou smyšlené a nic se nikam neposílá. Na mobilu je pohodlnější <a href="ukazky/">otevřít ukázky na celou obrazovku</a>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="shots">
+        <figure class="shot"><img src="img/app-prehled.jpg" width="1600" height="975" alt="Přehled Lhůtníku: co je po lhůtě, co se blíží tento týden a měsíc a co je v pořádku" loading="lazy" decoding="async"><figcaption>Přehled ve skutečné aplikaci: po lhůtě, tento týden, tento měsíc, v pořádku</figcaption></figure>
+        <figure class="shot"><img src="img/app-lide.jpg" width="1600" height="975" alt="Lidé v Lhůtníku: úvazky HPP, DPP a DPČ, prohlídky a hodiny na dohodu" loading="lazy" decoding="async"><figcaption>Lidé: úvazky, prohlídky a hodiny na dohodu</figcaption></figure>
       </div>
     </div>
   </section>
 
-  <section id="ukazka">
-    <div class="wrap">
-      <div class="head">
-        <h2>Vyzkoušejte si to přímo tady</h2>
-        <p class="lead">Živá ukázka pro pět oborů. Klikejte na přehled, lhůty, lidi i připomínky. Firma i data jsou smyšlené a nic se nikam neposílá.</p>
-      </div>
-      <div class="tabs" id="live-tabs" role="tablist" aria-label="Ukázka podle oboru">
-        <button type="button" role="tab" aria-selected="true" data-demo="autoservis" data-firm="Autoservis Zelený klíč">Autoservis</button>
-        <button type="button" role="tab" aria-selected="false" data-demo="gastro" data-firm="Bistro U Modré konvice">Gastro</button>
-        <button type="button" role="tab" aria-selected="false" data-demo="stavba" data-firm="Stavby Pevný základ">Stavba</button>
-        <button type="button" role="tab" aria-selected="false" data-demo="sklad" data-firm="Logistika Rovná police">Sklad</button>
-        <button type="button" role="tab" aria-selected="false" data-demo="kancelar" data-firm="Účetní kancelář Pečlivá">Kancelář</button>
-      </div>
-      <div class="demo">
-        <div class="bar"><span id="live-name">Autoservis Zelený klíč, ukázka</span><a id="live-full" href="ukazky/autoservis.html">Otevřít na celou obrazovku</a></div>
-        <iframe id="live" src="ukazky/autoservis.html?embed" title="Živá ukázka Lhůtníku" loading="lazy"></iframe>
-      </div>
-      <p class="note">Na mobilu je pohodlnější <a href="ukazky/">otevřít ukázky na celou obrazovku</a>.</p>
-    </div>
-  </section>
-
-  <section id="obory">
-    <div class="wrap">
-      <div class="head">
-        <h2>Hotové šablony pro Váš obor</h2>
-        <p class="lead">Vyberete obor a Lhůtník založí typické povinnosti s jejich intervaly. Doplníte jen data a lidi.</p>
-      </div>
-      <div class="tabs" id="trades" role="group" aria-label="Obory"></div>
-      <ul class="duties" id="duties" aria-live="polite"></ul>
-      <p class="note"><a id="trade-demo" href="ukazky/autoservis.html">Proklikat ukázku pro autoservis</a></p>
-    </div>
-  </section>
-
+  <!-- 03 Convert: the simplest next step -->
   <section id="zacit">
     <div class="wrap">
-      <div class="head"><h2>Jak začít</h2></div>
+      <div>
+        <span class="step">Začít</span>
+        <h2>Pokud tohle řešíte, vyzkoušejte Lhůtník zdarma</h2>
+        <p class="lead" style="margin-top:12px">Účet si založíte sami za minutu. Bez karty, bez instalace, bez závazků.</p>
+        <div class="cta">
+          <div class="signup">
+            <a class="btn" href="https://lhutnik-term-flow.base44.app/register?via=google"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>Pokračovat přes Google</a>
+            <a class="btn" href="https://lhutnik-term-flow.base44.app/register?via=apple"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.77-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.4-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.1 1.76-.96 2.8 1.01.08 2.05-.52 2.68-1.28z"/></svg>Pokračovat přes Apple</a>
+            <a class="btn" href="https://lhutnik-term-flow.base44.app/register"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Pracovním e-mailem</a>
+          </div>
+          <small>Zatím zdarma pro celou firmu.</small>
+        </div>
+      </div>
       <ol class="steps">
-        <li><h3>Proklikejte si ukázku</h3><p>Vyberte svůj obor a vyzkoušejte přehled, lhůty, lidi i připomínky. Bez registrace.</p></li>
-        <li><h3>Napište nám</h3><p>Založíme Vám účet se šablonou Vašeho oboru a s prvním nahráním dat pomůžeme.</p></li>
-        <li><h3>Používejte zdarma</h3><p>Lhůtník začne hlídat a psát. Placenou verzi ohlásíme 30 dní předem a přejdete na ni, jen když budete chtít.</p></li>
+        <li><h3>Založíte si účet</h3><p>Přes Google, Apple nebo pracovní e-mail.</p></li>
+        <li><h3>Doplníte svoje lhůty</h3><p>Šablona oboru je předvyplněná, data přečte i z fotky protokolu. S prvním nahráním rádi pomůžeme.</p></li>
+        <li><h3>Lhůtník hlídá a píše</h3><p>Placenou verzi ohlásíme 30 dní předem a přejdete na ni, jen když budete chtít.</p></li>
       </ol>
     </div>
   </section>
@@ -268,12 +319,11 @@
       <div>
         <h2>Zatím zdarma pro celou firmu</h2>
         <div class="amount">0 Kč <small>měsíčně</small></div>
-        <p class="lead">Později 250 Kč měsíčně za celou firmu. Než začneme účtovat, dáme Vám vědět 30 dní předem a pokračovat budete, jen když budete chtít. Bez karty, bez závazků.</p>
-        <a class="btn" href="#kontakt">Vyzkoušet zdarma</a>
+        <p class="lead">Později 250 Kč měsíčně za celou firmu. Než začneme účtovat, dáme Vám vědět 30 dní předem a pokračovat budete, jen když budete chtít.</p>
       </div>
       <ul class="ticks">
         <li>Neomezeně povinností, lidí a majetku</li><li>Připomínky e-mailem i SMS v ceně</li><li>Šablony podle oboru a čtení z fotky</li>
-        <li>Uživatelé a role pro celý tým</li><li>Kalendář, přílohy, export do Google Kalendáře</li><li>S prvním nahráním dat pomůžeme</li>
+        <li>Role majitel, manažer a účetní: manažer vidí svůj tým</li><li>Dvoufázové ověření, data každé firmy oddělená</li><li>Kalendář, přílohy, export do Google Kalendáře</li>
       </ul>
     </div>
   </section>
@@ -281,7 +331,7 @@
   <section id="otazky">
     <div class="wrap faq">
       <div class="head"><h2>Časté otázky</h2></div>
-      <details><summary>Musím něco instalovat?</summary><p>Ne. Lhůtník běží v prohlížeči na počítači i na mobilu. Přihlásíte se e-mailem nebo účtem Google.</p></details>
+      <details><summary>Musím něco instalovat?</summary><p>Ne. Lhůtník běží v prohlížeči na počítači i na mobilu. Přihlásíte se e-mailem nebo účtem Google či Apple.</p></details>
       <details><summary>Kolik stojí SMS?</summary><p>Připomínky jsou v ceně. Kdyby Vaše firma potřebovala opravdu hodně SMS, domluvíme se předem.</p></details>
       <details><summary>Jde to propojit s Google Kalendářem?</summary><p>Ano, lhůty exportujete do Google Kalendáře najednou (soubor .ics) nebo jednotlivě tlačítkem. Obousměrnou synchronizaci zatím nemáme.</p></details>
       <details><summary>Jsou moje data v bezpečí?</summary><p>Data každé firmy jsou oddělená, přístup řídí role a týmy, přihlášení podporuje dvoufázové ověření a přílohy jsou uložené soukromě.</p></details>
@@ -291,12 +341,10 @@
 
   <section id="kontakt">
     <div class="wrap">
-      <h2>Chcete začít, nebo se na něco zeptat?</h2>
-      <p class="lead" style="margin-top:12px">Pokud Vám něco chybí, nevíte si rady nebo chcete rovnou začít, napište nám. Odpovídáme do druhého dne.</p>
+      <h2>Chcete se nejdřív na něco zeptat?</h2>
+      <p class="lead" style="margin-top:12px">Napište nám, odpovídáme do druhého dne.</p>
       <div class="actions">
-        <a class="btn" href="mailto:tonda.pokorny@icloud.com,matej.pechac09@gmail.com?subject=Lh%C5%AFtn%C3%ADk%20%E2%80%93%20dotaz">Napsat nám</a>
-        <a class="btn quiet" href="mailto:tonda.pokorny@icloud.com?subject=Lh%C5%AFtn%C3%ADk">tonda.pokorny@icloud.com</a>
-        <a class="btn quiet" href="mailto:matej.pechac09@gmail.com?subject=Lh%C5%AFtn%C3%ADk">matej.pechac09@gmail.com</a>
+        <a href="mailto:info@lhutnikapp.online?subject=Lh%C5%AFtn%C3%ADk">info@lhutnikapp.online</a>
       </div>
     </div>
   </section>
@@ -308,48 +356,55 @@
   // the plan of deadlines in the opening: dates counted from today, so it always reads true
   const day = 864e5, now = new Date(); now.setHours(12, 0, 0, 0);
   const fmt = d => `${d.getDate()}. ${d.getMonth() + 1}.`;
-  const rows = [[-3, "Revize zvedáku č. 2", "Petr Hladík"], [9, "STK, Octavia 2AB 1234", "Jana Nováková"], [21, "Školení BOZP, celá dílna", "Petr Hladík"],
-                [117, "Hasicí přístroje", "Jana Nováková"], [206, "Pojištění odpovědnosti", "Majitel"]];
-  const state = n => n < 0 ? ["late", `Po lhůtě ${-n} ${-n === 1 ? "den" : -n < 5 ? "dny" : "dní"}`] : n <= 14 ? ["soon", `Za ${n} ${n === 1 ? "den" : n < 5 ? "dny" : "dní"}`]
-    : n <= 45 ? ["soon", `Za ${Math.round(n / 7)} týdny`] : ["ok", "V pořádku"];
+  const unit = n => n === 1 ? "den" : n < 5 ? "dny" : "dní";
+  // the real app's own demo firm (Base44 src/lib/demoData.js) and its status rule: past due, within 30 days, later
+  const rows = [[-3, "Revize plynového kotle", "Revize zařízení"], [4, "Školení BOZP – celý tým", "Školení"], [12, "STK – Škoda Octavia", "Vozidlo"], [38, "Revize hasicích přístrojů", "Požární ochrana"]];
+  const state = n => n < 0 ? ["late", `po lhůtě ${-n} ${unit(-n)}`] : n <= 30 ? ["soon", `za ${n} ${unit(n)}`] : ["ok", `za ${n} ${unit(n)}`];
   const plan = document.getElementById("plan");
   plan.innerHTML = "";
   for (const [n, what, who] of rows) {
     const [cls, label] = state(n), d = new Date(+now + n * day), li = document.createElement("li");
-    li.innerHTML = `<span class="state ${cls}"></span><span class="what"><b></b><small></small></span><time datetime="${d.toISOString().slice(0, 10)}"></time>`;
-    li.querySelector(".state").textContent = label; li.querySelector("b").textContent = what; li.querySelector("small").textContent = who; li.querySelector("time").textContent = fmt(d);
+    li.innerHTML = `<span class="what"><b></b><small></small></span><time class="tag ${cls}" datetime="${d.toISOString().slice(0, 10)}"></time>`;
+    li.querySelector("b").textContent = what; li.querySelector("small").textContent = who; li.querySelector("time").textContent = label;
+    li.querySelector("time").title = fmt(d);
     plan.append(li);
   }
-  document.getElementById("plan-today").textContent = "Dnes " + fmt(now);
-  const stk = new Date(+now + 9 * day);
-  document.getElementById("sms").lastChild.textContent = `STK vozu Octavia 2AB 1234 vyprší za 9 dní (${fmt(stk)}). Objednejte prosím termín.`;
 
-  // the live demo: switch trades in the frame
-  const live = document.getElementById("live"), liveName = document.getElementById("live-name"), liveFull = document.getElementById("live-full");
-  document.querySelectorAll("#live-tabs button").forEach(b => b.addEventListener("click", () => {
-    document.querySelectorAll("#live-tabs button").forEach(x => x.setAttribute("aria-selected", String(x === b)));
-    live.src = `ukazky/${b.dataset.demo}.html?embed`;
-    liveFull.href = `ukazky/${b.dataset.demo}.html`;
-    liveName.textContent = `${b.dataset.firm}, ukázka`;
-  }));
-
-  // templates by trade
+  // 02: pick a trade and a role; the duties, the live demo and the trial e-mail follow the choice
+  // the real app's templates (Base44 src/lib/templates.js): the trade's own, then the four every firm gets
+  const U = [["BOZP školení zaměstnanců", "ročně"], ["Revize hasicích přístrojů", "ročně"], ["Školení požární ochrany", "ročně"], ["Pojištění odpovědnosti firmy", "ročně"]];
   const T = {
-    "Autoservis": [["Revize zvedáků", "ročně"], ["STK firemních vozů", "2 roky"], ["Revize elektro dílny", "3 roky"], ["Školení BOZP", "ročně"], ["Hasicí přístroje", "ročně"], ["Pojistka odpovědnosti", "ročně"]],
-    "Gastro": [["Zdravotní průkazy", "při nástupu"], ["Školení HACCP", "ročně"], ["Revize plynu a digestoře", "ročně"], ["Deratizace", "čtvrtletně"], ["Limity DPP brigádníků", "300 h ročně"], ["Hasicí přístroje", "ročně"]],
-    "Stavba": [["Školení BOZP", "ročně"], ["Strojní průkazy", "dle platnosti"], ["Revize nářadí", "6 měsíců"], ["Lékařské prohlídky", "2 roky"], ["STK techniky", "2 roky"], ["Pojištění zakázek", "dle smlouvy"]],
-    "Sklad": [["Revize regálů", "ročně"], ["Průkazy VZV", "dle platnosti"], ["Školení řidičů VZV", "ročně"], ["Revize vrat", "ročně"], ["Hasicí přístroje", "ročně"], ["Pojištění zásob", "ročně"]],
-    "Kancelář": [["Revize spotřebičů", "2 roky"], ["Školení BOZP a PO", "2 roky"], ["Nájemní smlouva", "výpovědní lhůta"], ["Pojistky", "ročně"], ["Licence a domény", "ročně"], ["Hasicí přístroje", "ročně"]],
+    "Autoservis": [["STK – služební vozidla", "ročně"], ["Revize zdvihacích zařízení (zvedáky)", "ročně"], ["Lékařská prohlídka – řidiči", "2 roky"], ["Platnost řidičských oprávnění", "5 let"], ...U],
+    "Gastro": [["HACCP – kontrola", "6 měsíců"], ["Revize chladicích zařízení", "ročně"], ["Lékařská prohlídka – pracovníci s potravinami", "2 roky"], ["Revize plynových zařízení", "ročně"], ...U],
+    "Stavba": [["Revize lešení", "ročně"], ["Lékařská prohlídka – stavební pracovníci", "2 roky"], ["Revize elektrického ručního nářadí", "ročně"], ["Platnost řidičských oprávnění", "5 let"], ...U],
+    "Sklad": [["Revize a kontrola VZV", "ročně"], ["Školení obsluhy VZV", "ročně"], ["Revize regálových systémů", "ročně"], ["Lékařská prohlídka – řidiči VZV", "2 roky"], ["Revize manipulační techniky (jeřáby)", "ročně"], ...U],
+    "Kancelář": [["Revize elektrických instalací", "2 roky"], ["Aktualizace pracovních smluv", "ročně"], ...U],
   };
-  const FILE = { "Autoservis": ["autoservis", "autoservis"], "Gastro": ["gastro", "gastro"], "Stavba": ["stavba", "stavbu"], "Sklad": ["sklad", "sklad"], "Kancelář": ["kancelar", "kancelář"] };
-  const trades = document.getElementById("trades"), duties = document.getElementById("duties"), tradeDemo = document.getElementById("trade-demo");
-  const show = name => {
-    [...trades.children].forEach(b => b.setAttribute("aria-pressed", String(b.textContent === name)));
-    duties.replaceChildren(...T[name].map(([w, e]) => { const li = document.createElement("li"), s = document.createElement("span"); li.textContent = w; s.textContent = e; li.append(s); return li; }));
-    tradeDemo.href = `ukazky/${FILE[name][0]}.html`; tradeDemo.textContent = `Proklikat ukázku pro ${FILE[name][1]}`;
+  // file name, accusative ("pro ..."), the demo firm's name
+  const META = { "Autoservis": ["autoservis", "autoservis", "Autoservis Novák"], "Gastro": ["gastro", "gastro", "Bistro U Modré konvice"],
+    "Stavba": ["stavba", "stavbu", "Stavby Pevný základ"], "Sklad": ["sklad", "sklad", "Logistika Rovná police"], "Kancelář": ["kancelar", "kancelář", "Účetní kancelář Pečlivá"] };
+  const ROLES = {
+    "Majitel": "Celou firmu vidíte na jedné obrazovce: co je po lhůtě, co se blíží a kdo to má na starosti.",
+    "Manažer": "Vidíte svůj tým: jeho lhůty, lidi a majetek. Po revizi kliknete „Splněno“ a další termín se naplánuje sám.",
+    "Účetní": "Dostanete náhled, který Vám majitel povolí, a měsíční podklad hodin na DPP a DPČ pro mzdy.",
   };
-  Object.keys(T).forEach(n => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.onclick = () => show(n); trades.append(b); });
-  show("Autoservis");
+  let trade = "Autoservis", role = "Majitel";
+  const $ = id => document.getElementById(id);
+  const live = $("live");
+  const pressed = (box, name) => [...box.children].forEach(b => b.setAttribute("aria-pressed", String(b.textContent === name)));
+  const render = (reloadDemo) => {
+    pressed($("trades"), trade); pressed($("roles"), role);
+    $("duties").replaceChildren(...T[trade].map(([w, e]) => { const li = document.createElement("li"), s = document.createElement("span"); s.className = "tag"; li.textContent = w; s.textContent = e; li.append(s); return li; }));
+    $("role-text").textContent = ROLES[role];
+    $("trade-acc").textContent = META[trade][1];
+    if (reloadDemo) live.src = `ukazky/${META[trade][0]}.html?embed`;
+    $("live-full").href = `ukazky/${META[trade][0]}.html`;
+    $("live-name").textContent = `${META[trade][2]}, ukázka`;
+  };
+  const build = (box, names, set) => names.forEach(n => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.onclick = () => set(n); $(box).append(b); });
+  build("trades", Object.keys(T), n => { trade = n; render(true); });
+  build("roles", Object.keys(ROLES), n => { role = n; render(false); });
+  render(false);
 })();
 </script>
 </body>

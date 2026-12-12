@@ -84,16 +84,11 @@
   /* the visual: their world (a workshop office) with the fix laid over it */
   .scene { position: relative; border-radius: 16px; background: var(--soft); min-height: 520px; overflow: hidden; }
   .scene > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .scene .layer { position: relative; padding: 24px; display: flex; flex-direction: column; justify-content: flex-end; min-height: 520px; }
-  .plan { background: var(--white); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 1px 2px rgba(29, 38, 41, .06), 0 16px 40px -24px rgba(29, 38, 41, .45); }
-  .plan .bar { border-bottom: 1px solid var(--line); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 15px; }
-  .plan .bar b { font-weight: 500; }
-  .plan .bar span { color: var(--muted); font: 500 13px var(--mono); }
-  .plan ol { list-style: none; margin: 0; padding: 0; }
-  .plan li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--soft); font-size: 15px; }
-  .plan li:last-child { border-bottom: 0; }
-  .plan .what b { display: block; font-weight: 500; }
-  .plan .what small { color: var(--muted); font-size: 13.5px; }
+  .scene .layer { position: relative; padding: 32px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 520px; }
+  /* a real phone screen of the app (Base44 /demo at 390 × 844), never stretched: width sets the size, the ratio stays */
+  .phone { margin: 0; width: 100%; max-width: 280px; aspect-ratio: 390 / 844; padding: 8px; border-radius: 40px; background: var(--ink); box-shadow: 0 24px 48px -24px rgba(29, 38, 41, .55); }
+  .phone img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 32px; }
+  .scene .sms { margin: -64px 0 0 auto; position: relative; }
   .sms { margin: 12px 0 0 auto; width: min(340px, 92%); background: var(--ink); color: #f2f4f3; border-radius: 12px 12px 4px 12px; padding: 12px 16px; font-size: 14.5px; line-height: 1.45; }
   .sms small { display: block; color: #a9b4b8; font-size: 12.5px; margin-bottom: 4px; }
 
@@ -132,9 +127,11 @@
   .demo iframe { display: block; width: 100%; height: min(680px, 78vh); border: 0; }
   .note { color: var(--muted); font-size: 15px; margin-top: 12px; }
 
-  .shots { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; margin-top: 72px; }
-  .shot { margin: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--white); }
-  .shot figcaption { padding: 12px 16px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+  .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 72px; }
+  .shot { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .shot .phone { max-width: 260px; }
+  .shot figcaption { color: var(--muted); font-size: 14px; text-align: center; }
+  .shots-note { text-align: center; margin-top: 24px; }
 
   /* 03 convert: one action */
   #zacit .wrap { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 56px; align-items: start; }
@@ -178,9 +175,13 @@
   @media (max-width: 900px) {
     header nav { display: none; }
     header .btn { margin-left: auto; }
-    .hook .wrap, .price, #zacit .wrap, .tailored, .shots { grid-template-columns: minmax(0, 1fr); }
+    .hook .wrap, .price, #zacit .wrap, .tailored { grid-template-columns: minmax(0, 1fr); }
+    .shots { grid-template-columns: repeat(3, 72%); overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; margin-top: 48px; padding-bottom: 8px; }
+    .shot { scroll-snap-align: center; }
     .scene, .scene .layer { min-height: 0; }
-    .scene .layer { padding: 140px 16px 16px; }
+    .scene .layer { padding: 24px 16px; }
+    .scene .phone { max-width: 230px; }
+    .scene .sms { margin: -48px auto 0; }
     .fixes li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
     .fixes .arrow { display: none; }
     .fixes .was::after { content: " →"; color: var(--faint); }
@@ -223,15 +224,7 @@
       <div class="scene">
         <img src="img/hero-dilna.jpg" alt="" width="1040" height="1040" decoding="async" onerror="this.remove()">
         <div class="layer">
-          <div class="plan" aria-label="Ukázkový plán lhůt autoservisu">
-            <div class="bar"><b>Nejbližší lhůty</b><span id="plan-today">Autoservis Novák</span></div>
-            <ol id="plan">
-              <li><span class="what"><b>Revize plynového kotle</b><small>Revize zařízení</small></span><span class="tag late">po lhůtě 3 dny</span></li>
-              <li><span class="what"><b>Školení BOZP – celý tým</b><small>Školení</small></span><span class="tag soon">za 4 dny</span></li>
-              <li><span class="what"><b>STK – Škoda Octavia</b><small>Vozidlo</small></span><span class="tag soon">za 12 dní</span></li>
-              <li><span class="what"><b>Revize hasicích přístrojů</b><small>Požární ochrana</small></span><span class="tag ok">za 38 dní</span></li>
-            </ol>
-          </div>
+          <figure class="phone"><img src="img/phone-prehled.jpg" width="780" height="1688" alt="Přehled ve skutečné aplikaci Lhůtník na mobilu: 1 po lhůtě, 3 se blíží, 3 v pořádku" decoding="async"></figure>
           <p class="sms" id="sms"><small>SMS od Lhůtníku</small>Lhutnik: 3 lhut k reseni, 1 po terminu. Podrobnosti v aplikaci.</p>
         </div>
       </div>
@@ -284,9 +277,11 @@
       </div>
 
       <div class="shots">
-        <figure class="shot"><img src="img/app-prehled.jpg" width="1600" height="975" alt="Přehled Lhůtníku: co je po lhůtě, co se blíží tento týden a měsíc a co je v pořádku" loading="lazy" decoding="async"><figcaption>Přehled ve skutečné aplikaci: po lhůtě, tento týden, tento měsíc, v pořádku</figcaption></figure>
-        <figure class="shot"><img src="img/app-lide.jpg" width="1600" height="975" alt="Lidé v Lhůtníku: úvazky HPP, DPP a DPČ, prohlídky a hodiny na dohodu" loading="lazy" decoding="async"><figcaption>Lidé: úvazky, prohlídky a hodiny na dohodu</figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="img/phone-prehled.jpg" width="780" height="1688" alt="Přehled: co je po lhůtě, co se blíží a co je v pořádku" loading="lazy" decoding="async"></div><figcaption>Přehled: po lhůtě, blíží se, v pořádku</figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="img/phone-kalendar.jpg" width="780" height="1688" alt="Kalendář: všechny lhůty firmy v měsíci" loading="lazy" decoding="async"></div><figcaption>Kalendář: všechny lhůty v měsíci</figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="img/phone-lide.jpg" width="780" height="1688" alt="Lidé: úvazky HPP a DPP a navázané lhůty" loading="lazy" decoding="async"></div><figcaption>Lidé: úvazky a jejich lhůty</figcaption></figure>
       </div>
+      <p class="note shots-note">Snímky ze skutečné aplikace Lhůtník na mobilu, ukázková firma Autoservis Novák.</p>
     </div>
   </section>
 
@@ -353,23 +348,6 @@
 
 <script>
 (() => {
-  // the plan of deadlines in the opening: dates counted from today, so it always reads true
-  const day = 864e5, now = new Date(); now.setHours(12, 0, 0, 0);
-  const fmt = d => `${d.getDate()}. ${d.getMonth() + 1}.`;
-  const unit = n => n === 1 ? "den" : n < 5 ? "dny" : "dní";
-  // the real app's own demo firm (Base44 src/lib/demoData.js) and its status rule: past due, within 30 days, later
-  const rows = [[-3, "Revize plynového kotle", "Revize zařízení"], [4, "Školení BOZP – celý tým", "Školení"], [12, "STK – Škoda Octavia", "Vozidlo"], [38, "Revize hasicích přístrojů", "Požární ochrana"]];
-  const state = n => n < 0 ? ["late", `po lhůtě ${-n} ${unit(-n)}`] : n <= 30 ? ["soon", `za ${n} ${unit(n)}`] : ["ok", `za ${n} ${unit(n)}`];
-  const plan = document.getElementById("plan");
-  plan.innerHTML = "";
-  for (const [n, what, who] of rows) {
-    const [cls, label] = state(n), d = new Date(+now + n * day), li = document.createElement("li");
-    li.innerHTML = `<span class="what"><b></b><small></small></span><time class="tag ${cls}" datetime="${d.toISOString().slice(0, 10)}"></time>`;
-    li.querySelector("b").textContent = what; li.querySelector("small").textContent = who; li.querySelector("time").textContent = label;
-    li.querySelector("time").title = fmt(d);
-    plan.append(li);
-  }
-
   // 02: pick a trade and a role; the duties, the live demo and the trial e-mail follow the choice
   // the real app's templates (Base44 src/lib/templates.js): the trade's own, then the four every firm gets
   const U = [["BOZP školení zaměstnanců", "ročně"], ["Revize hasicích přístrojů", "ročně"], ["Školení požární ochrany", "ročně"], ["Pojištění odpovědnosti firmy", "ročně"]];

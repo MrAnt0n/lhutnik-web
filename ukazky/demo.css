@@ -164,6 +164,7 @@ ul.rows.hover > li:hover { background: rgba(243, 246, 246, .4); }
   .side { display: none; }
   .topbar .in { padding: 0 16px; }
   .topbar .who { display: none; }
+  .topbar:has(.lang-sw) .pill-demo { display: none; }
   main.page { padding: 24px 16px 96px; }
   .ph h1 { font-size: 24px; }
   .grid3 { grid-template-columns: minmax(0, 1fr); }

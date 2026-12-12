@@ -19,6 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2313796f'/%3E%3Ccircle cx='16' cy='17' r='9' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3Cpath d='M16 12v5l3 2' stroke='%23fff' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.bunny.net">
+<script src="lang.js" defer></script>
 <link rel="stylesheet" href="https://fonts.bunny.net/css?family=onest:400,500,600|jetbrains-mono:500&display=swap">
 <style>
   /* Lhůtník (redesigned 11 Dec 2026, unslop pass, following his napkin brief: problem → tailored demo → free trial).
@@ -70,6 +71,7 @@
   .btn.quiet { background: var(--white); color: var(--ink); border-color: var(--line); }
   .btn.quiet:hover { border-color: var(--ink); }
   header .btn { height: 40px; padding: 0 16px; font-size: 15px; }
+  header .lang-sw + .btn { margin-left: 0; }
   .btn svg { width: 16px; height: 16px; }
 
   /* 01 hook: their problems first, then the way out */
@@ -174,6 +176,8 @@
 
   @media (max-width: 900px) {
     header nav { display: none; }
+    header .lang-sw { margin-left: auto; }
+    header .wrap { gap: 12px; }
     header .btn { margin-left: auto; }
     .hook .wrap, .price, #zacit .wrap, .tailored { grid-template-columns: minmax(0, 1fr); }
     .shots { grid-template-columns: repeat(4, 72%); overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; margin-top: 48px; padding-bottom: 8px; }
@@ -201,6 +205,7 @@
     <nav aria-label="Hlavní">
       <a href="#reseni">Řešení</a><a href="#obor">Ukázka pro Váš obor</a><a href="#cena">Cena</a><a href="#otazky">Otázky</a>
     </nav>
+    <div data-lang-switch></div>
     <a class="btn" href="#zacit">Vyzkoušet zdarma</a>
   </div>
 </header>
@@ -370,7 +375,7 @@
   let trade = "Autoservis", role = "Majitel";
   const $ = id => document.getElementById(id);
   const live = $("live");
-  const pressed = (box, name) => [...box.children].forEach(b => b.setAttribute("aria-pressed", String(b.textContent === name)));
+  const pressed = (box, name) => [...box.children].forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === name)));
   const render = (reloadDemo) => {
     pressed($("trades"), trade); pressed($("roles"), role);
     $("duties").replaceChildren(...T[trade].map(([w, e]) => { const li = document.createElement("li"), s = document.createElement("span"); s.className = "tag"; li.textContent = w; s.textContent = e; li.append(s); return li; }));
@@ -380,7 +385,7 @@
     $("live-full").href = `ukazky/${META[trade][0]}.html`;
     $("live-name").textContent = `${META[trade][2]}, ukázka`;
   };
-  const build = (box, names, set) => names.forEach(n => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.onclick = () => set(n); $(box).append(b); });
+  const build = (box, names, set) => names.forEach(n => { const b = document.createElement("button"); b.type = "button"; b.dataset.k = n; b.textContent = n; b.onclick = () => set(n); $(box).append(b); });
   build("trades", Object.keys(T), n => { trade = n; render(true); });
   build("roles", Object.keys(ROLES), n => { role = n; render(false); });
   render(false);

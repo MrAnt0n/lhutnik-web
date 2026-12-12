@@ -187,7 +187,7 @@
   const shell = () => `<div class="frame">
     <header class="topbar"><div class="in"><div class="logo-tile">${ic("calendarClock", "s4")}</div><div class="brand">Lhůtník</div>
       <span class="pill-demo">${ic("flask", "s35")}Ukázkové prostředí</span>
-      <div class="right"><span class="who">${esc(S.company.name)}</span><a class="btn btn-primary btn-top" href="${APP}/register" target="_top">Vytvořit účet</a>
+      <div class="right">${embed ? "" : '<span data-lang-switch></span>'}<span class="who">${esc(S.company.name)}</span><a class="btn btn-primary btn-top" href="${APP}/register" target="_top">Vytvořit účet</a>
         <a class="btn btn-icon" href="${embed ? "../" : "./"}" target="_top" title="Ukončit demo" aria-label="Ukončit demo">${ic("logOut", "s4")}</a></div></div></header>
     <div class="body"><aside class="side"><nav>${NAV.map(([k, l, i]) => `<button class="nav-a${view === k ? " on" : ""}" data-go="${k}">${ic(i)}${l}</button>`).join("")}
       <div class="sec">Jen v plné verzi</div>${[["Záznamy", "file"], ["Nastavení firmy", "settings"]].map(([l, i]) => `<button class="nav-a locked" data-lock="${l}">${ic(i)}${l}${ic("lock", "s35 lock")}</button>`).join("")}</nav>
